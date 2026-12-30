@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from global_bonuses import ALL_FIELDS
 from pathlib import Path
 
 from equipment_db import EquipmentDatabase
@@ -85,6 +86,7 @@ class HeroCoreSetAwarenessTests(unittest.TestCase):
             database = OptimizerEquipmentDatabase(Path(directory) / "equipment.db")
             try:
                 database.initialize()
+                database.save_global_bonuses({field: 0.0 for field in ALL_FIELDS})
                 self._insert_item(database, "W", "weapon", "set_calamity")
                 self._insert_item(database, "A", "armor", "set_calamity")
                 database.connection.commit()

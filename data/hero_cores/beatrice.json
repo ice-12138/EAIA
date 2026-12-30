@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "BEATRICE",
+    "name": "碧翠丝",
+    "title": "幽梦术士",
+    "faction": "秘法会 / 诅咒神教",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "碧翠丝主要依赖召唤黑暗构造体来协助攻击造成范围伤害与减速。自身攻击力还会随着场上友方召唤物的出生而增强。与阿诺菲、扎里斯组成的诅咒召唤阵容，在竞技场群体输出挑战、装备副本Ⅰ等群体环境中表现极佳。",
+    "base_stats": {
+      "atk": 4050.0,
+      "hp": 10602.0,
+      "def": 768.0,
+      "mres": 2614.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "碧翠丝主要依赖召唤黑暗构造体来协助攻击造成范围伤害与减速。自身攻击力还会随着场上友方召唤物的出生而增强。与阿诺菲、扎里斯组成的诅咒召唤阵容，在竞技场群体输出挑战、装备副本Ⅰ等群体环境中表现极佳。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10602.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4050.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 768.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2614.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "范围魔法攻击",
+        "type": "basic",
+        "description": "攻击对最多5名敌人造成120%的范围伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "225001",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "灵魂解放",
+        "type": "ultimate",
+        "description": "召唤2个黑暗构造体。且终结技期间碧翠丝自身和黑暗构造体伤害提升70%，黑暗构造体索敌范围变为全场，天赋触发的冷却时间缩短5秒。 关联效果：黑暗构造体：继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成40%的范围魔法伤害。黑暗构造体有18秒存在时间，时间结束后爆炸，对最多5个敌人造成100%的范围魔法伤害，黑暗构造体最多同时存在5个。",
+        "coefficient": 0.4,
+        "target_cap": null,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322500,
+              "name": "黑暗构造体",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成40%的范围魔法伤害。黑暗构造体有18秒存在时间，时间结束后爆炸，对最多5个敌人造成100%的范围魔法伤害，黑暗构造体最多同时存在5个。"
+            }
+          ],
+          "client_skill_id": "225003",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "缠绕魔咒",
+        "type": "passive",
+        "description": "自身和黑暗构造体的普攻30%概率对敌人附加减速。 关联效果：黑暗构造体：继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成40%的范围魔法伤害。黑暗构造体有18秒存在时间，时间结束后爆炸，对最多5个敌人造成100%的范围魔法伤害，黑暗构造体最多同时存在5个。；减速：移动速度降低50%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322500,
+              "name": "黑暗构造体",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成40%的范围魔法伤害。黑暗构造体有18秒存在时间，时间结束后爆炸，对最多5个敌人造成100%的范围魔法伤害，黑暗构造体最多同时存在5个。"
+            },
+            {
+              "id": 200034,
+              "name": "减速",
+              "description": "移动速度降低50%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "225006",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "魂能汲取",
+        "type": "passive",
+        "description": "攻击提升10%，场上友方召唤物出生时，自身获得1%攻击提升，最多提升5次。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "225008",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "攻击范围内敌人死亡后，召唤1个黑暗构造体，冷却时间10秒。"
+      },
+      {
+        "level": 2,
+        "description": "攻击范围内敌人死亡后，召唤1个黑暗构造体，冷却时间10秒。黑暗构造体爆炸后，碧翠丝回复自身3%怒气。"
+      },
+      {
+        "level": 3,
+        "description": "每层魂能汲取进度额外获得2%攻击提升，且黑暗构造体死亡时，也可以获得1次魂能汲取进度"
+      },
+      {
+        "level": 4,
+        "description": "费用-2"
+      },
+      {
+        "level": 5,
+        "description": "终结技召唤黑暗构造体的数量+1，且天赋触发时25%概率召唤2个黑暗构造体"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会",
+        "诅咒神教"
+      ],
+      "tags": [
+        "可对空",
+        "超远射程",
+        "召唤",
+        "群体魔法攻击"
+      ],
+      "cost": 19,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2250
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "范围魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "灵魂解放",
+      "kind": "ultimate",
+      "coefficient": 0.4,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：缠绕魔咒、魂能汲取",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：灵魂解放",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/beatrix?lang=zh",
+      "updated_at": "2026-12-23T11:36:00.510Z"
+    }
+  ]
+}

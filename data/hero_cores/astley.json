@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ASTLEY",
+    "name": "阿斯特莱",
+    "title": "暮影侯爵",
+    "faction": "噩梦议会 / 北境王座",
+    "role": "战术大师",
+    "damage_type": "physical",
+    "mechanic_summary": "阿斯特莱是一名可附加物理易伤减益的单体输出英雄。其终结技位移后，可以为自身及友方英雄提供护盾、攻击回复、攻击间隔降低效果，并驱散负面状态。把握位移时机，不仅能有效保护友方英雄，还能提升团队输出能力，在面对单体高压环境时十分出色。",
+    "base_stats": {
+      "atk": 5402.0,
+      "hp": 28487.0,
+      "def": 2699.0,
+      "mres": 630.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 600.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "阿斯特莱是一名可附加物理易伤减益的单体输出英雄。其终结技位移后，可以为自身及友方英雄提供护盾、攻击回复、攻击间隔降低效果，并驱散负面状态。把握位移时机，不仅能有效保护友方英雄，还能提升团队输出能力，在面对单体高压环境时十分出色。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 28487.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5402.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2699.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 630.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成1次120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230901",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "猎杀冲锋",
+        "type": "ultimate",
+        "description": "可以选择并冲锋到一个4格内未被占用的地面格子，冲锋过程中对路径上最多5个敌人造成200%的范围伤害。释放技能后强化自身：攻击+60%并使期间的下3次普攻必定改为致命连击，强化效果持续15秒。 关联效果：致命连击：对1名敌人造成2次190%的伤害。",
+        "coefficient": 2.0,
+        "target_cap": 5,
+        "duration": 15.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323090,
+              "name": "致命连击",
+              "description": "对1名敌人造成2次190%的伤害。"
+            }
+          ],
+          "client_skill_id": "230903",
+          "hit_count": 1,
+          "rage_cost": 600.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "异界之盾",
+        "type": "passive",
+        "description": "终结技后，对自身和周围一圈生命百分比最低的1名友方单位附加自身攻击130%的护盾，获得此护盾时驱散所有有害状态，此护盾存在时获得攻击间隔降低，自身获得该护盾时护盾量提升50%，护盾持续15秒。 关联效果：攻击间隔降低：攻击间隔降低10%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100234,
+              "name": "攻击间隔降低",
+              "description": "攻击间隔降低10%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "230905",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "鲜血渴望",
+        "type": "passive",
+        "description": "周围一圈内友方单位普通攻击造成伤害时回复3%的生命，携带异界之盾附加的护盾时效果翻倍。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230907",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普攻有30%概率改为致命连击并对目标附加物理易伤。"
+      },
+      {
+        "level": 2,
+        "description": "普攻有30%概率改为致命连击并对目标附加物理易伤。自身携带护盾时触发概率提升10%。"
+      },
+      {
+        "level": 3,
+        "description": "普攻有30%概率改为致命连击并对目标附加物理易伤。自身携带护盾时触发概率提升30%。"
+      },
+      {
+        "level": 4,
+        "description": "致命连击的单次伤害提高到220%，致命连击施放后自身提升40%的暴击伤害，持续10秒，最多叠加2层。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "噩梦议会",
+        "北境王座"
+      ],
+      "tags": [
+        "单体物理攻击",
+        "位移",
+        "队友增益",
+        "队友保护"
+      ],
+      "cost": 18,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2309
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "猎杀冲锋",
+      "kind": "ultimate",
+      "coefficient": 2.0,
+      "hit_count": 1,
+      "target_cap": 5,
+      "duration": 15.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：异界之盾、鲜血渴望",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/astrael?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.883Z"
+    }
+  ]
+}

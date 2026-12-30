@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 from pathlib import Path
@@ -145,6 +146,438 @@ def ensure_v22_schema(connection: sqlite3.Connection) -> None:
     """)
 
 
+def _verified_effect(
+    effect_id: str,
+    *,
+    effect_type: str,
+    value: float,
+    stat_type: str | None,
+    applies_to: str = "self",
+    trigger: str = "passive",
+    duration: float = 0.0,
+    max_stacks: int = 1,
+    stack_rule: str = "add",
+    condition: str | None = None,
+    category: str = "output",
+    mechanic_class: str = "direct",
+    requires_dot: int = 0,
+    approximate: int = 0,
+    enabled_in_optimizer: int = 1,
+    notes: str | None = None,
+    game_version: str = "CN-2026-12",
+) -> dict[str, object]:
+    """Build one verified set-effect row for the correction payload."""
+    return {
+        "effect_id": effect_id,
+        "effect_type": effect_type,
+        "value": float(value),
+        "applies_to": applies_to,
+        "trigger": trigger,
+        "duration": float(duration),
+        "max_stacks": max_stacks,
+        "stack_rule": stack_rule,
+        "proc_chance": 1.0,
+        "internal_cd": 0.0,
+        "condition": condition,
+        "approximate": approximate,
+        "requires_dot": requires_dot,
+        "enabled_in_v1_1": 1,
+        "effect_category_id": category,
+        "stat_type": stat_type,
+        "mechanic_class": mechanic_class,
+        "game_version": game_version,
+        "notes": notes,
+        "enabled_in_optimizer": enabled_in_optimizer,
+    }
+
+
+VERIFIED_SET_DEFINITIONS = {
+    "set_bloodflame_dragonborn": {
+        "set_name": "赤炎龙裔",
+        "required_pieces": 2,
+        "slot_group": "left",
+        "category_id": "output",
+        "output_set": 1,
+        "set_tier_id": "inf",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：∞标识二件套；攻击+30%，成功附加灼烧后伤害+1%，持续8秒，最多10次。",
+        "aliases": [("血炎龙裔", "旧名称"), ("血焰龙裔", "历史资料别名")],
+        "placeholder_set_ids": ["OCR_fcecb5df367f02a1"],
+        "effects": [
+            _verified_effect(
+                "eff_bloodflame_atk", effect_type="stat_mod", value=0.30,
+                stat_type="atk_pct", notes="攻击+30%",
+            ),
+            _verified_effect(
+                "eff_bloodflame_burn", effect_type="damage_mult", value=0.01,
+                stat_type="damage_bonus", applies_to="all",
+                trigger="on_apply_burn_success", duration=8.0, max_stacks=10,
+                condition="burn-related", mechanic_class="buff", requires_dot=1,
+                enabled_in_optimizer=0,
+                notes="每次成功为敌人附加灼烧时，伤害+1%，持续8秒，最多叠加10次",
+            ),
+        ],
+    },
+    "set_wicked_vengeance": {
+        "set_name": "幽影反击",
+        "required_pieces": 2,
+        "slot_group": "left",
+        "category_id": "output",
+        "output_set": 1,
+        "set_tier_id": "T3",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：三阶左侧二件套；暴击伤害+40%，攻击+10%。",
+        "aliases": [("邪恶复仇", "旧名称")],
+        "placeholder_set_ids": ["OCR_f8742cee1b9f8299"],
+        "effects": [
+            _verified_effect(
+                "eff_wicked_cd", effect_type="stat_mod", value=0.40,
+                stat_type="crit_dmg", notes="暴击伤害+40%",
+            ),
+            _verified_effect(
+                "eff_wicked_atk", effect_type="stat_mod", value=0.10,
+                stat_type="atk_pct", notes="攻击+10%",
+            ),
+        ],
+    },
+    "set_curse": {
+        "set_name": "秘咒",
+        "required_pieces": 3,
+        "slot_group": "right",
+        "category_id": "output",
+        "output_set": 1,
+        "set_tier_id": "T1",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：一阶右侧三件套；攻击范围内每有一个敌人伤害+6%，最多5层。",
+        "aliases": [("诅咒", "旧名称")],
+        "placeholder_set_ids": ["OCR_9ea627f060fabaa4"],
+        "effects": [
+            _verified_effect(
+                "eff_curse_damage", effect_type="damage_mult", value=0.06,
+                stat_type="damage_bonus", applies_to="all",
+                trigger="enemy_in_range", max_stacks=5,
+                condition='{"per_enemy_in_range":true}',
+                notes="攻击范围内每有一个敌人，伤害+6%，最多增加5次",
+            ),
+        ],
+    },
+    "set_fatality": {
+        "set_name": "精准",
+        "required_pieces": 3,
+        "slot_group": "right",
+        "category_id": "output",
+        "output_set": 1,
+        "set_tier_id": "T1",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：一阶右侧三件套；攻击+3%，无视目标12%的防御和魔抗。",
+        "aliases": [("致命", "旧名称")],
+        "effects": [
+            _verified_effect(
+                "eff_fatality_atk", effect_type="stat_mod", value=0.03,
+                stat_type="atk_pct", notes="攻击+3%",
+            ),
+            _verified_effect(
+                "eff_fatality_pen", effect_type="stat_mod", value=0.12,
+                stat_type="penetration", applies_to="all",
+                condition='{"ignore_def":0.12,"ignore_mres":0.12}',
+                notes="无视目标12%的防御和魔抗",
+            ),
+        ],
+    },
+    "set_hells_lament": {
+        "set_name": "烈焰长啸",
+        "required_pieces": 3,
+        "slot_group": "right",
+        "category_id": "output",
+        "output_set": 1,
+        "set_tier_id": "T3",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：三阶右侧三件套；终结技开启后伤害+35%、暴击伤害+50%，持续20秒。",
+        "aliases": [("地狱哀嚎", "旧名称"), ("地狱哀号", "旧资料别名"), ("地狱哀豪", "OCR常见误写")],
+        "placeholder_set_ids": [
+            "OCR_aeae5a2dee1c4334",
+            "OCR_9a5046f8fe2b3efd",
+            "OCR_f8fbddf9a156cbc8",
+        ],
+        "effects": [
+            _verified_effect(
+                "eff_hell_damage", effect_type="damage_mult", value=0.35,
+                stat_type="damage_bonus", applies_to="all", trigger="on_ultimate",
+                duration=20.0, stack_rule="refresh",
+                notes="终结技开启后，伤害+35%，持续20秒",
+            ),
+            _verified_effect(
+                "eff_hell_cd", effect_type="stat_mod", value=0.50,
+                stat_type="crit_dmg", applies_to="self", trigger="on_ultimate",
+                duration=20.0, stack_rule="refresh",
+                notes="终结技开启后，暴击伤害+50%，持续20秒",
+            ),
+        ],
+    },
+    "set_resolute_prayer": {
+        "set_name": "圣祷决意",
+        "required_pieces": 2,
+        "slot_group": "left",
+        "category_id": "healing",
+        "output_set": 0,
+        "set_tier_id": "inf",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：∞标识二件套；治疗效果+30，攻击+10%。",
+        "effects": [
+            _verified_effect(
+                "eff_resolute_prayer_heal", effect_type="stat_mod", value=30.0,
+                stat_type="healing_effect", category="healing", mechanic_class="heal",
+                enabled_in_optimizer=0, notes="治疗效果+30",
+            ),
+            _verified_effect(
+                "eff_resolute_prayer_atk", effect_type="stat_mod", value=0.10,
+                stat_type="atk_pct", category="output", notes="攻击+10%",
+            ),
+        ],
+    },
+    "set_piercing_verdict": {
+        "set_name": "穿锋天谴",
+        "required_pieces": 2,
+        "slot_group": "left",
+        "category_id": "output",
+        "output_set": 1,
+        "set_tier_id": "inf",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：∞标识二件套；攻击+30%，穿透+3%。",
+        "effects": [
+            _verified_effect(
+                "eff_piercing_verdict_atk", effect_type="stat_mod", value=0.30,
+                stat_type="atk_pct", notes="攻击+30%",
+            ),
+            _verified_effect(
+                "eff_piercing_verdict_pen", effect_type="stat_mod", value=0.03,
+                stat_type="penetration", applies_to="all",
+                condition='{"ignore_def":0.03,"ignore_mres":0.03}',
+                notes="穿透+3%",
+            ),
+        ],
+    },
+    "set_calamity_echo": {
+        "set_name": "灾厄回响",
+        "required_pieces": 3,
+        "slot_group": "right",
+        "category_id": "output",
+        "output_set": 1,
+        "set_tier_id": "T3",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：三阶右侧三件套；施放持续伤害时暴击伤害+20%持续3秒，同时伤害+5%最多10层且永久。",
+        "effects": [
+            _verified_effect(
+                "eff_calamity_echo_cd", effect_type="stat_mod", value=0.20,
+                stat_type="crit_dmg", trigger="on_apply_dot", duration=3.0,
+                stack_rule="refresh", mechanic_class="buff", requires_dot=1,
+                enabled_in_optimizer=0,
+                notes="施放持续伤害时，暴击伤害+20%，持续3秒",
+            ),
+            _verified_effect(
+                "eff_calamity_echo_damage", effect_type="damage_mult", value=0.05,
+                stat_type="damage_bonus", applies_to="all", trigger="on_apply_dot",
+                max_stacks=10, mechanic_class="buff", requires_dot=1,
+                enabled_in_optimizer=0,
+                notes="施放持续伤害时，伤害+5%，最多叠加10次，持续时间永久",
+            ),
+        ],
+    },
+    "set_blood_oath_gale": {
+        "set_name": "血誓狂岚",
+        "required_pieces": 3,
+        "slot_group": "right",
+        "category_id": "output",
+        "output_set": 1,
+        "set_tier_id": "T3",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：三阶右侧三件套；40次单体伤害后伤害+40%，80次后穿透+15%。",
+        "effects": [
+            _verified_effect(
+                "eff_blood_oath_gale_damage", effect_type="damage_mult", value=0.40,
+                stat_type="damage_bonus", applies_to="all",
+                trigger="after_40_single_damage_events",
+                condition='{"counter":"single_target_damage_events","threshold":40}',
+                mechanic_class="buff", enabled_in_optimizer=0,
+                notes="对敌人造成40次单体伤害后，伤害+40%",
+            ),
+            _verified_effect(
+                "eff_blood_oath_gale_pen", effect_type="stat_mod", value=0.15,
+                stat_type="penetration", applies_to="all",
+                trigger="after_80_single_damage_events",
+                condition='{"counter":"single_target_damage_events","threshold":80}',
+                mechanic_class="buff", enabled_in_optimizer=0,
+                notes="对敌人造成80次单体伤害后，穿透+15%",
+            ),
+        ],
+    },
+    "set_twilight_glory": {
+        "set_name": "薄暮荣光",
+        "required_pieces": 3,
+        "slot_group": "right",
+        "category_id": "healing",
+        "output_set": 0,
+        "set_tier_id": "T3",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：三阶右侧三件套；攻击间隔-10%，终结技开启后治疗量+30%持续10秒。",
+        "effects": [
+            _verified_effect(
+                "eff_twilight_glory_interval", effect_type="stat_mod", value=40.0,
+                stat_type="atk_speed", approximate=1,
+                notes="攻击间隔-10%；按当前攻速换算规则近似为+40攻速点",
+            ),
+            _verified_effect(
+                "eff_twilight_glory_heal", effect_type="stat_mod", value=30.0,
+                stat_type="healing_effect", trigger="on_ultimate", duration=10.0,
+                stack_rule="refresh", category="healing", mechanic_class="heal",
+                enabled_in_optimizer=0,
+                notes="终结技开启后，治疗量+30%，持续10秒",
+            ),
+        ],
+    },
+    "set_oathbound_bastion": {
+        "set_name": "誓仇壁垒",
+        "required_pieces": 3,
+        "slot_group": "right",
+        "category_id": "defense",
+        "output_set": 0,
+        "set_tier_id": "T3",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：三阶右侧三件套；进入战斗防御力+30%，同源受击每次减伤+2%最多20%。",
+        "effects": [
+            _verified_effect(
+                "eff_oathbound_bastion_def", effect_type="stat_mod", value=0.30,
+                stat_type="def_pct", trigger="on_deploy", category="defense",
+                notes="进入战斗后，防御力+30%",
+            ),
+            _verified_effect(
+                "eff_oathbound_bastion_dr", effect_type="stat_mod", value=0.02,
+                stat_type="damage_reduction", trigger="on_attacked", max_stacks=10,
+                condition='{"same_attacker":true}', category="defense",
+                enabled_in_optimizer=0,
+                notes="受到来自同一敌人的伤害时，每次减伤提升2%，最多减20%",
+            ),
+        ],
+    },
+    "set_night_terror": {
+        "set_name": "梦魇",
+        "required_pieces": 3,
+        "slot_group": "right",
+        "category_id": "output",
+        "output_set": 1,
+        "set_tier_id": "T1",
+        "game_version": "CN-2026-12",
+        "notes": "2026-12-30国服套装规则截图确认：一阶右侧三件套；暴击后伤害+25%，持续3秒。",
+        "aliases": [("梦魔", "OCR常见误写")],
+        "placeholder_set_ids": ["OCR_1ab48d8a9aa18b6c"],
+        "effects": [
+            _verified_effect(
+                "eff_night_damage", effect_type="damage_mult", value=0.25,
+                stat_type="damage_bonus", applies_to="all", trigger="on_crit",
+                duration=3.0, stack_rule="refresh", mechanic_class="buff",
+                notes="暴击后，伤害+25%，持续3秒",
+            ),
+        ],
+    },
+}
+
+
+def _stable_ocr_set_id(name: str) -> str:
+    return "OCR_" + hashlib.sha1(name.encode("utf-8")).hexdigest()[:16]
+
+
+def _upsert_verified_alias(connection: sqlite3.Connection, set_id: str, set_name: str, alias_text: str, note: str) -> None:
+    row = connection.execute(
+        "SELECT alias_id FROM ocr_aliases WHERE entity_type='set' AND entity_key=? AND alias_text=? LIMIT 1",
+        (set_id, alias_text),
+    ).fetchone()
+    normalized = alias_text.casefold()
+    if row is None:
+        connection.execute(
+            """INSERT INTO ocr_aliases(
+                   entity_type, entity_key, canonical_text, alias_text, normalized_alias,
+                   locale, priority, source, active, notes
+               ) VALUES ('set', ?, ?, ?, ?, ?, 10, 'manual', 1, ?)""",
+            (set_id, set_name, alias_text, normalized, "zh-CN", note),
+        )
+    else:
+        connection.execute(
+            """UPDATE ocr_aliases
+                  SET canonical_text=?, normalized_alias=?, active=1, notes=?
+                WHERE alias_id=?""",
+            (set_name, normalized, note, row[0]),
+        )
+
+
+def _apply_verified_set_corrections(connection: sqlite3.Connection) -> None:
+    for set_id, definition in VERIFIED_SET_DEFINITIONS.items():
+        set_name = str(definition["set_name"])
+        game_version = str(definition["game_version"])
+        existing = connection.execute("SELECT set_name, game_version FROM sets WHERE set_id=?", (set_id,)).fetchone()
+        needs_refresh = (
+            existing is None
+            or str(existing[0] or "") != set_name
+            or str(existing[1] or "") != game_version
+        )
+        if existing is None:
+            connection.execute(
+                """INSERT INTO sets(
+                       set_id, set_name, required_pieces, slot_group, output_set,
+                       set_tier_id, category_id, active, game_version, notes
+                   ) VALUES (?,?,?,?,?,?,?,1,?,?)""",
+                (
+                    set_id, set_name, definition["required_pieces"], definition["slot_group"],
+                    definition["output_set"], definition["set_tier_id"], definition["category_id"],
+                    game_version, definition["notes"],
+                ),
+            )
+        elif needs_refresh:
+            connection.execute(
+                """UPDATE sets
+                      SET set_name=?, required_pieces=?, slot_group=?, output_set=?,
+                          set_tier_id=?, category_id=?, active=1, game_version=?, notes=?
+                    WHERE set_id=?""",
+                (
+                    set_name, definition["required_pieces"], definition["slot_group"],
+                    definition["output_set"], definition["set_tier_id"], definition["category_id"],
+                    game_version, definition["notes"], set_id,
+                ),
+            )
+        if needs_refresh:
+            connection.execute("DELETE FROM set_effects WHERE set_id=?", (set_id,))
+        available_columns = {info[1] for info in connection.execute("PRAGMA table_info(set_effects)")}
+        for effect in definition.get("effects", []):
+            payload = {"set_id": set_id, **effect}
+            columns = [column for column in payload if column in available_columns]
+            values = [payload[column] for column in columns]
+            quoted = ",".join('"' + column.replace('"', '""') + '"' for column in columns)
+            placeholders = ",".join("?" for _ in columns)
+            verb = "INSERT" if needs_refresh else "INSERT OR IGNORE"
+            connection.execute(
+                f"{verb} INTO set_effects ({quoted}) VALUES ({placeholders})",
+                values,
+            )
+        placeholder_ids = list(definition.get("placeholder_set_ids", []))
+        stable_placeholder_id = _stable_ocr_set_id(set_name)
+        if stable_placeholder_id != set_id and stable_placeholder_id not in placeholder_ids:
+            placeholder_ids.append(stable_placeholder_id)
+        for placeholder_id in placeholder_ids:
+            if placeholder_id == set_id:
+                continue
+            if connection.execute("SELECT 1 FROM sets WHERE set_id=?", (placeholder_id,)).fetchone() is None:
+                continue
+            connection.execute("UPDATE equipment SET set_id=? WHERE set_id=?", (set_id, placeholder_id))
+            connection.execute("UPDATE set_evolutions SET from_set_id=? WHERE from_set_id=?", (set_id, placeholder_id))
+            connection.execute("UPDATE set_evolutions SET to_set_id=? WHERE to_set_id=?", (set_id, placeholder_id))
+            connection.execute("DELETE FROM sets WHERE set_id=?", (placeholder_id,))
+        connection.execute(
+            "UPDATE ocr_aliases SET canonical_text=? WHERE entity_type='set' AND entity_key=?",
+            (set_name, set_id),
+        )
+        for alias_text, note in definition.get("aliases", []):
+            _upsert_verified_alias(connection, set_id, set_name, alias_text, note)
+
+
 def seed_v22_defaults(connection: sqlite3.Connection, data_path: str | Path | None = None) -> None:
     """Seed packaged V2.2 data exported from the design document."""
     path = Path(data_path) if data_path else Path(__file__).with_name("equipment_v22_seed.json")
@@ -191,6 +624,7 @@ def seed_v22_defaults(connection: sqlite3.Connection, data_path: str | Path | No
         "INSERT OR IGNORE INTO game_rules(rule_key, rule_value, value_type, description, game_version, source) VALUES (?, ?, ?, ?, ?, ?)",
         [("max_hero_level", "60", "number", "当前英雄等级上限", "CN-2026-08", "manual"),
          ("hero_level_mode", "fixed_max", "string", "装备优化只计算满级英雄", "CN-2026-08", "manual"),
-         ("attack_speed_points_per_ratio", "100", "number", "攻击速度面板点数换算：100点按+1.0攻速比率计算，可在实测后调整", "CN-2026-08", "manual"),
+         ("attack_speed_points_per_ratio", "400", "number", "攻击速度点数换算：每100额外攻速约提升25%攻击频率；总攻速包含基础100、全局加成与装备", "CN-2026-12", "community"),
          ("use_darkfall", "false", "boolean", "V2.2暂不计算暗陨宝石", "CN-2026-08", "manual")],
     )
+    _apply_verified_set_corrections(connection)

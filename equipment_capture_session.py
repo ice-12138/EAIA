@@ -174,12 +174,14 @@ class CaptureSession:
             capture_error=error,
         )
 
-    def mark_recognized(self, sequence: int) -> None:
+    def mark_recognized(self, sequence: int, *, item_id: str | None = None) -> None:
         recognized_count = 0
         for entry in self.manifest["items"]:
             if int(entry["sequence"]) == int(sequence):
                 entry["recognized"] = True
                 entry["recognized_at"] = _utc_now()
+                if item_id is not None:
+                    entry["item_id"] = item_id
             if entry.get("recognized"):
                 recognized_count += 1
         self.manifest["recognized_count"] = recognized_count
@@ -256,17 +258,16 @@ class CaptureOnlyEquipmentScanner(FastEquipmentScanner):
                     row=logical_row,
                     column=column,
                 )
-                # Bounded scans are coordinate-driven; color must not suppress
-                # a click at a requested position.
-                allow_unchanged = self.equipment_count is None and self._slot_selected(current, x, y)
+                is_selected = lambda image: self._slot_selected(image, x, y)
                 captured = self.workflow.capture_item(
                     logical_row,
                     column,
                     x,
                     y,
-                    allow_unchanged=allow_unchanged,
+                    allow_unchanged=is_selected(current),
                     before_path=current_path,
                     before_image=current,
+                    selection_confirmed=is_selected,
                 )
                 # Carry the newest stable frame forward for the next visual
                 # change check, but save a separate immutable frame for OCR.
@@ -288,16 +289,22 @@ class OfflineEquipmentRecognizer:
         session: CaptureSession,
         *,
         progress_callback: Callable[[dict], None] | None = None,
+        claimed_ids: set[str] | None = None,
     ):
         self.workflow = workflow
         self.session = session
         self.progress_callback = progress_callback
+        self.claimed_ids = claimed_ids
 
     def recognize(self, *, retry_recognized: bool = False) -> list[dict]:
         entries = self.session.items
         pending = [
             item for item in entries if retry_recognized or not item.get("recognized")
         ]
+        if self.claimed_ids is not None:
+            self.claimed_ids.clear()
+            if not retry_recognized:
+                self.claimed_ids.update(item["item_id"] for item in entries if item.get("recognized") and item.get("item_id"))
         total = len(entries)
         records: list[dict] = []
         self.session.set_status("recognizing", device_released=True)
@@ -305,8 +312,10 @@ class OfflineEquipmentRecognizer:
             for entry in pending:
                 captured = self.session.as_captured(entry)
                 record = self.workflow.recognize_captured_item(captured)
-                self.workflow.persist_record(record)
-                self.session.mark_recognized(int(entry["sequence"]))
+                imported = self.workflow.persist_record(record)
+                self.session.mark_recognized(
+                    int(entry["sequence"]), item_id=imported.get("item_id") if imported else None,
+                )
                 records.append(record)
                 if self.progress_callback is not None:
                     self.progress_callback(

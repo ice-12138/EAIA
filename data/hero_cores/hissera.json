@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "HISSERA",
+    "name": "希瑟拉",
+    "title": "蛊蛇魅影",
+    "faction": "贯星之箭 / 混沌征服者",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "希瑟拉是一名擅长对单&对空的核心输出英雄，通过终结技召唤蛇吻者进行高频攻击。拥有防御降低、无视防御、攻速特化等特性。在竞技场单体、对空输出挑战中，承担核心输出手的职责。",
+    "base_stats": {
+      "atk": 4376.0,
+      "hp": 12704.0,
+      "def": 1006.0,
+      "mres": 1006.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "希瑟拉是一名擅长对单&对空的核心输出英雄，通过终结技召唤蛇吻者进行高频攻击。拥有防御降低、无视防御、攻速特化等特性。在竞技场单体、对空输出挑战中，承担核心输出手的职责。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 12704.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4376.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 1006.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 1006.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 15,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成120%伤害，会优先攻击空中单位。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "232101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "圣血献祭",
+        "type": "ultimate",
+        "description": "在攻击范围内召唤蛇吻者。召唤时会对蛇吻者周围最多8名敌人造成一次100%的范围伤害。自身当前生命大于30%时会造成当前生命值40%的生命扣除。 关联效果：蛇吻者：快速对主人攻击范围内的1名敌人射击，初始状态可以射击15次，每次造成240%的伤害。次数耗尽后蛇吻者会自然消亡。优先攻击空中目标。箭矢击中已阵亡的目标时会返回次数。场上最多存在3个。；生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。",
+        "coefficient": 1.0,
+        "target_cap": 8,
+        "duration": 2.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323214,
+              "name": "蛇吻者",
+              "description": "快速对主人攻击范围内的1名敌人射击，初始状态可以射击15次，每次造成240%的伤害。次数耗尽后蛇吻者会自然消亡。优先攻击空中目标。箭矢击中已阵亡的目标时会返回次数。场上最多存在3个。"
+            },
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            }
+          ],
+          "client_skill_id": "232103",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "黑暗圣灵",
+        "type": "passive",
+        "description": "英雄自身持续对同一目标造成伤害会使攻击间隔缩短5%，最多叠加6层，在英雄自身未造成伤害6秒后消失，转为每秒额外恢复2%怒气。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "232105",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "猎命之牙",
+        "type": "passive",
+        "description": "自身无视目标15%防御，自身或周围2格范围内每有1名友方生命低于70%时，额外获得5%无视效果，最多叠加3次。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "232109",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "232198",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "攻击范围内有英雄撤退、死亡、怪物死亡或自身召唤物消亡时，提升15%攻击，持续10秒，且下次普攻转为造成200%伤害同时对目标附加防御降低。"
+      },
+      {
+        "level": 2,
+        "description": "攻击范围内有英雄撤退、死亡、怪物或自身召唤物消亡时，提升15%攻击，持续10秒，且下次普攻转为造成200%伤害同时对目标附加防御降低。若自身生命60%以下时触发，持续时间增加5秒，提升攻击增加到20%。"
+      },
+      {
+        "level": 3,
+        "description": "蛇吻者攻击有10%概率增加1次射击次数。击杀目标可增加4次，每20秒最多触发1次。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "天赋触发时，自身伤害提升15%，对精英和首领单位伤害额外提升10%，持续10秒"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "贯星之箭",
+        "混沌征服者"
+      ],
+      "tags": [
+        "可对空",
+        "召唤",
+        "无视防御",
+        "单体物理攻击"
+      ],
+      "cost": 15,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2321
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "圣血献祭",
+      "kind": "ultimate",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": 8,
+      "duration": 2.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：黑暗圣灵、猎命之牙、伤害提升：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：圣血献祭",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/sythra?lang=zh",
+      "updated_at": "2026-12-23T11:36:02.015Z"
+    }
+  ]
+}

@@ -1,11 +1,14 @@
 """Allowlisted user-facing CRUD for EAIA SQLite data."""
 from __future__ import annotations
+import json
 import sqlite3
 import threading
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Mapping
+
+from equipment_special import equipment_special
 
 class DataManagerError(ValueError):
     pass
@@ -149,14 +152,8 @@ def _calculate_equipment(db, item_ids=None):
     try:
         optimizer.initialize()
         selected = set(item_ids) if item_ids is not None else None
-        if selected is None:
-            optimizer.load_equipment()
-        else:
-            for item_id in selected:
-                try:
-                    optimizer.load_equipment([item_id])
-                except Exception:
-                    pass
+        if selected is None or selected:
+            optimizer._load_equipment(None if selected is None else list(selected))
         exclusions = dict(optimizer.projection_exclusions)
     finally:
         optimizer.close()
@@ -204,6 +201,12 @@ def refresh_equipment_calculability(db, item_id):
         cache.update(results)
 
 
+def invalidate_equipment_calculability(db, item_id):
+    """Refresh scanned items together when the inventory is next requested."""
+    with _calculability_cache_lock:
+        _calculability_cache.get(Path(db).resolve(), {}).pop(str(item_id), None)
+
+
 def _annotate_hero_core_calculability(db, rows):
     """Annotate inventory rows from the cached HeroCore projection gate."""
     path = Path(db).resolve()
@@ -212,11 +215,9 @@ def _annotate_hero_core_calculability(db, rows):
     if missing:
         # This is only a compatibility fallback for callers that do not start
         # the HTTP service through create_server().
-        if len(missing) == len(rows):
-            initialize_equipment_calculability(path)
-        else:
-            for item_id in missing:
-                refresh_equipment_calculability(path, item_id)
+        _, results = _calculate_equipment(path, missing)
+        with _calculability_cache_lock:
+            _calculability_cache.setdefault(path, {}).update(results)
     with _calculability_cache_lock:
         cached = dict(_calculability_cache.get(path, {}))
 
@@ -233,7 +234,7 @@ def list_equipment(db):
                     COALESCE(e.quality_id,e.tier) quality_id,q.quality_name,
                     COALESCE(e.enhancement_level,e.level,0) enhancement_level,
                     COALESCE(e.item_locked,e.locked,0) locked,e.available,e.equipped_hero_id,e.source,e.notes,
-                    CASE WHEN COALESCE(e.is_ancient,0)=1 OR instr(COALESCE(er.quality_text,''),'上古')>0 THEN 1 ELSE 0 END is_ancient
+                    COALESCE(e.is_ancient,0) is_ancient, er.raw_result
              FROM equipment e
              LEFT JOIN equipment_slots sl ON sl.slot_id=COALESCE(e.slot_id,e.slot)
              LEFT JOIN sets s ON s.set_id=e.set_id
@@ -255,6 +256,14 @@ def list_equipment(db):
                 items[x["item_id"]]["stats"].append(st)
         rows=list(items.values())
         for row in rows:
+            raw_result = row.pop("raw_result")
+            try:
+                recognition = json.loads(raw_result) if raw_result else {}
+            except (TypeError, json.JSONDecodeError):
+                recognition = {}
+            special = equipment_special(recognition if isinstance(recognition, dict) else {})
+            special["is_ancient"] = bool(row["is_ancient"] or special["is_ancient"])
+            row.update(special)
             base_quality=str(row.get("quality_id") or "")
             if row.get("is_ancient") and base_quality in ANCIENT_UI_BY_BASE:
                 virtual_id, display_name=ANCIENT_UI_BY_BASE[base_quality]

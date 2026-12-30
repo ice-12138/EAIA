@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "DEMI",
+    "name": "黛米",
+    "title": "秘咒之鼓",
+    "faction": "诅咒神教",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "黛米拥有永久隐身、攻速特化特性，既能打出超高的AOE爆发，还能对敌人造成减速与禁疗。身为诅咒神教领主，还能使阵营小队成员对受到黛米群体减速效果影响的敌人造成更高伤害。在装备副本Ⅰ、竞技场群体输出挑战中有着极为出色的表现。",
+    "base_stats": {
+      "atk": 4308.0,
+      "hp": 13251.0,
+      "def": 1435.0,
+      "mres": 2015.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.7
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "黛米拥有永久隐身、攻速特化特性，既能打出超高的AOE爆发，还能对敌人造成减速与禁疗。身为诅咒神教领主，还能使阵营小队成员对受到黛米群体减速效果影响的敌人造成更高伤害。在装备副本Ⅰ、竞技场群体输出挑战中有着极为出色的表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 13251.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4308.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 1435.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2015.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.7,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 21,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "对范围内最多10个敌人附加减速。 关联效果：减速：移动速度降低50%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 10,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200034,
+              "name": "减速",
+              "description": "移动速度降低50%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "222301",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "破灭之章",
+        "type": "ultimate",
+        "description": "暂时解除隐身并开始演奏破灭之章：普攻改为对范围内最多10个敌人造成280%的范围伤害并附加减速和禁疗。 关联效果：减速：移动速度降低50%，同类效果取最高；禁疗：无法回复生命值",
+        "coefficient": 2.8,
+        "target_cap": 10,
+        "duration": 18.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200034,
+              "name": "减速",
+              "description": "移动速度降低50%，同类效果取最高"
+            },
+            {
+              "id": 200104,
+              "name": "禁疗",
+              "description": "无法回复生命值"
+            }
+          ],
+          "client_skill_id": "222303",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "死亡之舞",
+        "type": "passive",
+        "description": "破灭之章期间每次普攻若命中至少3个敌人，提升自身5%的穿透，这个效果最多叠加5层，持续到破灭之章结束。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222305",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "幽暗之契",
+        "type": "passive",
+        "description": "隐身期间受到的伤害降低30%并每秒恢复10%的生命。破灭之章期间每次造成伤害会回复自身5%的生命。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222307",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "禁忌学识Ⅲ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n阵营小队成员对受到减速、眩晕、冰冻、定身等控制效果影响的敌人增伤30%。\n阵营小队成员根据初始普攻范围内敌人数量增加造成的伤害，每个敌人增加5%，最多增加35%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222365",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "永久隐身，但战斗中生命上限降低55%。攻速特化。"
+      },
+      {
+        "level": 2,
+        "description": "永久隐身，但战斗中生命上限降低45%。攻速特化。"
+      },
+      {
+        "level": 3,
+        "description": "永久隐身，但战斗中生命上限降低35%。攻速特化。"
+      },
+      {
+        "level": 4,
+        "description": "死亡之舞的层数叠满时，破灭之章的攻击范围变大，攻速提高150。"
+      },
+      {
+        "level": 5,
+        "description": "暴击伤害+15%"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "诅咒神教"
+      ],
+      "tags": [
+        "可对空",
+        "隐身",
+        "禁疗",
+        "群体魔法攻击"
+      ],
+      "cost": 21,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2223
+    }
+  },
+  "state": {},
+  "buffs": {
+    "ultimate_transform_active": {
+      "duration": 18.0,
+      "modifiers": {}
+    }
+  },
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 10,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "破灭之章",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 10,
+      "duration": 18.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "skill",
+        "non_damage"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [
+    {
+      "id": "ultimate_transform_apply",
+      "event": "ULT_CAST_START",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "apply_buff",
+          "buff": "ultimate_transform_active",
+          "duration": 18.0
+        }
+      ]
+    },
+    {
+      "id": "ultimate_transform_basic",
+      "event": "BASIC_ATTACK_BEFORE_DAMAGE",
+      "priority": 5,
+      "condition": "buff.ultimate_transform_active == true",
+      "actions": [
+        {
+          "type": "set_event_coefficient",
+          "value": 0.0
+        },
+        {
+          "type": "deal_damage",
+          "coefficient": 2.8,
+          "hit_count": 1,
+          "target_cap": 10,
+          "can_crit": true,
+          "source": "ultimate_transformed_basic",
+          "tags": [
+            "ultimate",
+            "physical",
+            "direct_damage",
+            "aoe"
+          ]
+        }
+      ]
+    }
+  ],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：死亡之舞、幽暗之契、禁忌学识Ⅲ",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：破灭之章",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/demi?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.142Z"
+    }
+  ]
+}

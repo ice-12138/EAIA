@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "VERA",
+    "name": "维菈",
+    "title": "荒沙猎影",
+    "faction": "贯星之箭",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "维菈是一名可以完全无视敌人防御力的单体输出核心，集控制、物理易伤、复制攻击等多种输出手段于一身。\n独特的弹匣机制可以使维菈提前装填弹药、连续多次施放终极技。在装备III中可以高效解决中路飞行怪物，面对波次刷新怪物的环境时也具有一定优势。",
+    "base_stats": {
+      "atk": 3795.0,
+      "hp": 11387.0,
+      "def": 904.0,
+      "mres": 888.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "DEF"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "维菈是一名可以完全无视敌人防御力的单体输出核心，集控制、物理易伤、复制攻击等多种输出手段于一身。\n独特的弹匣机制可以使维菈提前装填弹药、连续多次施放终极技。在装备III中可以高效解决中路飞行怪物，面对波次刷新怪物的环境时也具有一定优势。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11387.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3795.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 904.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 888.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 12,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "消耗1枚狙击弹或者破灭弹，对范围内的1名敌人进行攻击。弹匣为空或攻击范围内没有敌人时重新装填1枚狙击弹,直至装满弹匣。 关联效果：狙击弹：一种特殊弹药。对目标造成无视防御力15%的150%的穿刺伤害。；破灭弹：一种特殊弹药。对目标造成无视防御力30%的250%的穿刺伤害，并施加50%减速，持续3秒。",
+        "coefficient": 0.15,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323568,
+              "name": "狙击弹",
+              "description": "一种特殊弹药。对目标造成无视防御力15%的150%的穿刺伤害。"
+            },
+            {
+              "id": 323562,
+              "name": "破灭弹",
+              "description": "一种特殊弹药。对目标造成无视防御力30%的250%的穿刺伤害，并施加50%减速，持续3秒。"
+            }
+          ],
+          "client_skill_id": "235601",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "视界校准",
+        "type": "ultimate",
+        "description": "立即获得1个装满凝时弹的临时弹匣。持有凝时弹时，攻击间隔增长30%。凝时弹消耗完毕后，解除终结技减益效果。同时，若弹匣为空，自动填装1个弹匣的狙击弹。 关联效果：凝时弹：一种特殊弹药。对目标造成无视所有防御力的450%的穿刺伤害，并附加持续1秒的眩晕和持续5秒的20%物理易伤。；狙击弹：一种特殊弹药。对目标造成无视防御力15%的130%的穿刺伤害。",
+        "coefficient": 4.5,
+        "target_cap": 1,
+        "duration": 2.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 3235611,
+              "name": "凝时弹",
+              "description": "一种特殊弹药。对目标造成无视所有防御力的450%的穿刺伤害，并附加持续1秒的眩晕和持续5秒的20%物理易伤。"
+            },
+            {
+              "id": 323561,
+              "name": "狙击弹",
+              "description": "一种特殊弹药。对目标造成无视防御力15%的130%的穿刺伤害。"
+            }
+          ],
+          "client_skill_id": "235603",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "渐进火力",
+        "type": "passive",
+        "description": "每次消耗弹药时，自身获得3%伤害提升，最高提升60%，持续10秒。重新进行装填时重置。此外，每消耗5枚弹药，获得持续10秒的20%对空伤害增加。",
+        "coefficient": 0.03,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "235605",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "轨迹折射",
+        "type": "passive",
+        "description": "消耗破灭弹及凝时弹进行攻击时，会对相同目标进行1次伤害降低30%的复制攻击，每10秒最多触发1次。若目标已经死亡，则会攻击范围内生命值最高的敌方单位。 关联效果：破灭弹：一种特殊弹药。对目标造成无视防御力30%的250%的穿刺伤害，并施加50%减速，持续3秒。；凝时弹：一种特殊弹药。对目标造成无视防御力的250%的穿刺伤害，并附加持续1秒的眩晕和持续5秒的20%物理易伤。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323562,
+              "name": "破灭弹",
+              "description": "一种特殊弹药。对目标造成无视防御力30%的250%的穿刺伤害，并施加50%减速，持续3秒。"
+            },
+            {
+              "id": 323563,
+              "name": "凝时弹",
+              "description": "一种特殊弹药。对目标造成无视防御力的250%的穿刺伤害，并附加持续1秒的眩晕和持续5秒的20%物理易伤。"
+            }
+          ],
+          "client_skill_id": "235607",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "武器弹匣内可装填5枚弹药。上阵时，装填1个弹匣的狙击弹。"
+      },
+      {
+        "level": 2,
+        "description": "武器弹匣内可装填7枚弹药。上阵时，装填1个弹匣的狙击弹，且装填狙击弹时额外装填1枚。友方射手英雄释放终结技时，装填1枚破灭弹。"
+      },
+      {
+        "level": 3,
+        "description": "拥有凝时弹时，轨迹折射不再拥有触发间隔。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "装填破灭弹时，额外装填1枚对应弹药。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "贯星之箭"
+      ],
+      "tags": [
+        "单体物理攻击",
+        "无视防御",
+        "可对空"
+      ],
+      "cost": 12,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 6,
+      "source_hero_id": 2356
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 0.15,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "视界校准",
+      "kind": "ultimate",
+      "coefficient": 4.5,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 2.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：渐进火力、轨迹折射",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/vera?lang=zh",
+      "updated_at": "2026-12-23T11:36:02.439Z"
+    }
+  ]
+}

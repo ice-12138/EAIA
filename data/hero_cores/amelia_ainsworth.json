@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "AMELIA_AINSWORTH",
+    "name": "阿玫莉亚",
+    "title": "寒银绝手",
+    "faction": "暮影之刃",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "阿玫莉亚是暮影之刃追击流玩法循环的关键核心领主，自身拥有极强的对空双目标输出能力，可以无视距离发动无视防御追击。通过和队友的追击配合能快速叠加终结技期的输出增益，在终结技期间短时间内打出大量追击伤害。此外还能为团队提供追击频率提升、防御降低等多种增益。在面对堕天双生等双目标输出环境中有着重要地位。",
+    "base_stats": {
+      "atk": 4409.0,
+      "hp": 13097.0,
+      "def": 1006.0,
+      "mres": 989.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "阿玫莉亚是暮影之刃追击流玩法循环的关键核心领主，自身拥有极强的对空双目标输出能力，可以无视距离发动无视防御追击。通过和队友的追击配合能快速叠加终结技期的输出增益，在终结技期间短时间内打出大量追击伤害。此外还能为团队提供追击频率提升、防御降低等多种增益。在面对堕天双生等双目标输出环境中有着重要地位。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 13097.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4409.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 1006.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 989.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 16,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对范围内最多2个敌人各造成120%的伤害。若范围内只有1个敌人，则对其造成2次60%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 2,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "238001",
+          "hit_count": 2
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "谢幕追偿",
+        "type": "ultimate",
+        "description": "$49",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "238003",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "暗幕合奏",
+        "type": "passive",
+        "description": "触发绯银贯射时，获得5%攻击力提升，持续5秒，可叠加5层。每次对携带围猎的目标造成伤害时，减少绯银贯射当前冷却时间3秒。场上有追击技能触发时，减少绯银贯射当前冷却时间2秒，每1秒最多触发1次。 关联效果：绯银贯射：对场上最多2个携带围猎的目标进行1次无视距离的追击，造成260%的伤害并获得1层税银。若场上不存在携带围猎的目标，则对普攻范围内最多2个目标进行追击。；围猎：携带者受到的追击伤害提升30%，不可被驱散。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323803,
+              "name": "绯银贯射",
+              "description": "对场上最多2个携带围猎的目标进行1次无视距离的追击，造成260%的伤害并获得1层税银。若场上不存在携带围猎的目标，则对普攻范围内最多2个目标进行追击。"
+            },
+            {
+              "id": 323800,
+              "name": "围猎",
+              "description": "携带者受到的追击伤害提升30%，不可被驱散。"
+            }
+          ],
+          "client_skill_id": "238007",
+          "hit_count": 6,
+          "hit_interval": 1.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "无声剖解",
+        "type": "passive",
+        "description": "绯银贯射和终结技会对伤害的目标附加防御降低，自身对携带围猎的目标造成所有伤害额外无视其40%的防御。 关联效果：绯银贯射：对场上最多2个携带围猎的目标进行1次无视距离的追击，造成260%的伤害并获得1层税银。若场上不存在携带围猎的目标，则对普攻范围内最多2个目标进行追击。；防御降低：防御降低30%，同类效果取最高；围猎：携带者受到的追击伤害提升30%，不可被驱散。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323803,
+              "name": "绯银贯射",
+              "description": "对场上最多2个携带围猎的目标进行1次无视距离的追击，造成260%的伤害并获得1层税银。若场上不存在携带围猎的目标，则对普攻范围内最多2个目标进行追击。"
+            },
+            {
+              "id": 200053,
+              "name": "防御降低",
+              "description": "防御降低30%，同类效果取最高"
+            },
+            {
+              "id": 323800,
+              "name": "围猎",
+              "description": "携带者受到的追击伤害提升30%，不可被驱散。"
+            }
+          ],
+          "client_skill_id": "238008",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "暮影之锋Ⅲ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n阵营小队成员每次触发追击技能时，提升所有小队成员4%的追击伤害，持续10秒，最多叠加10次。\n领主终结技持续期间，阵营小队成员释放追击技能会减少对应技能50%的冷却时间，如果是终结技则会回复50%怒气。每个技能每5秒最多触发1次。",
+        "coefficient": 0.04,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "238065",
+          "hit_count": 3,
+          "hit_interval": 5.0
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每5秒获得1层税银。每15秒，触发1次绯银贯射。场上友方每触发1次追击技能，或有敌人被附加或刷新围猎时，自身获得1层税银。"
+      },
+      {
+        "level": 2,
+        "description": "税银的叠加上限提高至60层。释放终结技时，先获得15层税银。"
+      },
+      {
+        "level": 3,
+        "description": "攻击+300"
+      },
+      {
+        "level": 4,
+        "description": "释放终结技时，每有1层税银，终结技伤害提升1%。"
+      },
+      {
+        "level": 5,
+        "description": "穿透+8%"
+      }
+    ],
+    "metadata": {
+      "quality": null,
+      "faction_list": [
+        "暮影之刃"
+      ],
+      "tags": [
+        "可对空",
+        "队友增益",
+        "双目标攻击",
+        "超远射程",
+        "单体物理攻击"
+      ],
+      "cost": 16,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": null,
+      "source_hero_id": 3770410
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 2,
+      "target_cap": 2,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "谢幕追偿",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 10.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：暗幕合奏、无声剖解、暮影之锋Ⅲ",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/amelia-ainsworth?lang=zh",
+      "updated_at": "2026-12-23T11:36:02.845Z"
+    }
+  ]
+}

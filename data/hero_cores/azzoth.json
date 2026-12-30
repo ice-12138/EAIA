@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "AZZOTH",
+    "name": "阿索斯",
+    "title": "硫火大公",
+    "faction": "炼狱爆破",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "有其母必有其子。兹丽忒的儿子能轻轻松松地用火魔法造成暴击伤害。",
+    "base_stats": {
+      "atk": 3633.0,
+      "hp": 8579.0,
+      "def": 604.0,
+      "mres": 1831.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 800.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "有其母必有其子。兹丽忒的儿子能轻轻松松地用火魔法造成暴击伤害。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 8579.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3633.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 604.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 1831.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成110%伤害，造成暴击时会灼烧目标。 关联效果：灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存",
+        "coefficient": 1.1,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            }
+          ],
+          "client_skill_id": "214101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "极乐之血",
+        "type": "ultimate",
+        "description": "开启后，暴击伤害增加120%，暴击率增加20%，之后暴击率每秒提升5%，持续30秒或造成10次暴击之后结束。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 30.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "214104",
+          "hit_count": 10,
+          "rage_cost": 900.0,
+          "initial_rage": 800.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "致命欢愉",
+        "type": "passive",
+        "description": "普攻造成暴击时，有35%概率额外造成一次100%的伤害",
+        "coefficient": 1.0,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "214106",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每造成3次暴击，自身回复10%怒气"
+      },
+      {
+        "level": 2,
+        "description": "暴击率+5%"
+      },
+      {
+        "level": 3,
+        "description": "极乐之血不再限制暴击次数"
+      },
+      {
+        "level": 4,
+        "description": "所有伤害+5%"
+      },
+      {
+        "level": 5,
+        "description": "极乐之血持续期间，暴击目标会把灼烧蔓延至周围1圈敌人身上"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "炼狱爆破"
+      ],
+      "tags": [],
+      "cost": 18,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2141
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.1,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "极乐之血",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 10,
+      "target_cap": 1,
+      "duration": 30.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：致命欢愉",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/azzoth?lang=zh",
+      "updated_at": "2026-12-16T12:52:50.791Z"
+    }
+  ]
+}

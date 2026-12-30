@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "TORODOR",
+    "name": "托罗多",
+    "title": "不屈蛮牛",
+    "faction": "噩梦议会",
+    "role": "守护者",
+    "damage_type": "physical",
+    "mechanic_summary": "托罗多是一位可以在受到致命伤害重生一次，也可以降低敌人防御并造成眩晕，并且拥有强力领主技能为阵营角色提供增益的守护者角色。",
+    "base_stats": {
+      "atk": 4513.0,
+      "hp": 28316.0,
+      "def": 3213.0,
+      "mres": 700.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "托罗多是一位可以在受到致命伤害重生一次，也可以降低敌人防御并造成眩晕，并且拥有强力领主技能为阵营角色提供增益的守护者角色。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 28316.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4513.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3213.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 700.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 8.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 25,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "205801",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "恶火缠身",
+        "type": "ultimate",
+        "description": "开启后，自身攻速增加80，造成伤害提升120%，同时攻击范围内多名敌人，持续30秒。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 31.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "205803",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "残忍践踏",
+        "type": "skill",
+        "description": "攻击有30%概率触发一次范围攻击多名敌人，造成90%的范围伤害并对目标附加眩晕。恶火缠身持续期间触发概率增加5%，攻击范围变化。 关联效果：眩晕：处于眩晕状态，无法行动",
+        "coefficient": 0.9,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200022,
+              "name": "眩晕",
+              "description": "处于眩晕状态，无法行动"
+            }
+          ],
+          "client_skill_id": "205806",
+          "hit_count": 1,
+          "cooldown": 0.1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_4",
+        "name": "恶火重生",
+        "type": "passive",
+        "description": "首次死亡后会获得重生，恢复100%生命值和100%怒气，每次上场只能触发1次。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "205807",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "噩梦之力Ⅲ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n每名阵营小队成员上阵时，依次增加所有场上阵营小队成员5%、10%、20%、35%的攻速（最高35%），但阵营小队成员受到的治疗效果降低15%。\n阵营小队成员的普通攻击有30%概率造成额外一次伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "205865",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "托罗多攻击时，敌人防御降低，持续5秒。"
+      },
+      {
+        "level": 2,
+        "description": "托罗多攻击时，敌人防御降低，持续5秒。托罗多入场或重生后，攻击和防御提升20%，持续15秒。"
+      },
+      {
+        "level": 3,
+        "description": "终结技期间残忍践踏的范围扩大20%"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "恶火缠身持续期间，残忍践踏触发概率+10%"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "噩梦议会"
+      ],
+      "tags": [
+        "队友增益",
+        "强控制",
+        "生存"
+      ],
+      "cost": 25,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 11,
+      "source_hero_id": 2058
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 8.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "恶火缠身",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 31.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "残忍践踏",
+      "kind": "skill",
+      "coefficient": 0.9,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 0.1,
+      "initial_cooldown": 0.1,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：恶火重生、噩梦之力Ⅲ",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：残忍践踏",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/torodor?lang=zh",
+      "updated_at": "2026-12-16T12:52:50.236Z"
+    }
+  ]
+}

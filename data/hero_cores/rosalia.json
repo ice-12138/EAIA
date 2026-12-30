@@ -1,0 +1,434 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ROSALIA",
+    "name": "罗莎莉娅",
+    "title": "灵彩绮梦",
+    "faction": "诅咒神教",
+    "role": "战士",
+    "damage_type": "magic",
+    "mechanic_summary": "罗莎莉娅是一名能超远距离进行群体魔法输出与击退的战士。罗莎莉娅通过超远距离涂绘地面格子，使敌人进入涂绘地块时受到范围魔法伤害和魔抗降低，还会受到灼煤、深寒等不同的地面效果。终结技可以有效进行群体击退。在群体控制与输出端均有较优异表现。",
+    "base_stats": {
+      "atk": 4718.0,
+      "hp": 19185.0,
+      "def": 3248.0,
+      "mres": 1263.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 10.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 900.0,
+      "auto_per_second": 12.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "罗莎莉娅是一名能超远距离进行群体魔法输出与击退的战士。罗莎莉娅通过超远距离涂绘地面格子，使敌人进入涂绘地块时受到范围魔法伤害和魔抗降低，还会受到灼煤、深寒等不同的地面效果。终结技可以有效进行群体击退。在群体控制与输出端均有较优异表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 19185.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4718.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3248.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 1263.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 10.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 12.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "将范围里一排地块用随机颜色（红、黄、蓝）涂绘，持续20秒。 关联效果：红：范围内持续对敌人附加5秒灼烧效果。；黄：范围内受到自身的伤害提升20%。；蓝：范围内每2秒对敌人附加1层深寒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323440,
+              "name": "红",
+              "description": "范围内持续对敌人附加5秒灼烧效果。"
+            },
+            {
+              "id": 323441,
+              "name": "黄",
+              "description": "范围内受到自身的伤害提升20%。"
+            },
+            {
+              "id": 323442,
+              "name": "蓝",
+              "description": "范围内每2秒对敌人附加1层深寒。"
+            }
+          ],
+          "client_skill_id": "234401",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "溢彩",
+        "type": "ultimate",
+        "description": "终结技开启后，每次普通攻击改为对最多12个敌人造成800%的范围魔法伤害并击退其中离自身较近的目标，每次还会将普通攻击范围里的地块随机涂绘。终结技期间自身受到伤害降低50%。",
+        "coefficient": 8.0,
+        "target_cap": 12,
+        "duration": 25.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "234411",
+          "hit_count": 1,
+          "rage_cost": 900.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "定格",
+        "type": "passive",
+        "description": "敌人进入相同涂绘地块时会额外造成300%的范围魔法伤害，并附加定身。 关联效果：定身：处于定身状态，无法移动",
+        "coefficient": 3.0,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200027,
+              "name": "定身",
+              "description": "处于定身状态，无法移动"
+            }
+          ],
+          "client_skill_id": "234413",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "夺色",
+        "type": "passive",
+        "description": "自身击杀敌人时，可以提升自身攻击力10%，持续12秒，最多可叠加至30%的攻击力提升。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 12.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "234415",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "色相重构",
+        "type": "passive",
+        "description": "英雄图鉴激活魂灵画匠皮埃尔后，自身被击败或者撤退时，会给周围一圈友方附加【怒气恢复】。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "234490",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "色相重构",
+        "type": "bond",
+        "description": "英雄图鉴激活魂灵画匠皮埃尔后，自身死亡或者撤退时，会给周围一圈友方附加怒气恢复。 关联效果：怒气恢复：每秒怒气恢复2%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100096,
+              "name": "怒气恢复",
+              "description": "每秒怒气恢复2%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "进入涂绘地块的敌人会立即受到一次300%的范围魔法伤害，每个敌人8秒冷却时间。"
+      },
+      {
+        "level": 2,
+        "description": "进入涂绘地块的敌人会立即受到一次300%的范围魔法伤害并附加魔抗降低，每个敌人8秒冷却时间。"
+      },
+      {
+        "level": 3,
+        "description": "进入涂绘地块的敌人会立即受到一次300%的范围魔法伤害并附加魔抗降低，每个敌人8秒冷却时间。终结技释放时会刷新所有敌人的触发冷却时间，并且在终结技期间缩短这个冷却时间4秒。"
+      },
+      {
+        "level": 4,
+        "description": "上场时立即获得100%的怒气，并且上场后前20秒伤害增加20%"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "诅咒神教"
+      ],
+      "tags": [
+        "强控制",
+        "超远射程",
+        "群体魔法攻击"
+      ],
+      "cost": 20,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2344
+    }
+  },
+  "state": {},
+  "buffs": {
+    "ultimate_transform_active": {
+      "duration": 25.0,
+      "modifiers": {}
+    }
+  },
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "溢彩",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 12,
+      "duration": 25.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "skill",
+        "non_damage"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [
+    {
+      "id": "ultimate_transform_apply",
+      "event": "ULT_CAST_START",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "apply_buff",
+          "buff": "ultimate_transform_active",
+          "duration": 25.0
+        }
+      ]
+    },
+    {
+      "id": "ultimate_transform_basic",
+      "event": "BASIC_ATTACK_BEFORE_DAMAGE",
+      "priority": 5,
+      "condition": "buff.ultimate_transform_active == true",
+      "actions": [
+        {
+          "type": "set_event_coefficient",
+          "value": 0.0
+        },
+        {
+          "type": "deal_damage",
+          "coefficient": 8.0,
+          "hit_count": 1,
+          "target_cap": 12,
+          "can_crit": true,
+          "source": "ultimate_transformed_basic",
+          "tags": [
+            "ultimate",
+            "magic",
+            "direct_damage",
+            "aoe"
+          ]
+        }
+      ]
+    }
+  ],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：定格、夺色、色相重构、色相重构",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/rosalia?lang=zh",
+      "updated_at": "2026-08-23T23:09:06.622Z"
+    }
+  ]
+}

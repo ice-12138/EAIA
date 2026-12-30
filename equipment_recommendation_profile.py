@@ -30,7 +30,7 @@ _STAT_NORMALIZERS = {
     "DEF_PCT": 1.0,
     "CRIT_RATE": 1.0,
     "CRIT_DMG": 1.0,
-    "ATK_SPEED": 1.0 / 100.0,
+    "ATK_SPEED": 1.0 / 400.0,
     "RAGE_REGEN": 1.0,
     "HEALING_EFFECT": 1.0,
 }
@@ -317,7 +317,7 @@ def effect_potential(effect: Any, profile: dict[str, Any]) -> float:
             "ATK_FLAT": 1.0 / 900.0,
             "CRIT_RATE": 7.0,
             "CRIT_DMG": 3.2,
-            "ATK_SPEED": 1.0 / 85.0,
+            "ATK_SPEED": 1.0 / 400.0,
             "RAGE_REGEN": 2.2,
             "DAMAGE_PCT": 8.0,
             "BASIC_DMG": 6.0,
@@ -378,6 +378,9 @@ def evaluate_role_build(
     base_speed = float(base.get("atk_speed") or 0.0)
     base_rage = float(base.get("rage_regen") or 0.0)
     base_heal = float(base.get("healing_effect") or 0.0)
+    base_interval = float(base.get("attack_interval") or 0.0)
+    hero_spec = core.get("hero") or {}
+    attack_speed_thresholds = hero_spec.get("attack_speed_thresholds", base.get("attack_speed_thresholds"))
 
     stats: defaultdict[str, float] = defaultdict(float)
     for item in items:
@@ -391,12 +394,44 @@ def evaluate_role_build(
             stats[key] += float(effect.value)
 
     rules = GameRules.from_mapping(database.load_rules())
-    atk = rules.compose_attack(base_atk, stats["ATK_FLAT"], stats["ATK_PCT"])
-    hp = (base_hp + stats["HP_FLAT"]) * (1.0 + stats["HP_PCT"])
     defense = (base_def + stats["DEF_FLAT"]) * (1.0 + stats["DEF_PCT"])
-    atk_speed = base_speed + stats["ATK_SPEED"]
-    rage_regen = base_rage + stats["RAGE_REGEN"]
-    healing_effect = base_heal + stats["HEALING_EFFECT"]
+    baseline = rules.apply_global_bonuses(
+        base_atk=base_atk,
+        atk=rules.compose_attack(base_atk, 0.0, 0.0),
+        base_hp=base_hp,
+        hp=base_hp,
+        crit_dmg=float(base.get("crit_dmg") or 1.5),
+        atk_speed=base_speed,
+        rage_regen=base_rage,
+        healing_effect=base_heal,
+    )
+    panel_values = rules.apply_global_bonuses(
+        base_atk=base_atk,
+        atk=rules.compose_attack(base_atk, stats["ATK_FLAT"], stats["ATK_PCT"]),
+        base_hp=base_hp,
+        hp=(base_hp + stats["HP_FLAT"]) * (1.0 + stats["HP_PCT"]),
+        crit_dmg=float(base.get("crit_dmg") or 1.5) + stats["CRIT_DMG"],
+        atk_speed=base_speed + stats["ATK_SPEED"],
+        rage_regen=base_rage + stats["RAGE_REGEN"],
+        healing_effect=base_heal + stats["HEALING_EFFECT"],
+    )
+    atk = panel_values["atk"]
+    hp = panel_values["hp"]
+    atk_speed = panel_values["atk_speed"]
+    rage_regen = panel_values["rage_regen"]
+    healing_effect = panel_values["healing_effect"]
+    baseline_interval = rules.attack_interval(
+        base_interval or rules.attack_interval_base,
+        baseline["atk_speed"],
+        base_attack_speed=base_speed,
+        thresholds=attack_speed_thresholds,
+    )
+    effective_interval = rules.attack_interval(
+        base_interval or rules.attack_interval_base,
+        atk_speed,
+        base_attack_speed=base_speed,
+        thresholds=attack_speed_thresholds,
+    )
 
     def gain(total: float, base_value: float, flat_fallback: float) -> float:
         if base_value > 0:
@@ -404,12 +439,15 @@ def evaluate_role_build(
         return total * flat_fallback
 
     metrics = {
-        "attack_gain": gain(atk, base_atk, 1.0 / 900.0),
-        "hp_gain": gain(hp, base_hp, 1.0 / 10000.0),
+        "attack_gain": gain(atk, baseline["atk"], 1.0 / 900.0),
+        "hp_gain": gain(hp, baseline["hp"], 1.0 / 10000.0),
         "defense_gain": gain(defense, base_def, 1.0 / 1000.0),
-        "healing_effect": healing_effect,
-        "attack_speed": (atk_speed - base_speed) / 100.0,
-        "rage_regen": rage_regen - base_rage,
+        "healing_effect": healing_effect - baseline["healing_effect"],
+        "attack_speed": (
+            baseline_interval / effective_interval - 1.0
+            if effective_interval > 0.0 else 0.0
+        ),
+        "rage_regen": rage_regen - baseline["rage_regen"],
     }
 
     set_utility = 0.0
@@ -438,7 +476,11 @@ def evaluate_role_build(
             "defense": defense,
             "atk_speed": atk_speed,
             "rage_regen": rage_regen,
+            "crit_dmg": panel_values["crit_dmg"],
             "healing_effect": healing_effect,
+            "base_attack_interval": base_interval or rules.attack_interval_base,
+            "attack_interval": effective_interval,
+            "attack_frequency": 1.0 / effective_interval if effective_interval > 0.0 else 0.0,
         },
         "active_sets": active_sets,
     }

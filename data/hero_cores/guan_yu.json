@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "GUAN_YU",
+    "name": "关羽",
+    "title": "武圣",
+    "faction": "北境王座 / 守望者小队",
+    "role": "战术大师",
+    "damage_type": "physical",
+    "mechanic_summary": "关羽是一名可以高频斩杀敌人的物理群体输出核心英雄。拥有无视防御、永久攻击提升、怒气恢复等特性，专属神器还能造成防御降低效果。身为战术大师还能在局内进行灵活位移。是泰坦废墟禁法形态、末日火山的关键输出英雄。",
+    "base_stats": {
+      "atk": 5607.0,
+      "hp": 26794.0,
+      "def": 2716.0,
+      "mres": 630.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 800.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "关羽是一名可以高频斩杀敌人的物理群体输出核心英雄。拥有无视防御、永久攻击提升、怒气恢复等特性，专属神器还能造成防御降低效果。身为战术大师还能在局内进行灵活位移。是泰坦废墟禁法形态、末日火山的关键输出英雄。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 26794.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5607.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2716.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 630.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "范围物理攻击",
+        "type": "basic",
+        "description": "每次攻击对范围内最多2名敌人总共造成120%的范围伤害。",
+        "coefficient": 1.2,
+        "target_cap": 2,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230201",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "千里单骑",
+        "type": "ultimate",
+        "description": "开启可选择移动至3格范围内一个可放置地面格子，开启后立即获得4层刀势，下次攻击额外触发1次青龙偃月斩，持续期间根据刀势层数获得无视防御效果，每层无视4%。青龙武魂状态下额外获得20%。 关联效果：刀势：攻击增加4%，最多叠加5层，持续永久。不可被驱散。；青龙偃月斩：对前方大范围内最多10个目标造成2次150%范围伤害和1次270%范围伤害，每次伤害会附加2秒眩晕并立即杀死其中生命值低于30%的普通敌人。获得1层刀势。存在青龙武魂时刷新其持续时间。；青龙武魂：攻击间隔加快20%，免疫大部分减益状态，偃月斩会立即杀死生命值30%以下的普通敌人。不可被驱散。",
+        "coefficient": 1.5,
+        "target_cap": null,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323022,
+              "name": "刀势",
+              "description": "攻击增加4%，最多叠加5层，持续永久。不可被驱散。"
+            },
+            {
+              "id": 323021,
+              "name": "青龙偃月斩",
+              "description": "对前方大范围内最多10个目标造成2次150%范围伤害和1次270%范围伤害，每次伤害会附加2秒眩晕并立即杀死其中生命值低于30%的普通敌人。获得1层刀势。存在青龙武魂时刷新其持续时间。"
+            },
+            {
+              "id": 323023,
+              "name": "青龙武魂",
+              "description": "攻击间隔加快20%，免疫大部分减益状态，偃月斩会立即杀死生命值30%以下的普通敌人。不可被驱散。"
+            }
+          ],
+          "client_skill_id": "230203",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "过关斩将",
+        "type": "passive",
+        "description": "偃月斩和青龙偃月斩触发时恢复10%生命。对生命50%以下的目标造成伤害增加50%。 关联效果：偃月斩：对普攻范围内生命值最低的2个目标造成300%范围伤害，若此次攻击击杀目标或消耗1层刀势则可连续触发，最多额外触发4次后进入冷却时间。；青龙偃月斩：对前方大范围内最多10个目标造成2次150%范围伤害和1次270%范围伤害，每次伤害会附加2秒眩晕并立即杀死其中生命值低于30%的普通敌人。获得1层刀势。存在青龙武魂时刷新其持续时间。",
+        "coefficient": 0.5,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323020,
+              "name": "偃月斩",
+              "description": "对普攻范围内生命值最低的2个目标造成300%范围伤害，若此次攻击击杀目标或消耗1层刀势则可连续触发，最多额外触发4次后进入冷却时间。"
+            },
+            {
+              "id": 323021,
+              "name": "青龙偃月斩",
+              "description": "对前方大范围内最多10个目标造成2次150%范围伤害和1次270%范围伤害，每次伤害会附加2秒眩晕并立即杀死其中生命值低于30%的普通敌人。获得1层刀势。存在青龙武魂时刷新其持续时间。"
+            }
+          ],
+          "client_skill_id": "230206",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "一骑当千",
+        "type": "passive",
+        "description": "成功击杀敌人会恢复3%怒气，每5秒最多触发1次。根据刀势层数每层额外回复0.5%怒气。 关联效果：刀势：攻击增加4%，最多叠加5层，持续永久。不可被驱散。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323022,
+              "name": "刀势",
+              "description": "攻击增加4%，最多叠加5层，持续永久。不可被驱散。"
+            }
+          ],
+          "client_skill_id": "230208",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每12秒，下次普攻改为偃月斩。普攻和偃月斩击杀敌人获得1层刀势。"
+      },
+      {
+        "level": 2,
+        "description": "每10秒，下次普攻改为偃月斩。普攻和偃月斩击杀敌人获得1层刀势。"
+      },
+      {
+        "level": 3,
+        "description": "每10秒，下次普攻改为偃月斩。普攻和偃月斩击杀敌人获得1层刀势且累积击杀5名敌人后获得青龙武魂，下次攻击会改为青龙偃月斩。"
+      },
+      {
+        "level": 4,
+        "description": "成功释放终结技会为自身和周围2格范围内所有其他友方英雄附加伤害提升。自身额外获得攻击20%的护盾，护盾可叠加3次。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "北境王座",
+        "守望者小队"
+      ],
+      "tags": [
+        "无视防御",
+        "队友增益",
+        "位移",
+        "群体物理攻击"
+      ],
+      "cost": 18,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2302
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "范围物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 2,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "千里单骑",
+      "kind": "ultimate",
+      "coefficient": 1.5,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：过关斩将、一骑当千",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：千里单骑",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/guan-yu?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.844Z"
+    }
+  ]
+}

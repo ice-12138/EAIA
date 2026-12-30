@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "LEIKAN",
+    "name": "雳光",
+    "title": "镇雷之印",
+    "faction": "噩梦议会 / 至高仲裁者",
+    "role": "战术大师",
+    "damage_type": "physical",
+    "mechanic_summary": "雳光是一名拥有特殊战略地位的战术大师英雄。实战中能造成优秀的范围物理伤害与耀蚀，终结技可位移强制撤退友方，并减少再部署时间和再次上阵费用。几乎适用于所有物理群体环境，可以灵活搭配各类阵容，发挥其独特战术价值。",
+    "base_stats": {
+      "atk": 5472.0,
+      "hp": 30710.0,
+      "def": 2854.0,
+      "mres": 630.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "support",
+    "archetype": "utility",
+    "primary_scaling_stat": "RAGE_REGEN"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 800.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "雳光是一名拥有特殊战略地位的战术大师英雄。实战中能造成优秀的范围物理伤害与耀蚀，终结技可位移强制撤退友方，并减少再部署时间和再次上阵费用。几乎适用于所有物理群体环境，可以灵活搭配各类阵容，发挥其独特战术价值。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 30710.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5472.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2854.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 630.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "群体物理攻击",
+        "type": "basic",
+        "description": "对目标及其周围最多5名敌人造成120%的范围伤害，对空中单位伤害降低30%。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231301",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "洪荒雷驱",
+        "type": "ultimate",
+        "description": "可以选择并移动到一个3格内未被占用的地面格子；也可移动至被友方英雄占用的地面格子上将其强制撤退，每场战斗首次移动将减少该友方75%再部署时间和50%下次上场费用。释放终结技后30秒内，攻击力提升25%，每次普通攻击都会额外减少2秒霹雳天殛冷却时间，并且每次触发霹雳天殛时会额外触发一次。 关联效果：霹雳天殛：对最多8个敌人造成一次300%的范围物理伤害，并且附加2层耀蚀10秒。",
+        "coefficient": 3.0,
+        "target_cap": 1,
+        "duration": 30.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323130,
+              "name": "霹雳天殛",
+              "description": "对最多8个敌人造成一次300%的范围物理伤害，并且附加2层耀蚀10秒。"
+            }
+          ],
+          "client_skill_id": "231302",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "尺地天威",
+        "type": "passive",
+        "description": "霹雳天殛每次击杀敌人都会额外回复怒气20，并且击杀后下次霹雳天殛的伤害范围变大。 关联效果：霹雳天殛：对最多8个敌人造成一次300%的范围物理伤害，并且附加2层耀蚀10秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323130,
+              "name": "霹雳天殛",
+              "description": "对最多8个敌人造成一次300%的范围物理伤害，并且附加2层耀蚀10秒。"
+            }
+          ],
+          "client_skill_id": "231304",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "风云际会",
+        "type": "passive",
+        "description": "友方英雄进入或离开自身周围2格范围内时，会减少自身霹雳天殛的冷却时间5秒，并临时提升自己和该友方25%的伤害提升，持续15秒。 关联效果：霹雳天殛：对最多8个敌人造成一次300%的范围物理伤害，并且附加2层耀蚀10秒。",
+        "coefficient": 0.25,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323130,
+              "name": "霹雳天殛",
+              "description": "对最多8个敌人造成一次300%的范围物理伤害，并且附加2层耀蚀10秒。"
+            }
+          ],
+          "client_skill_id": "231306",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231398",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每15秒会触发霹雳天殛，每次自身普通攻击会减少1秒冷却时间。霹雳天殛对空中单位伤害降低30%。"
+      },
+      {
+        "level": 2,
+        "description": "每12秒会触发霹雳天殛，每次自身普通攻击会减少1秒冷却时间。霹雳天殛对空中单位伤害降低30%。"
+      },
+      {
+        "level": 3,
+        "description": "每12秒会触发霹雳天殛，每次自身普通攻击会减少1秒冷却时间。霹雳天殛对空中单位伤害降低30%。霹雳天殛会斩杀血量低于15%的敌人，对精英和BOSS无效。"
+      },
+      {
+        "level": 4,
+        "description": "每场战斗终结技触发额外减少友方部署时间和费用的次数加一，并且触发时会额外减少75%的再部署时间和25%下次上场费用"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "噩梦议会",
+        "至高仲裁者"
+      ],
+      "tags": [
+        "可对空",
+        "队友增益",
+        "位移",
+        "群体物理攻击"
+      ],
+      "cost": 18,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2313
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "群体物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "洪荒雷驱",
+      "kind": "ultimate",
+      "coefficient": 3.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 30.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：尺地天威、风云际会、伤害提升：竞技场",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/leikan?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.909Z"
+    }
+  ]
+}

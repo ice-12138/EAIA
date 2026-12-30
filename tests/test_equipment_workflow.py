@@ -1,10 +1,13 @@
+import subprocess
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from equipment_workflow import EquipmentWorkflow, GridConfig, OcrResult, PaddleOcrV5Mobile, Region, WorkflowError, changed, stable
+from equipment_workflow import EquipmentWorkflow, GridConfig, HdcController, OcrResult, PaddleOcrV5Mobile, Region, WorkflowError, changed, stable
 
 
 class FakeOcr:
@@ -18,6 +21,24 @@ class FakeOcr:
 
 
 class EquipmentWorkflowTests(unittest.TestCase):
+    def test_hdc_input_retries_transient_disconnect(self):
+        responses = [
+            SimpleNamespace(returncode=1, stdout="", stderr="Device not found or connected"),
+            SimpleNamespace(returncode=0, stdout="", stderr=""),
+        ]
+        with patch("equipment_workflow._run", side_effect=responses) as run:
+            HdcController("hdc", "phone")._input("click", "10", "20", retry_delay=0)
+        self.assertEqual(run.call_count, 2)
+
+    def test_hdc_input_retries_subprocess_timeout(self):
+        responses = [
+            subprocess.TimeoutExpired("hdc", 15),
+            SimpleNamespace(returncode=0, stdout="", stderr=""),
+        ]
+        with patch("equipment_workflow._run", side_effect=responses) as run:
+            HdcController("hdc", "phone")._input("click", "10", "20", retry_delay=0)
+        self.assertEqual(run.call_count, 2)
+
     def test_paddle_result_parser_preserves_all_raw_lines(self):
         result = PaddleOcrV5Mobile._result_data({"rec_texts": ["名称", "攻击 +60"]})
         self.assertEqual(result["rec_texts"], ["名称", "攻击 +60"])
@@ -31,6 +52,82 @@ class EquipmentWorkflowTests(unittest.TestCase):
         self.assertEqual(grid.overlap_rows, 3)
         self.assertEqual(grid.swipe_end, (1200, 754))
         self.assertEqual(grid.swipe_velocity, 200)
+
+    def test_paddle_ocr_reinitializes_and_retries_after_runtime_error(self):
+        class FailingPipeline:
+            def predict(self, inputs):
+                raise RuntimeError("Unknown exception")
+
+        class WorkingPipeline:
+            def predict(self, inputs):
+                return [{"rec_texts": ["苦中作乐", "若未组队属性提升5%"], "rec_scores": [0.99, 0.98]}]
+
+        recognizer = object.__new__(PaddleOcrV5Mobile)
+        recognizer.languages = "ch"
+        recognizer.pipeline = FailingPipeline()
+        reset_calls = []
+
+        def reset():
+            reset_calls.append(True)
+            recognizer.pipeline = WorkingPipeline()
+
+        recognizer._reset_pipeline = reset
+        result = recognizer._predict([b"image"])[0]
+        self.assertIn("苦中作乐", result.text)
+        self.assertEqual(len(reset_calls), 1)
+
+    def test_paddle_ocr_recycles_pipeline_after_configured_calls(self):
+        class WorkingPipeline:
+            def __init__(self):
+                self.calls = 0
+
+            def predict(self, inputs):
+                self.calls += 1
+                return [{"rec_texts": ["苦中作乐"], "rec_scores": [0.99]}]
+
+        recognizer = object.__new__(PaddleOcrV5Mobile)
+        recognizer.pipeline = WorkingPipeline()
+        recognizer.recycle_every_calls = 1
+        recognizer._predict_calls = 1
+        recognizer.reset_count = 0
+
+        def reset():
+            recognizer.reset_count += 1
+            recognizer.pipeline = WorkingPipeline()
+
+        recognizer._reset_pipeline = reset
+        result = recognizer._predict([b"image"])[0]
+        self.assertIn("苦中作乐", result.text)
+        self.assertEqual(recognizer.reset_count, 1)
+        self.assertEqual(recognizer.pipeline.calls, 1)
+
+    def test_paddle_ocr_retries_previous_pipeline_when_reset_fails(self):
+        class FlakyPipeline:
+            def __init__(self):
+                self.calls = 0
+
+            def predict(self, inputs):
+                self.calls += 1
+                if self.calls == 1:
+                    raise RuntimeError("Unknown exception")
+                return [{"rec_texts": ["苦中作乐"], "rec_scores": [0.99]}]
+
+        recognizer = object.__new__(PaddleOcrV5Mobile)
+        recognizer.pipeline = FlakyPipeline()
+        recognizer.recycle_every_calls = 0
+        recognizer._predict_calls = 0
+        recognizer.reset_count = 0
+        attempts = []
+
+        def reset():
+            attempts.append(True)
+            raise RuntimeError("pipeline load failed")
+
+        recognizer._reset_pipeline = reset
+        result = recognizer._predict([b"image"])[0]
+        self.assertIn("苦中作乐", result.text)
+        self.assertEqual(recognizer.pipeline.calls, 2)
+        self.assertEqual(len(attempts), 1)
 
     def test_equipment_count_parser_uses_m_from_m_over_n(self):
         from equipment_workflow import EquipmentScanner

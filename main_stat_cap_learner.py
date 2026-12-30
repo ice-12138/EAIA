@@ -37,7 +37,7 @@ class MainStatCapLearner:
 
     def learn(self, *, item_id: str, quality_id: str, slot: str, stat_type: str,
               enhancement_level: int, value: float, stat_source: str = "main",
-              data_source: str = "ocr") -> MainStatLearningResult | None:
+              data_source: str = "ocr", commit: bool = True) -> MainStatLearningResult | None:
         if quality_id != "mythic_red" or enhancement_level != 16 or stat_source != "main":
             return None
         if not item_id or value < 0:
@@ -85,7 +85,8 @@ class MainStatCapLearner:
                  data_source=excluded.data_source, updated_at=excluded.updated_at""",
             result,
         )
-        self.connection.commit()
+        if commit:
+            self.connection.commit()
         return MainStatLearningResult(result[7], result[6], result[4], result[8])
 
     def get_cap(self, *, slot: str, stat_type: str, quality_id: str = "mythic_red") -> float | None:

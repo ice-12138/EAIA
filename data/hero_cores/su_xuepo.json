@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "SU_XUEPO",
+    "name": "素雪魄",
+    "title": "月魄仙子",
+    "faction": "北境王座 / 至高仲裁者",
+    "role": "战术大师",
+    "damage_type": "physical",
+    "mechanic_summary": "素雪魄是拥有超强上阵群体爆发能力的决战型输出核心。在有限的上阵次数和上阵时间内，能造成致死群体伤害，起到决定性的作用。自身拥有灵活部署、牵引、定身、群体易伤等多重作用。配合耀蚀体系能额外造成真实伤害，配合深寒/冰冻体系能通过斩杀进一步提升爆发能力。",
+    "base_stats": {
+      "atk": 5472.0,
+      "hp": 18619.0,
+      "def": 1982.0,
+      "mres": 1213.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 500.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "素雪魄是拥有超强上阵群体爆发能力的决战型输出核心。在有限的上阵次数和上阵时间内，能造成致死群体伤害，起到决定性的作用。自身拥有灵活部署、牵引、定身、群体易伤等多重作用。配合耀蚀体系能额外造成真实伤害，配合深寒/冰冻体系能通过斩杀进一步提升爆发能力。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 18619.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5472.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 1982.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 1213.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 15,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 0,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "范围物理攻击",
+        "type": "basic",
+        "description": "攻击对最多8个敌人造成120%的范围伤害。",
+        "coefficient": 1.2,
+        "target_cap": 8,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "236501",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_2",
+        "name": "凝渊剑引",
+        "type": "deploy",
+        "description": "上阵时可立即施放，将普攻范围内最多8个地面敌人牵引至身前，随后对范围内最多8个敌人造成3次600%的无视50%防御的范围伤害并附加定身和物理易伤。每次上阵只可释放1次。 关联效果：定身：处于定身状态，无法移动；物理易伤：受到物理伤害增加30%，同类效果取最高",
+        "coefficient": 6.0,
+        "target_cap": 8,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200027,
+              "name": "定身",
+              "description": "处于定身状态，无法移动"
+            },
+            {
+              "id": 200100,
+              "name": "物理易伤",
+              "description": "受到物理伤害增加30%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "236503",
+          "hit_count": 3
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "灵魄归心",
+        "type": "passive",
+        "description": "免疫减益，且自身受到的范围伤害降低80%。自身每击杀一个敌人降低再部署时间3秒，最多降低24秒。下一次上阵后重置。 关联效果：免疫减益：免疫大多数减益效果。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322000,
+              "name": "免疫减益",
+              "description": "免疫大多数减益效果。"
+            }
+          ],
+          "client_skill_id": "236505",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "寒芒折骨",
+        "type": "passive",
+        "description": "每2次普攻，下次普攻改为对范围内最多8个目标造成420%的无视50%防御的范围伤害。当目标携带耀蚀时，额外造成270%的真实伤害；当目标生命低于40%且携带深寒或冰冻时，立即杀死目标（对首领和精英无效）。 关联效果：耀蚀：每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层；深寒：降低25%移动速度，可叠加，最多叠加3层，同类减速效果取最高。达到3层时会转化为冰冻目标2秒。；冰冻：处于冰冻状态，无法行动",
+        "coefficient": 4.2,
+        "target_cap": 8,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200109,
+              "name": "耀蚀",
+              "description": "每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层"
+            },
+            {
+              "id": 321740,
+              "name": "深寒",
+              "description": "降低25%移动速度，可叠加，最多叠加3层，同类减速效果取最高。达到3层时会转化为冰冻目标2秒。"
+            },
+            {
+              "id": 200041,
+              "name": "冰冻",
+              "description": "处于冰冻状态，无法行动"
+            }
+          ],
+          "client_skill_id": "236507",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "236598",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "碎道铸剑魂",
+        "type": "passive",
+        "description": "英雄图鉴激活剑君顾缺后，延长自身的最大上阵时间5秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "236590",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "碎道铸剑魂",
+        "type": "bond",
+        "description": "英雄图鉴激活剑君顾缺后，延长自身的最大上阵时间5秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w6",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "可部署在地面或高台，无法阻挡敌人。每场战斗最多可上阵4次，上阵20秒后自动退场，撤退时无法回复费用。造成的范围伤害提升35%。"
+      },
+      {
+        "level": 2,
+        "description": "可部署在地面或高台，无法阻挡敌人。每场战斗最多可上阵4次，上阵20秒后自动退场，撤退时无法回复费用。造成的范围伤害提升35%。再部署时间降低24秒。"
+      },
+      {
+        "level": 3,
+        "description": "可部署在地面或高台，无法阻挡敌人。每场战斗最多可上阵4次，上阵20秒后自动退场，撤退时无法回复费用。造成的范围伤害提升35%。再部署时间降低24秒。造成直接伤害时30%概率对目标附加1层深寒。"
+      },
+      {
+        "level": 4,
+        "description": "死亡或撤退后在所在格子留下一把霜琊剑，持续到自身上阵为止。若再次上阵到霜琊剑位置，提升自身10%攻击并对普攻范围内所有友方英雄附加自身攻击100%的护盾，护盾持续10秒。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "北境王座",
+        "至高仲裁者"
+      ],
+      "tags": [
+        "无视防御",
+        "真实伤害",
+        "快速复活",
+        "群体物理攻击"
+      ],
+      "cost": 15,
+      "block": 0,
+      "redeploy": 60,
+      "recycle": 0,
+      "source_hero_id": 2365
+    }
+  },
+  "state": {
+    "basic_counter": {
+      "initial": 0,
+      "min": 0
+    }
+  },
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "范围物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 8,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "id": "deploy_damage_1",
+      "event": "BATTLE_START",
+      "priority": 20,
+      "actions": [
+        {
+          "type": "deal_damage",
+          "coefficient": 6.0,
+          "hit_count": 3,
+          "target_cap": 8,
+          "can_crit": true,
+          "source": "deploy_1",
+          "tags": [
+            "deploy",
+            "physical",
+            "direct_damage",
+            "aoe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "every_2_basic_trigger",
+      "event": "BASIC_ATTACK_BEFORE_DAMAGE",
+      "priority": 10,
+      "condition": "state.basic_counter > 0 and state.basic_counter % 2 == 0",
+      "actions": [
+        {
+          "type": "deal_damage",
+          "coefficient": 4.2,
+          "hit_count": 1,
+          "target_cap": 8,
+          "can_crit": false,
+          "source": "every_2_basic",
+          "tags": [
+            "skill",
+            "true_damage",
+            "direct_damage",
+            "aoe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic_counter_increment",
+      "event": "BASIC_ATTACK_BEFORE_DAMAGE",
+      "priority": 20,
+      "actions": [
+        {
+          "type": "add_state",
+          "state": "basic_counter",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "policies": {},
+  "default_policy": "",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：凝渊剑引、灵魄归心、寒芒折骨、伤害提升：竞技场、碎道铸剑魂、碎道铸剑魂",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：凝渊剑引",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/su-yue?lang=zh",
+      "updated_at": "2026-12-16T12:52:52.067Z"
+    }
+  ]
+}

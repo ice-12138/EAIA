@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "FERN",
+    "name": "弗恩",
+    "title": "缚魔之躯",
+    "faction": "秘法会 / 贯星之箭",
+    "role": "射手",
+    "damage_type": "magic",
+    "mechanic_summary": "弗恩是中毒体系的核心上毒手，可以附加 2 种中毒，自身拥有高额攻击增益、无视魔抗、进攻驱散效果。弗恩还是一名优秀的辅助英雄，可以为自身和场上攻击力最高的数名队友附加对护盾增伤效果。应对巨龙遗迹 BOSS 的魔法护盾时，有至关重要的作用。",
+    "base_stats": {
+      "atk": 4291.0,
+      "hp": 13233.0,
+      "def": 989.0,
+      "mres": 1006.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 600.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "弗恩是中毒体系的核心上毒手，可以附加 2 种中毒，自身拥有高额攻击增益、无视魔抗、进攻驱散效果。弗恩还是一名优秀的辅助英雄，可以为自身和场上攻击力最高的数名队友附加对护盾增伤效果。应对巨龙遗迹 BOSS 的魔法护盾时，有至关重要的作用。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 13233.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4291.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 989.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 1006.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 16,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成120%伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "226301",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "脱缚狂击",
+        "type": "skill",
+        "description": "造成3次90%伤害，必定对目标附加2种中毒，目标身上每有1层中毒，则伤害增加1%，最多增加30%。每成功附加或刷新中毒，该技能冷却时间缩短1秒。 关联效果：中毒：每秒造成5%的持续性魔法伤害，至多可叠加10层，不同来源的中毒可共存",
+        "coefficient": 0.9,
+        "target_cap": 1,
+        "duration": 2.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200024,
+              "name": "中毒",
+              "description": "每秒造成5%的持续性魔法伤害，至多可叠加10层，不同来源的中毒可共存"
+            }
+          ],
+          "client_skill_id": "226305",
+          "hit_count": 3,
+          "cooldown": 500.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "脱缚狂击",
+        "type": "skill",
+        "description": "造成3次70%伤害，必定对目标附加2种【中毒】，目标身上每有1层【中毒】，则伤害增加1%，最多增加30%。每成功附加或刷新【中毒】，该技能冷却时间缩短1秒。 满级升级：伤害+10%；伤害+10%；冷却时间-2秒；冷却时间-3秒",
+        "coefficient": 0.8999999999999999,
+        "target_cap": 1,
+        "duration": 2.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "226310",
+          "hit_count": 3,
+          "cooldown": 15.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "囚徒狂舞",
+        "type": "ultimate",
+        "description": "驱散目标身上的至多1个增益效果，随后攻击变为3连击，每次攻击造成3次90%伤害，每次攻击必定对目标附加2种中毒。目标身上每有1层中毒，攻击造成的伤害增加1%，最多增加30%。 关联效果：中毒：每秒造成5%的持续性魔法伤害，至多可叠加10层，不同来源的中毒可共存",
+        "coefficient": 0.9,
+        "target_cap": 1,
+        "duration": 25.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200024,
+              "name": "中毒",
+              "description": "每秒造成5%的持续性魔法伤害，至多可叠加10层，不同来源的中毒可共存"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 3
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_4",
+        "name": "共犯盟约",
+        "type": "passive",
+        "description": "对有护盾的目标造成伤害增加50%，同时对场上攻击力最高的2名友方战士单位附加对护盾增伤。自身每次释放终结技，永久获得攻击无视10%魔抗，最多叠加5次。 关联效果：对护盾增伤：对有护盾的目标造成的伤害增加30%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100241,
+              "name": "对护盾增伤",
+              "description": "对有护盾的目标造成的伤害增加30%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "226314",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "可以对目标附加2种中毒。普攻造成伤害时有33%概率附加1层中毒，33%概率附加1层另一种中毒。"
+      },
+      {
+        "level": 2,
+        "description": "$4d"
+      },
+      {
+        "level": 3,
+        "description": "可以对场上攻击力最高的3名友方战士单位附加对护盾增伤"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "脱缚狂击可以连续释放2次，觉醒1效果的目标数额外+1"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会",
+        "贯星之箭"
+      ],
+      "tags": [
+        "可对空",
+        "进攻驱散",
+        "队友增益",
+        "持续伤害",
+        "单体魔法攻击"
+      ],
+      "cost": 16,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2263
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "囚徒狂舞",
+      "kind": "ultimate",
+      "coefficient": 0.9,
+      "hit_count": 3,
+      "target_cap": 1,
+      "duration": 25.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "脱缚狂击",
+      "kind": "skill",
+      "coefficient": 0.9,
+      "hit_count": 3,
+      "target_cap": 1,
+      "duration": 2.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 500.0,
+      "initial_cooldown": 500.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "auto_skill_2": {
+      "id": "auto_skill_2",
+      "name": "脱缚狂击",
+      "kind": "skill",
+      "coefficient": 0.8999999999999999,
+      "hit_count": 3,
+      "target_cap": 1,
+      "duration": 2.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 15.0,
+      "initial_cooldown": 15.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：共犯盟约",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：脱缚狂击、脱缚狂击、囚徒狂舞",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/vorn?lang=zh",
+      "updated_at": "2026-12-23T11:36:00.686Z"
+    }
+  ]
+}

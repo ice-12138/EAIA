@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ADMIRAL_CLAW",
+    "name": "克劳上将",
+    "title": "黑煞铁手",
+    "faction": "混沌征服者 / 噩梦议会",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "克劳上将可以将敌人牵引至身前打出控制与爆发输出。随着攻击次数的增加克劳上将自身输出能力也会不断变强。在竞技场单体挑战、公会Boss等较长时间的战斗中，输出表现有着极高的成长空间。",
+    "base_stats": {
+      "atk": 4923.0,
+      "hp": 17509.0,
+      "def": 2940.0,
+      "mres": 751.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 200.0,
+      "max": 500.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "克劳上将可以将敌人牵引至身前打出控制与爆发输出。随着攻击次数的增加克劳上将自身输出能力也会不断变强。在竞技场单体挑战、公会Boss等较长时间的战斗中，输出表现有着极高的成长空间。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 17509.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4923.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2940.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 751.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 8.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "范围物理攻击",
+        "type": "basic",
+        "description": "优先攻击1格内的敌人，对主目标造成120%的伤害，对主目标周围其他最多2个敌人造成25%的溅射伤害，如果一格范围内没有敌人则优先会使用缉魂之链。 关联效果：缉魂之链：用锁链将攻击范围内的1个敌人牵引至身前，造成150%的伤害，并附加0.3秒眩晕。无法对空攻击。",
+        "coefficient": 1.2,
+        "target_cap": 2,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322200,
+              "name": "缉魂之链",
+              "description": "用锁链将攻击范围内的1个敌人牵引至身前，造成150%的伤害，并附加0.3秒眩晕。无法对空攻击。"
+            }
+          ],
+          "client_skill_id": "222001",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "地狱锁链",
+        "type": "ultimate",
+        "description": "最多牵引范围里的5个敌人，同时对所有牵引的敌人造成350%的范围伤害。",
+        "coefficient": 3.5,
+        "target_cap": null,
+        "duration": 3.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222003",
+          "hit_count": 1,
+          "rage_cost": 500.0,
+          "initial_rage": 200.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "血煞怒火",
+        "type": "passive",
+        "description": "每攻击3次，造成自身当前5%生命值的生命扣除，永久增加6%伤害。触发10次后，攻击形态变成血煞链锤炮。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。；血煞链锤炮：攻击间隔增加，攻击力+20%，缉魂之链将移除附加眩晕效果。每次攻击会造成自身当前5%生命值的生命扣除，对主目标造成造成180%的伤害，对目标周围的其他最多2个敌人造成40%的溅射伤害。",
+        "coefficient": 0.06,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            },
+            {
+              "id": 322201,
+              "name": "血煞链锤炮",
+              "description": "攻击间隔增加，攻击力+20%，缉魂之链将移除附加眩晕效果。每次攻击会造成自身当前5%生命值的生命扣除，对主目标造成造成180%的伤害，对目标周围的其他最多2个敌人造成40%的溅射伤害。"
+            }
+          ],
+          "client_skill_id": "222005",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "残杀",
+        "type": "passive",
+        "description": "自身在血煞链锤炮状态下，对血量低于40%的敌人造成伤害提升30%。 关联效果：血煞链锤炮：攻击间隔增加，攻击力+20%，缉魂之链将移除附加眩晕效果。每次攻击会造成自身当前5%生命值的生命扣除，对主目标造成造成180%的伤害，对目标周围的其他最多2个敌人造成40%的溅射伤害。",
+        "coefficient": 0.4,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322201,
+              "name": "血煞链锤炮",
+              "description": "攻击间隔增加，攻击力+20%，缉魂之链将移除附加眩晕效果。每次攻击会造成自身当前5%生命值的生命扣除，对主目标造成造成180%的伤害，对目标周围的其他最多2个敌人造成40%的溅射伤害。"
+            }
+          ],
+          "client_skill_id": "222008",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "攻击范围增加：竞技场",
+        "type": "passive",
+        "description": "在竞技场中攻击范围增加。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222098",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "自身血量每减少10%会获得5%的穿透提升，最多获得20%的穿透提升。"
+      },
+      {
+        "level": 2,
+        "description": "自身血量每减少10%会获得5%的穿透提升，最多获得30%的穿透提升。"
+      },
+      {
+        "level": 3,
+        "description": "自身在血煞链锤炮状态下，额外获得10%的穿透提升"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "自身在血煞链锤炮状态下，攻击附加物理易伤"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者",
+        "噩梦议会"
+      ],
+      "tags": [
+        "强控制",
+        "单体物理攻击"
+      ],
+      "cost": 18,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2220
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "范围物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 2,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 8.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "地狱锁链",
+      "kind": "ultimate",
+      "coefficient": 3.5,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 3.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 500.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 500"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：血煞怒火、残杀、攻击范围增加：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：地狱锁链",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/admiral-claw?lang=zh",
+      "updated_at": "2026-12-23T11:35:59.868Z"
+    }
+  ]
+}

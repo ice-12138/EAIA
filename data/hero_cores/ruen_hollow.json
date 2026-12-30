@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "RUEN_HOLLOW",
+    "name": "鲁恩·霍洛",
+    "title": "妙手无常",
+    "faction": "贯星之箭",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "鲁恩·霍洛可为友方射手英雄提供全图无视距离的伤害支援和减防，自身拥有隐身和强力的单体爆发能力。在装备副本Ⅲ高难度关卡中，自身可依靠隐身和单体爆发能力解决右侧怪物，同时还能依靠全屏支援能力为其他位置射手英雄提供输出和辅助支援，大幅提升整体队伍上限与容错率。",
+    "base_stats": {
+      "atk": 3742.0,
+      "hp": 10944.0,
+      "def": 871.0,
+      "mres": 904.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "鲁恩·霍洛可为友方射手英雄提供全图无视距离的伤害支援和减防，自身拥有隐身和强力的单体爆发能力。在装备副本Ⅲ高难度关卡中，自身可依靠隐身和单体爆发能力解决右侧怪物，同时还能依靠全屏支援能力为其他位置射手英雄提供输出和辅助支援，大幅提升整体队伍上限与容错率。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10944.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3742.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 871.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 904.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 12,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成1次120%的伤害。优先攻击空中目标。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231601",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "剔骨连弩",
+        "type": "ultimate",
+        "description": "装填最多20发速射箭。普攻时每发速射箭造成的伤害提升100%。开启终结技10秒后若仍有速射箭则退出隐身，速射箭耗尽时再次进入隐身。施放技能后对普攻范围内当前生命值最高的1个敌人附加围猎。 关联效果：速射箭：一种特殊弹药。装填该弹药后英雄的普攻变为二连射，每次二连射消耗2发速射箭并攻击随机单位。；围猎：携带者受到的追击伤害提升30%，不可被驱散。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 2.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323160,
+              "name": "速射箭",
+              "description": "一种特殊弹药。装填该弹药后英雄的普攻变为二连射，每次二连射消耗2发速射箭并攻击随机单位。"
+            },
+            {
+              "id": 323800,
+              "name": "围猎",
+              "description": "携带者受到的追击伤害提升30%，不可被驱散。"
+            }
+          ],
+          "client_skill_id": "231603",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "如影随行",
+        "type": "skill",
+        "description": "每发射4发速射箭，对自身普攻范围内的1名敌人发射特殊的盗贼暗箭追击。 关联效果：速射箭：一种特殊弹药。装填该弹药后英雄的普攻变为二连射，每次二连射消耗2发速射箭并攻击随机单位。；盗贼暗箭：对目标及周围的最多4个其他敌人造成360%的范围伤害。",
+        "coefficient": 3.6,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323160,
+              "name": "速射箭",
+              "description": "一种特殊弹药。装填该弹药后英雄的普攻变为二连射，每次二连射消耗2发速射箭并攻击随机单位。"
+            },
+            {
+              "id": 323161,
+              "name": "盗贼暗箭",
+              "description": "对目标及周围的最多4个其他敌人造成360%的范围伤害。"
+            }
+          ],
+          "client_skill_id": "231607",
+          "hit_count": 1,
+          "cooldown": 0.1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "蛰伏时刻",
+        "type": "passive",
+        "description": "隐身期间自身造成伤害提升25%，并每秒回复10%生命。每次上阵可以使受到的第1次直接伤害无效。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231605",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "上阵时进入隐身。其他友方射手英雄使用终结技时，自身对这名英雄的普攻范围内一个敌人发射盗贼暗箭追击。每3秒最多触发一次。"
+      },
+      {
+        "level": 2,
+        "description": "上阵时进入隐身。其他友方射手英雄使用终结技时，自身对这名英雄的普攻范围内一个敌人发射盗贼暗箭追击。每3秒最多触发一次。盗贼暗箭对目标附加防御降低。"
+      },
+      {
+        "level": 3,
+        "description": "使用速射箭期间普攻间隔降低25%且速射箭50%概率附加1层深寒。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "攻击提升5%。盗贼暗箭触发时，自身攻击额外提升2%，最多叠加10层。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "贯星之箭"
+      ],
+      "tags": [
+        "可对空",
+        "队友增益",
+        "超远射程",
+        "单体物理攻击"
+      ],
+      "cost": 12,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 6,
+      "source_hero_id": 2316
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "剔骨连弩",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 2.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "如影随行",
+      "kind": "skill",
+      "coefficient": 3.6,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 0.1,
+      "initial_cooldown": 0.1,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：蛰伏时刻",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：剔骨连弩",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/ruen-hollow?lang=zh",
+      "updated_at": "2026-12-23T11:36:01.863Z"
+    }
+  ]
+}

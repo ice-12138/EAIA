@@ -92,16 +92,26 @@ class EquipmentOptimizer:
         ) * (1.0 + stats[StatType.DEF_PCT.value] + effect_values["DEF_PCT"])
         raw_crit = hero.crit_rate_base + stats[StatType.CRIT_RATE.value] + effect_values["CRIT_RATE"]
         crit, overflow = self.rules.crit(raw_crit)
-        panel = Panel(
+        panel_values = self.rules.apply_global_bonuses(
+            base_atk=hero.atk_base,
             atk=atk,
-            crit_rate=crit,
-            crit_overflow=overflow,
+            base_hp=hero.hp_base,
+            hp=hp,
             crit_dmg=hero.crit_dmg_base + stats[StatType.CRIT_DMG.value] + effect_values["CRIT_DMG"],
             atk_speed=hero.atk_speed_base + stats[StatType.ATK_SPEED.value] + effect_values["ATK_SPEED"],
             rage_regen=hero.rage_regen_base + stats[StatType.RAGE_REGEN.value] + effect_values["RAGE_REGEN"],
-            hp=hp,
-            defense=defense,
             healing_effect=hero.healing_effect_base + stats[StatType.HEALING_EFFECT.value] + effect_values["HEALING_EFFECT"],
+        )
+        panel = Panel(
+            atk=panel_values["atk"],
+            crit_rate=crit,
+            crit_overflow=overflow,
+            crit_dmg=panel_values["crit_dmg"],
+            atk_speed=panel_values["atk_speed"],
+            rage_regen=panel_values["rage_regen"],
+            hp=panel_values["hp"],
+            defense=defense,
+            healing_effect=panel_values["healing_effect"],
         )
         return panel, tuple(sorted(active))
 

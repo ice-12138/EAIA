@@ -1,0 +1,380 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "SARGAK",
+    "name": "萨迦克",
+    "title": "兽魂之矛",
+    "faction": "混沌征服者 / 贯星之箭",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "萨迦克是一名单体输出恐怖的射手英雄，攻速上限极高，和流血机制配合极佳，还有一定的控制效果。",
+    "base_stats": {
+      "atk": 3846.0,
+      "hp": 11164.0,
+      "def": 854.0,
+      "mres": 854.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "萨迦克是一名单体输出恐怖的射手英雄，攻速上限极高，和流血机制配合极佳，还有一定的控制效果。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11164.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3846.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 854.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 854.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 12,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成120%伤害，会优先攻击空中单位。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "220001",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "怒血狂袭",
+        "type": "ultimate",
+        "description": "开启后，驱散自身负面效果，并在终结技持续期间获得免疫减益。自身生命值高于25%时，自身每秒造成当前生命值10%的生命扣除，同时攻击增加45%，普攻切换为二连击。 关联效果：免疫减益：免疫大多数减益效果。；生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322000,
+              "name": "免疫减益",
+              "description": "免疫大多数减益效果。"
+            },
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            }
+          ],
+          "client_skill_id": "220003",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "战意勃发",
+        "type": "passive",
+        "description": "每损失1%生命值，攻速增加15，同时生命值越低，攻速特化效果越强，25%生命值时达到最大收益。 关联效果：攻速特化：攻击速度属性能减少更多的攻击间隔。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310007,
+              "name": "攻速特化",
+              "description": "攻击速度属性能减少更多的攻击间隔。"
+            }
+          ],
+          "client_skill_id": "220005",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "野蛮震慑",
+        "type": "passive",
+        "description": "当目标生命值低于50%时，自身伤害提升20%，且血矛会对处于流血状态的目标附加定身，持续2秒。该效果每5秒最多触发1次。 关联效果：流血：每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果；定身：处于定身状态，无法移动",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 2.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200026,
+              "name": "流血",
+              "description": "每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果"
+            },
+            {
+              "id": 200027,
+              "name": "定身",
+              "description": "处于定身状态，无法移动"
+            }
+          ],
+          "client_skill_id": "220009",
+          "hit_count": 1,
+          "hit_interval": 5.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "220098",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "攻击有25%概率触发血矛：使目标流血。"
+      },
+      {
+        "level": 2,
+        "description": "攻击有25%概率触发血矛：使目标流血，若目标携带流血，此次伤害无视其50%防御，并对目标附加防御降低。"
+      },
+      {
+        "level": 3,
+        "description": "怒血狂袭持续期间，自身血量低于50%，额外提升10%攻击，且血矛触发概率提升10%。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "触发血矛时，对精英或首领目标造成伤害提升50%，并可以回复自身2%的怒气。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者",
+        "贯星之箭"
+      ],
+      "tags": [
+        "可对空",
+        "无视防御",
+        "持续伤害",
+        "多段攻击",
+        "单体物理攻击"
+      ],
+      "cost": 12,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 6,
+      "source_hero_id": 2200
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "怒血狂袭",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 20.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：战意勃发、野蛮震慑、伤害提升：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：怒血狂袭",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/sargak?lang=zh",
+      "updated_at": "2026-12-23T11:35:59.483Z"
+    }
+  ]
+}

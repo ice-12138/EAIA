@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ANORA",
+    "name": "阿诺菈",
+    "title": "银色天使",
+    "faction": "秘法会 / 诅咒神教",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "阿诺菈是召唤体系的核心AOE输出英雄。不仅能提升友方召唤物的输出，自身的召唤物拉波尔还能随着战斗进行不断提高输出能力。在装备副本Ⅰ、竞技场群体挑战等怪物较多的场景中，拥有极为亮眼的输出表现。",
+    "base_stats": {
+      "atk": 4855.0,
+      "hp": 10822.0,
+      "def": 751.0,
+      "mres": 2649.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "阿诺菈是召唤体系的核心AOE输出英雄。不仅能提升友方召唤物的输出，自身的召唤物拉波尔还能随着战斗进行不断提高输出能力。在装备副本Ⅰ、竞技场群体挑战等怪物较多的场景中，拥有极为亮眼的输出表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10822.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4855.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 751.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2649.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击对最多5名敌人造成100%的范围魔法伤害。",
+        "coefficient": 1.0,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "228401",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "龙之俯冲",
+        "type": "ultimate",
+        "description": "技能开启时拉波尔会立即对目标范围内最多10个敌人造成360%的范围魔法伤害。然后在终结技持续时间内，拉波尔伤害提升150%，攻击范围增加，伤害范围扩大，持续20秒。 关联效果：拉波尔：继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多8名敌人造成90%的范围魔法伤害。",
+        "coefficient": 3.6,
+        "target_cap": 10,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322840,
+              "name": "拉波尔",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多8名敌人造成90%的范围魔法伤害。"
+            }
+          ],
+          "client_skill_id": "228403",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "吐息之灾",
+        "type": "passive",
+        "description": "拉波尔攻击会有20%概率生成龙之息，终结技触发时立即生成龙之息。 关联效果：拉波尔：继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多8名敌人造成90%的范围魔法伤害。；龙之息：每秒对范围内最多8名敌人造成20%的魔法伤害，对空中单位造成的伤害减半。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322840,
+              "name": "拉波尔",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多8名敌人造成90%的范围魔法伤害。"
+            },
+            {
+              "id": 322843,
+              "name": "龙之息",
+              "description": "每秒对范围内最多8名敌人造成20%的魔法伤害，对空中单位造成的伤害减半。"
+            }
+          ],
+          "client_skill_id": "228404",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "召唤狂化",
+        "type": "passive",
+        "description": "自身在场上时，拉波尔攻击提升15%，其他友方召唤物获得伤害提升。 关联效果：拉波尔：继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多8名敌人造成90%的范围魔法伤害。；伤害提升：伤害增加10%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322840,
+              "name": "拉波尔",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多8名敌人造成90%的范围魔法伤害。"
+            },
+            {
+              "id": 100104,
+              "name": "伤害提升",
+              "description": "伤害增加10%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "228405",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "复活吧，我的勇士",
+        "type": "passive",
+        "description": "英雄图鉴激活伊米莱特后，召唤【拉波尔】转为召唤【冰·拉波尔】。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "228490",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "复活吧，我的勇士",
+        "type": "bond",
+        "description": "英雄图鉴激活伊米莱特后，召唤拉波尔转为召唤冰·拉波尔。 关联效果：拉波尔：继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多8名敌人造成90%的范围魔法伤害。；冰·拉波尔：继承主人100%的属性，协助主人攻击范围里的敌人，对受到控制的敌人造成伤害提升15%。每次攻击对最多8名敌人造成110%的范围伤害并有30%概率附加深寒3秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322840,
+              "name": "拉波尔",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多8名敌人造成90%的范围魔法伤害。"
+            },
+            {
+              "id": 322841,
+              "name": "冰·拉波尔",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，对受到控制的敌人造成伤害提升15%。每次攻击对最多8名敌人造成110%的范围伤害并有30%概率附加深寒3秒。"
+            }
+          ],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "入场时召唤拉波尔，自身和拉波尔永久获得不朽。场上友方召唤物死亡时，拉波尔会获得1层召唤之魂，最多获得3层。"
+      },
+      {
+        "level": 2,
+        "description": "入场时召唤拉波尔，自身和拉波尔永久获得不朽。场上友方召唤物死亡时，拉波尔会获得1层召唤之魂，最多获得6层。"
+      },
+      {
+        "level": 3,
+        "description": "龙之息形成时会立即对范围内最多8名敌人附加定身"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "拉波尔会无视敌人20%魔法抗性"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会",
+        "诅咒神教"
+      ],
+      "tags": [
+        "可对空",
+        "队友增益",
+        "召唤",
+        "群体魔法攻击"
+      ],
+      "cost": 19,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2284
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "龙之俯冲",
+      "kind": "ultimate",
+      "coefficient": 3.6,
+      "hit_count": 1,
+      "target_cap": 10,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：吐息之灾、召唤狂化、复活吧，我的勇士、复活吧，我的勇士",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/anora?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.629Z"
+    }
+  ]
+}

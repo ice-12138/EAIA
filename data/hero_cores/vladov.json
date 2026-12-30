@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "VLADOV",
+    "name": "弗拉多夫",
+    "title": "刀锋",
+    "faction": "混沌征服者 / 噩梦议会",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "一位凶猛的战士，在艰难的战斗中磨练出坚定的意志。",
+    "base_stats": {
+      "atk": 3446.0,
+      "hp": 15356.0,
+      "def": 2148.0,
+      "mres": 518.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 300.0,
+      "max": 700.0,
+      "auto_per_second": 12.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "一位凶猛的战士，在艰难的战斗中磨练出坚定的意志。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 15356.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3446.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2148.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 518.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 12.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "连续物理攻击",
+        "type": "basic",
+        "description": "每次对1名敌人造成2段85%伤害。",
+        "coefficient": 0.85,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "215901",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "血之狩猎",
+        "type": "ultimate",
+        "description": "开启后，将最大生命值的16%转化为攻击力，同时每秒造成当前生命值10%的生命扣除，成功击杀目标回复自身10%生命，技能持续20秒。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            }
+          ],
+          "client_skill_id": "215903",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 300.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "无情猛击",
+        "type": "passive",
+        "description": "攻击时有25%概率触发，对前方半圈内最多5个目标造成180%的范围伤害同时使目标获得流血效果。 关联效果：流血：每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果",
+        "coefficient": 1.8,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200026,
+              "name": "流血",
+              "description": "每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果"
+            }
+          ],
+          "client_skill_id": "215907",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "费用降低：竞技场",
+        "type": "bond",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "215998",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "混沌之力Ⅱ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升10%。\n阵营小队成员根据已损失生命比例获得伤害加成和穿透加成，在30%生命时分别达到最大加成40%和10%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "215965",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w4",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每次受到伤害后提高攻速25，持续8秒。这个效果最多叠加5次。"
+      },
+      {
+        "level": 2,
+        "description": "每次受到伤害后提高攻速27，持续8秒。这个效果最多叠加5次。"
+      },
+      {
+        "level": 3,
+        "description": "每次受到伤害后提高攻速30，持续8秒。这个效果最多叠加5次。"
+      },
+      {
+        "level": 4,
+        "description": "普攻有10%概率使目标获得流血效果"
+      },
+      {
+        "level": 5,
+        "description": "暴击率+5%"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "混沌征服者",
+        "噩梦议会"
+      ],
+      "tags": [],
+      "cost": 18,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2159
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "连续物理攻击",
+      "kind": "basic",
+      "coefficient": 0.85,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "血之狩猎",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 20.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：无情猛击、费用降低：竞技场、混沌之力Ⅱ、费用降低：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：血之狩猎",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/vladov?lang=zh",
+      "updated_at": "2026-12-16T12:52:50.855Z"
+    }
+  ]
+}

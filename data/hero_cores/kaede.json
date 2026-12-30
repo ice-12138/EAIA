@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "KAEDE",
+    "name": "卡埃德",
+    "title": "无羁之灵",
+    "faction": "混沌征服者 / 秘法会",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "卡埃德是一名能为提供强控制和多重队伍增益的召唤型法师。通过召唤不同的神鸟获得不同效果，飓风鸟可以提供范围伤害与眩晕，灵化鸟会提升队友攻速，风鸟可以弹射敌人。终结技还会对敌人附加魔法易伤。同时拥有不俗的输出能力与优异的辅助功能。",
+    "base_stats": {
+      "atk": 4718.0,
+      "hp": 10395.0,
+      "def": 734.0,
+      "mres": 2239.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "卡埃德是一名能为提供强控制和多重队伍增益的召唤型法师。通过召唤不同的神鸟获得不同效果，飓风鸟可以提供范围伤害与眩晕，灵化鸟会提升队友攻速，风鸟可以弹射敌人。终结技还会对敌人附加魔法易伤。同时拥有不俗的输出能力与优异的辅助功能。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10395.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4718.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 734.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2239.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "发射风鸟造成120%的伤害，且会额外弹射1名敌人。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "219301",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "飓风献祭",
+        "type": "ultimate",
+        "description": "标记1名敌人8秒使其优先被攻击，并附加魔法易伤。标记期间，每秒造成自身当前10%生命值的生命扣除。敌人在标记期间死亡将献祭敌人，召唤飓风鸟，飓风鸟持续20秒。 关联效果：魔法易伤：受到魔法伤害增加20%，同类效果取最高；生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。；飓风鸟：飓风鸟每次攻击将召唤飓风造成250%的范围伤害，并附加0.5秒晕眩。",
+        "coefficient": 2.5,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200069,
+              "name": "魔法易伤",
+              "description": "受到魔法伤害增加20%，同类效果取最高"
+            },
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            },
+            {
+              "id": 321931,
+              "name": "飓风鸟",
+              "description": "飓风鸟每次攻击将召唤飓风造成250%的范围伤害，并附加0.5秒晕眩。"
+            }
+          ],
+          "client_skill_id": "219303",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "灵化赐福",
+        "type": "passive",
+        "description": "我方单位死亡或者撤退时，则在其位置生成灵化鸟。 关联效果：灵化鸟：范围内我方单位攻速+70",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321934,
+              "name": "灵化鸟",
+              "description": "范围内我方单位攻速+70"
+            }
+          ],
+          "client_skill_id": "219308",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "丛林之怒",
+        "type": "passive",
+        "description": "自身死亡或撤退时，会对范围内1名敌人造成60次50%的魔法伤害。",
+        "coefficient": 0.5,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "219311",
+          "hit_count": 60
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "费用降低：竞技场",
+        "type": "bond",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "219398",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "风鸟在结束时有20%概率让自身获得神鸟祝福。"
+      },
+      {
+        "level": 2,
+        "description": "风鸟和飓风鸟在结束时有20%概率让自身获得神鸟祝福。"
+      },
+      {
+        "level": 3,
+        "description": "风鸟、飓风鸟和灵化鸟在结束时有20%概率让自身获得神鸟祝福。"
+      },
+      {
+        "level": 4,
+        "description": "再部署时间-10秒"
+      },
+      {
+        "level": 5,
+        "description": "攻击+5%"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者",
+        "秘法会"
+      ],
+      "tags": [
+        "群体魔法攻击",
+        "队友增益",
+        "召唤"
+      ],
+      "cost": 19,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2193
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "飓风献祭",
+      "kind": "ultimate",
+      "coefficient": 2.5,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：灵化赐福、丛林之怒、费用降低：竞技场、费用降低：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：飓风献祭",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/kaede?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.024Z"
+    }
+  ]
+}

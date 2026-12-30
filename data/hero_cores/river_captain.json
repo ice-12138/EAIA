@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "RIVER_CAPTAIN",
+    "name": "里弗船长",
+    "title": "冥海皇帝",
+    "faction": "诅咒神教",
+    "role": "守护者",
+    "damage_type": "magic",
+    "mechanic_summary": "里弗船长是一位可额外获取金币收益，既有长时间控制，还拥有强大的AOE伤害的前排英雄。",
+    "base_stats": {
+      "atk": 4426.0,
+      "hp": 28761.0,
+      "def": 3982.0,
+      "mres": 888.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "里弗船长是一位可额外获取金币收益，既有长时间控制，还拥有强大的AOE伤害的前排英雄。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 28761.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4426.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3982.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 888.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 12.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击1个敌人造成120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "212101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "深海之怒",
+        "type": "ultimate",
+        "description": "终结技开启后，攻击对周围最多10个敌人造成220%的范围伤害，且附加眩晕，持续25秒 关联效果：眩晕：处于眩晕状态，无法行动",
+        "coefficient": 2.2,
+        "target_cap": 10,
+        "duration": 25.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200022,
+              "name": "眩晕",
+              "description": "处于眩晕状态，无法行动"
+            }
+          ],
+          "client_skill_id": "212103",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "溺亡之契",
+        "type": "passive",
+        "description": "对范围内的10个敌人附加减速。 关联效果：减速：移动速度降低50%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200034,
+              "name": "减速",
+              "description": "移动速度降低50%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "212106",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "深渊使者",
+        "type": "passive",
+        "description": "攻击受到控制的敌人目标时，回复最大生命值7%",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "212108",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "深海宝藏",
+        "type": "bond",
+        "description": "英雄图鉴激活瑞扎戈后，战斗结束+6%额外战斗金币奖励。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "212190",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "金币专精",
+        "type": "passive",
+        "description": "战斗结束+6%额外战斗金币奖励。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "212132",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "战场内每死亡5个敌方单位，自身攻速永久增加10，最多增加80。"
+      },
+      {
+        "level": 2,
+        "description": "战场内每死亡5个敌方单位，自身攻速永久增加10，最多增加100。"
+      },
+      {
+        "level": 3,
+        "description": "战场内每死亡4个敌方单位，自身攻速永久增加10，最多增加100。"
+      },
+      {
+        "level": 4,
+        "description": "每攻击4次，下次攻击对范围内敌人造成150%的范围伤害并附加眩晕"
+      },
+      {
+        "level": 5,
+        "description": "生命+1200"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "诅咒神教"
+      ],
+      "tags": [
+        "强控制",
+        "群体魔法攻击"
+      ],
+      "cost": 19,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2121
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "深海之怒",
+      "kind": "ultimate",
+      "coefficient": 2.2,
+      "hit_count": 1,
+      "target_cap": 10,
+      "duration": 25.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：溺亡之契、深渊使者、深海宝藏、金币专精",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：深海之怒",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/captain-reve?lang=zh",
+      "updated_at": "2026-08-23T23:09:06.622Z"
+    }
+  ]
+}

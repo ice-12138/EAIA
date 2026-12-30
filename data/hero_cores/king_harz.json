@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "KING_HARZ",
+    "name": "哈尔兹王",
+    "title": "北霜之王",
+    "faction": "北境王座",
+    "role": "守护者",
+    "damage_type": "physical",
+    "mechanic_summary": "哈尔兹王是一个强大的前排角色，能为自己和北境英雄提供高额护盾和防御提升，增强生存能力。他的终结技和普攻还能造成冰冻效果，有效阻挡敌人。随着北境英雄（如吕布、阿尔代垭等）的增加，哈尔兹王的作用变得更加重要。他适合各种需要前排承伤的战斗场合，如主线任务、阵营试炼和虚空裂隙等。",
+    "base_stats": {
+      "atk": 3248.0,
+      "hp": 26521.0,
+      "def": 3640.0,
+      "mres": 989.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.4
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "哈尔兹王是一个强大的前排角色，能为自己和北境英雄提供高额护盾和防御提升，增强生存能力。他的终结技和普攻还能造成冰冻效果，有效阻挡敌人。随着北境英雄（如吕布、阿尔代垭等）的增加，哈尔兹王的作用变得更加重要。他适合各种需要前排承伤的战斗场合，如主线任务、阵营试炼和虚空裂隙等。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 26521.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3248.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3640.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 989.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.4,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 12.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成伤害。普通攻击每施放4次，额外回复12点怒气。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "202101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "凛冬之怒",
+        "type": "ultimate",
+        "description": "对周围敌人造成自身攻击力160%的范围伤害。对敌人附加冰冻。同时自身添加护盾，护盾可吸收自身最大生命值110%点的伤害，持续8秒。 关联效果：冰冻：处于冰冻状态，无法行动",
+        "coefficient": 1.6,
+        "target_cap": null,
+        "duration": 8.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200041,
+              "name": "冰冻",
+              "description": "处于冰冻状态，无法行动"
+            }
+          ],
+          "client_skill_id": "202102",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "极寒之盾",
+        "type": "passive",
+        "description": "自身拥有任意护盾时，受到物理伤害降低30%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "202116",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "北境之主",
+        "type": "passive",
+        "description": "自身被施加护盾时，护盾量额外增加60%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "202118",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "北境决意Ⅲ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n周期性赐予阵营小队成员30%最大生命值的护盾，赐予其他成员15%最大生命值的护盾，护盾持续20秒。阵营小队中阵营成员数量越多，效果生效越频繁。\n阵营小队成员拥有护盾时，防御提高20%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "202165",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "哈尔兹王自身存在护盾时，攻击有10%的概率对敌人附加冰冻。"
+      },
+      {
+        "level": 2,
+        "description": "哈尔兹王自身存在护盾时，攻击有20%的概率对敌人附加冰冻。"
+      },
+      {
+        "level": 3,
+        "description": "凛冬之怒施加的护盾会同时作用于自身周围1圈的所有友方单位"
+      },
+      {
+        "level": 4,
+        "description": "生命+1200"
+      },
+      {
+        "level": 5,
+        "description": "对被控制的敌人造成额外100%的伤害"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "北境王座"
+      ],
+      "tags": [
+        "队友保护",
+        "强控制",
+        "生存"
+      ],
+      "cost": 19,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2021
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "凛冬之怒",
+      "kind": "ultimate",
+      "coefficient": 1.6,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 8.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：极寒之盾、北境之主、北境决意Ⅲ",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：凛冬之怒",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/king-harz?lang=zh",
+      "updated_at": "2026-12-16T12:52:50.064Z"
+    }
+  ]
+}

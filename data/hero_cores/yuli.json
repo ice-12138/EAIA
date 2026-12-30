@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "YULI",
+    "name": "优璃",
+    "title": "幻焰九尾",
+    "faction": "贯星之箭 / 噩梦议会",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "优璃是以单体多段输出为主的射手英雄，自身攻击范围较远，还能降低敌人防御。面对泰坦废墟、巨龙遗迹等单体BOSS挑战时，优璃不管在噩梦与贯星阵容中，能同时担任团队破防辅助与优秀输出手的角色。",
+    "base_stats": {
+      "atk": 3725.0,
+      "hp": 11045.0,
+      "def": 904.0,
+      "mres": 888.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "优璃是以单体多段输出为主的射手英雄，自身攻击范围较远，还能降低敌人防御。面对泰坦废墟、巨龙遗迹等单体BOSS挑战时，优璃不管在噩梦与贯星阵容中，能同时担任团队破防辅助与优秀输出手的角色。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11045.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3725.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 904.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 888.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 12,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "连续2次60%的伤害攻击范围内随机敌人，优先攻击空中单位。",
+        "coefficient": 0.6,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227301",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "灵髓簪",
+        "type": "ultimate",
+        "description": "对范围内1名敌人每秒造成5次，每次75%的伤害。技能持续期间若目标死亡，自身获得5%怒气且会继续锁定目标周围另1名敌人继续攻击。",
+        "coefficient": 0.75,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227303",
+          "hit_count": 50,
+          "hit_interval": 0.2,
+          "rage_cost": 700.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "狐之魅惑",
+        "type": "passive",
+        "description": "天赋和终结技会对命中的目标附加防御降低，持续5秒。 关联效果：防御降低：防御降低25%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200052,
+              "name": "防御降低",
+              "description": "防御降低25%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "227305",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "妖瞳灵气",
+        "type": "passive",
+        "description": "每次触发天赋，自身攻击增加10%，最多可叠加4次。叠加到最大时持续20秒后重置。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227309",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "魅影夜归歌",
+        "type": "passive",
+        "description": "英雄图鉴激活不屈刀客极心后，天赋触发的灵狐宝珠对主目标的伤害倍率增加100%，且造成伤害后会对宝珠半径3格范围内除自身以外的其他2名友方单位回复10%生命。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227390",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "魅影夜归歌",
+        "type": "bond",
+        "description": "英雄图鉴激活不死武士极心后，天赋触发的灵狐宝珠对主目标的伤害倍率增加100%，且造成伤害后会对宝珠半径3格范围内除自身以外的其他2名友方单位回复10%生命。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每普攻6次会触发技能，掷出灵狐宝珠对目标及周围4名敌人造成一次160%的伤害。随后继续对范围内随机目标连续造成6次，每次50%的伤害。"
+      },
+      {
+        "level": 2,
+        "description": "每普攻5次会触发技能，掷出灵狐宝珠对目标及周围4名敌人造成一次160%的伤害。随后继续对范围内随机目标连续造成6次，每次50%的伤害。对空中单位造成伤害提升20%。"
+      },
+      {
+        "level": 3,
+        "description": "造成伤害有10%概率对目标附加眩晕"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "普攻范围内目标数量越少提升伤害越高，提升伤害从8%到40%"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "贯星之箭",
+        "噩梦议会"
+      ],
+      "tags": [
+        "可对空",
+        "多段攻击",
+        "单体物理攻击"
+      ],
+      "cost": 12,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 6,
+      "source_hero_id": 2273
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 0.6,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "灵髓簪",
+      "kind": "ultimate",
+      "coefficient": 0.75,
+      "hit_count": 50,
+      "target_cap": 1,
+      "duration": 10.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "hit_interval": 0.2,
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：狐之魅惑、妖瞳灵气、魅影夜归歌、魅影夜归歌",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/yuri?lang=zh",
+      "updated_at": "2026-12-23T11:36:00.904Z"
+    }
+  ]
+}

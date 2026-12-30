@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "KAI",
+    "name": "凯",
+    "title": "兽之克星",
+    "faction": "贯星之箭",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "凯通过部署并触发龙魂陷阱，能施加极强的群体定身控制效果。自身还可通过触发龙魂陷阱获得伤害&双爆加成。在装备副本III、竞技场对空输出等副本中能打出极强的群体爆发输出。",
+    "base_stats": {
+      "atk": 4017.0,
+      "hp": 11164.0,
+      "def": 597.0,
+      "mres": 871.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 550.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "凯通过部署并触发龙魂陷阱，能施加极强的群体定身控制效果。自身还可通过触发龙魂陷阱获得伤害&双爆加成。在装备副本III、竞技场对空输出等副本中能打出极强的群体爆发输出。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11164.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4017.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 597.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 871.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 22,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对最多5名敌人造成120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "末日集束弹",
+        "type": "ultimate",
+        "description": "对范围内最远的1名敌人发射集束弹，击中时爆炸，对周围最多10个敌人造成550%的范围伤害并最多射出3个小型炸弹，分别飞向附近的1名敌人，对其周围最多5个敌人造成200%的范围伤害。集束弹会提前触发爆炸范围内所有龙魂陷阱。 关联效果：龙魂陷阱：当敌人经过时触发，对周围最多3个敌人造成100%的伤害并附加3秒定身；被集束弹提前触发时，对周围更大范围内最多5个敌人造成150%的范围伤害并附加5秒定身。触发后立即消耗。",
+        "coefficient": 5.5,
+        "target_cap": 10,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322210,
+              "name": "龙魂陷阱",
+              "description": "当敌人经过时触发，对周围最多3个敌人造成100%的伤害并附加3秒定身；被集束弹提前触发时，对周围更大范围内最多5个敌人造成150%的范围伤害并附加5秒定身。触发后立即消耗。"
+            }
+          ],
+          "client_skill_id": "222103",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 550.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "有备而来",
+        "type": "passive",
+        "description": "末日集束弹发射的集束弹和小型炸弹每命中一个敌人就回复0.7%的怒气，命中空中单位时回复双倍怒气。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222105",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "灭绝指令",
+        "type": "passive",
+        "description": "集束弹命中后，全场友方射手英雄对空中单位造成的伤害提升20%，持续15秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222107",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每15秒，在周围一圈的随机位置布置1个龙魂陷阱，陷阱最多持续30秒。"
+      },
+      {
+        "level": 2,
+        "description": "每15秒，在周围一圈的随机位置布置1个龙魂陷阱，陷阱最多持续30秒。对携带定身的目标造成伤害提升25%。"
+      },
+      {
+        "level": 3,
+        "description": "龙魂陷阱的布置间隔降低5秒，且触发时对敌人附加防御降低。"
+      },
+      {
+        "level": 4,
+        "description": "费用-3"
+      },
+      {
+        "level": 5,
+        "description": "末日集束弹发射的集束弹爆炸后最多额外射出3个小型炸弹。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "贯星之箭"
+      ],
+      "tags": [
+        "可对空",
+        "队友增益",
+        "超远射程",
+        "群体物理攻击"
+      ],
+      "cost": 22,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 11,
+      "source_hero_id": 2221
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "末日集束弹",
+      "kind": "ultimate",
+      "coefficient": 5.5,
+      "hit_count": 1,
+      "target_cap": 10,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：有备而来、灭绝指令",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/kai?lang=zh",
+      "updated_at": "2026-12-23T11:35:59.892Z"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "GURZAK",
+    "name": "古尔乍克",
+    "title": "誓约执行官",
+    "faction": "混沌征服者 / 炼狱爆破",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "古尔乍克是可以快速部署&退场后留下分身继续攻击的对单输出核心。拥有多段攻击、降低攻击间隔、无视防御等多种手段进一步提升自身与蜕生后分身的单体爆发能力，适合于竞技场单体挑战这类对单输出环境，在马尔里克试炼中，也可以灵活部署单独解决精英怪。",
+    "base_stats": {
+      "atk": 6786.0,
+      "hp": 26998.0,
+      "def": 2170.0,
+      "mres": 493.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 800.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "古尔乍克是可以快速部署&退场后留下分身继续攻击的对单输出核心。拥有多段攻击、降低攻击间隔、无视防御等多种手段进一步提升自身与蜕生后分身的单体爆发能力，适合于竞技场单体挑战这类对单输出环境，在马尔里克试炼中，也可以灵活部署单独解决精英怪。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 26998.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 6786.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2170.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 493.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 45,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成2次70%的伤害。",
+        "coefficient": 0.7,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227201",
+          "hit_count": 2
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_2",
+        "name": "狂乱斩决",
+        "type": "deploy",
+        "description": "对范围内1名敌人连续发动10次斩击，每次斩击造成2次160%的伤害并对自身造成当前生命值20%的生命扣除。每次上场只会触发1次。技能持续期间自身不会死亡。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。",
+        "coefficient": 1.6,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            }
+          ],
+          "client_skill_id": "227202",
+          "hit_count": 10
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "碎骨锋刃",
+        "type": "passive",
+        "description": "每次对敌人造成伤害时，对其附加1层切割。对携带满层切割的敌人造成伤害时，额外无视其40%的的防御，并缩短蜕生1秒剩余时间。 关联效果：切割：古尔乍克攻击携带此状态的敌人时，攻击间隔降低2%，最多叠加10层。；蜕生：40秒后，自身退场，在原地生成一个躯壳。躯壳继承本体100%的属性和除蜕生外的所有技能效果，无法被治疗。场上最多存在3个躯壳。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322721,
+              "name": "切割",
+              "description": "古尔乍克攻击携带此状态的敌人时，攻击间隔降低2%，最多叠加10层。"
+            },
+            {
+              "id": 322720,
+              "name": "蜕生",
+              "description": "40秒后，自身退场，在原地生成一个躯壳。躯壳继承本体100%的属性和除蜕生外的所有技能效果，无法被治疗。场上最多存在3个躯壳。"
+            }
+          ],
+          "client_skill_id": "227204",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "残灰为祭",
+        "type": "passive",
+        "description": "场上有友方英雄或躯壳撤退和死亡时，自身获得30%伤害提升，持续15秒。",
+        "coefficient": 0.3,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227207",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "费用降低：竞技场",
+        "type": "bond",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227298",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "再部署时间降低15秒。上场后开始进行蜕生。"
+      },
+      {
+        "level": 2,
+        "description": "再部署时间降低15秒。上场后开始进行蜕生。攻击对目标附加流血。"
+      },
+      {
+        "level": 3,
+        "description": "再部署时间降低30秒。上场后开始进行蜕生。攻击对目标附加流血。"
+      },
+      {
+        "level": 4,
+        "description": "本体每次上场，伤害永久提升10%，最多提升3次。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者",
+        "炼狱爆破"
+      ],
+      "tags": [
+        "召唤",
+        "持续伤害",
+        "单体物理攻击"
+      ],
+      "cost": 19,
+      "block": 2,
+      "redeploy": 45,
+      "recycle": 9,
+      "source_hero_id": 2272
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 0.7,
+      "hit_count": 2,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "id": "deploy_damage_1",
+      "event": "BATTLE_START",
+      "priority": 20,
+      "actions": [
+        {
+          "type": "deal_damage",
+          "coefficient": 1.6,
+          "hit_count": 10,
+          "target_cap": 1,
+          "can_crit": true,
+          "source": "deploy_1",
+          "tags": [
+            "deploy",
+            "physical",
+            "direct_damage",
+            "aoe"
+          ]
+        }
+      ]
+    }
+  ],
+  "policies": {},
+  "default_policy": "",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：狂乱斩决、碎骨锋刃、残灰为祭、费用降低：竞技场、费用降低：竞技场",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/gul-drak?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.347Z"
+    }
+  ]
+}

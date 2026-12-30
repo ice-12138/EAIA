@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "EIVOR",
+    "name": "艾沃尔",
+    "title": "狼吻者",
+    "faction": "北境王座 / 守望者小队",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "艾沃尔是一名主要面向1~3目标环境的单体输出兼进攻驱散手，可通过攻击不断降低自身攻击间隔与提升自身减伤。艾沃尔可通过投掷飞斧进行高频弹射爆发输出，并对敌人造成驱散、物理易伤效果。在首领之书-仲裁法庭这类可以频繁击杀敌人的环境下，会有极为优异的输出表现。此外，艾沃尔还兼具一定辅助能力，为周围队友提供护盾，提升队伍生存能力。",
+    "base_stats": {
+      "atk": 6376.0,
+      "hp": 28349.0,
+      "def": 2085.0,
+      "mres": 477.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 700.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "艾沃尔是一名主要面向1~3目标环境的单体输出兼进攻驱散手，可通过攻击不断降低自身攻击间隔与提升自身减伤。艾沃尔可通过投掷飞斧进行高频弹射爆发输出，并对敌人造成驱散、物理易伤效果。在首领之书-仲裁法庭这类可以频繁击杀敌人的环境下，会有极为优异的输出表现。此外，艾沃尔还兼具一定辅助能力，为周围队友提供护盾，提升队伍生存能力。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 28349.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 6376.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2085.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 477.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 17,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "235201",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "奥丁之怒",
+        "type": "ultimate",
+        "description": "开启期间，所有攻击无视目标60%的防御，且普攻造成伤害时回复自身6%的最大生命值。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "235203",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "狼吻狂飙",
+        "type": "passive",
+        "description": "每次普攻都会使后续普攻间隔降低2%并提供2%的减伤，最多叠加12次，持续10秒。本效果叠满后每2次普攻额外获得1层掠夺品。 关联效果：掠夺品：最多叠加5层。非终结技持续期间本状态超出5层则额外回复自身8%最大怒气。终结技开启时每有1层此状态使自身在大招期间造成的最终伤害提升8%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323520,
+              "name": "掠夺品",
+              "description": "最多叠加5层。非终结技持续期间本状态超出5层则额外回复自身8%最大怒气。终结技开启时每有1层此状态使自身在大招期间造成的最终伤害提升8%。"
+            }
+          ],
+          "client_skill_id": "235205",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "暴风飞斧",
+        "type": "passive",
+        "description": "每20秒，下次普攻改为对终结技范围内的目标投掷可弹射2次的飞斧，造成270%伤害并驱散命中的目标1个增益状态。普攻范围内没有地面敌人时，此技能冷却速度提升100%。飞斧优先锁定生命上限较低的敌人，并对生命低于50%的敌人造成的伤害倍率增加33%。",
+        "coefficient": 2.7,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "235207",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "免疫眩晕效果。击杀敌方目标时获得1层掠夺品。"
+      },
+      {
+        "level": 2,
+        "description": "免疫眩晕效果。击杀敌方目标时获得1层掠夺品。获得掠夺品时20%概率对周围一圈范围内所有友方英雄附加自身攻击20%的护盾，持续10秒，对自身附加的护盾量翻倍。"
+      },
+      {
+        "level": 3,
+        "description": "$4f"
+      },
+      {
+        "level": 4,
+        "description": "狼吻狂飙效果提升为：叠满后每1次普攻额外获得1层掠夺品。终结技开启后立即获得满层狼吻狂飙效果。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "北境王座",
+        "守望者小队"
+      ],
+      "tags": [
+        "队友保护",
+        "进攻驱散",
+        "无视防御",
+        "单体物理攻击"
+      ],
+      "cost": 17,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2352
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "奥丁之怒",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 20.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：狼吻狂飙、暴风飞斧",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/eivor-varinsdottir?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.995Z"
+    }
+  ]
+}

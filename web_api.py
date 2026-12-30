@@ -1,4 +1,4 @@
-"""Small read-only HTTP API for the EAIA web application.
+"""HTTP API for inventory, scanning, and recommendation in EAIA.
 
 The browser receives JSON responses, but every response is assembled from the
 SQLite database at request time.  This keeps the frontend independent from
@@ -29,7 +29,7 @@ from data_manager import (
     list_equipment,
     list_resource,
     initialize_equipment_calculability,
-    refresh_equipment_calculability,
+    invalidate_equipment_calculability,
     resource_catalog,
     reset_equipment_availability,
     save_equipment,
@@ -37,6 +37,7 @@ from data_manager import (
     update_resource,
 )
 from equipment_db import EquipmentDatabase
+from global_bonuses import DEFAULT_GLOBAL_BONUSES, GLOBAL_BONUSES_RULE_KEY
 from hero_core_engine import HeroCoreError
 from hero_core_service import (
     hero_core_catalog,
@@ -53,8 +54,6 @@ from screen_capture import CaptureError, choose_target, find_hdc, list_targets
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DATABASE = ROOT / "data" / "equipment.db"
 FRONTEND_DIST = ROOT / "frontend" / "dist"
-HDC = r"D:\DEVECO~2\sdk\default\OPENHA~1\TOOLCH~1\hdc.exe"
-SERIAL = "FMR0223A30001935"
 
 _scan_lock = threading.Lock()
 _scan_cancel_event = None
@@ -62,7 +61,8 @@ _scan_state = {
     "id": None, "status": "idle", "completed": 0, "total": None,
     "row": None, "column": None, "error": None, "started_at": None,
     "new_count": 0, "duplicate_count": 0, "updated_count": 0,
-    "session_completed": 0,
+    "session_completed": 0, "retry_count": 0,
+    "session_total": None, "finished_at": None,
 }
 
 _recommend_lock = threading.Lock()
@@ -119,26 +119,30 @@ def _scan_review_items(database: Path, *, scan_error: str | None = None, row: ob
         connection.close()
 
 
-def scan_status(database: Path = DEFAULT_DATABASE) -> dict:
+def scan_status(database: Path = DEFAULT_DATABASE, *, include_review: bool = True) -> dict:
     with _scan_lock:
-        state = {key: value for key, value in _scan_state.items() if key != "started_at"}
-        started_at = _scan_state["started_at"]
-        elapsed = (time.monotonic() - started_at) if started_at else 0.0
-        state["elapsed_seconds"] = round(elapsed, 2)
-        state["average_seconds"] = round(elapsed / _scan_state["session_completed"], 2) if _scan_state["session_completed"] else None
-        if state["status"] in {"completed", "stopped", "failed"}:
-            state["review_items"] = _scan_review_items(
-                database,
-                scan_error=state["error"] if state["status"] == "failed" else None,
-                row=state["row"], column=state["column"],
-            )
-        else:
-            state["review_items"] = []
-        return state
+        state = _scan_state.copy()
+    started_at = state.pop("started_at")
+    finished_at = state.pop("finished_at")
+    elapsed = ((finished_at or time.monotonic()) - started_at) if started_at else 0.0
+    completed = state["session_completed"]
+    state["elapsed_seconds"] = round(elapsed, 2)
+    state["average_seconds"] = round(elapsed / completed, 2) if completed else None
+    state["review_items"] = []
+    if include_review and finished_at is not None:
+        state["review_items"] = _scan_review_items(
+            database, scan_error=state["error"] if state["status"] == "failed" else None,
+            row=state["row"], column=state["column"],
+        )
+    return state
 
 
 def _set_scan_state(**values: object) -> None:
     with _scan_lock:
+        if values.get("status") in {"completed", "stopped", "failed"}:
+            values["finished_at"] = time.monotonic()
+        elif _scan_state["status"] == "stopping":
+            values.pop("status", None)
         _scan_state.update(values)
 
 
@@ -146,9 +150,9 @@ def recommend_status(job_id: str | None = None) -> dict:
     with _recommend_lock:
         jobs = []
         for job in _recommend_jobs.values():
-            item = {key: value for key, value in job.items() if key not in {"payload", "result", "started_at"}}
+            item = {key: value for key, value in job.items() if key not in {"payload", "result", "started_at", "finished_at", "database"}}
             started_at = job.get("started_at")
-            item["elapsed_seconds"] = round(time.monotonic() - started_at, 2) if started_at else 0.0
+            item["elapsed_seconds"] = round((job.get("finished_at") or time.monotonic()) - started_at, 2) if started_at else 0.0
             # Keep queue polling lightweight. Attach the potentially large result
             # only when the caller explicitly requests that completed job.
             if job.get("status") == "completed" and job_id and job.get("id") == job_id:
@@ -160,23 +164,35 @@ def recommend_status(job_id: str | None = None) -> dict:
 def _set_recommend_state(job_id: str, **values: object) -> None:
     with _recommend_lock:
         if job_id in _recommend_jobs:
+            if values.get("status") in {"completed", "failed"}:
+                values["finished_at"] = time.monotonic()
             _recommend_jobs[job_id].update(values)
 
 
+def _report_recommend_progress(job_id: str, update: dict) -> None:
+    progress = dict(update)
+    if "hero_name" in progress:
+        progress["progress_hero_name"] = progress.pop("hero_name")
+    progress["status"] = progress.get("phase", "screening")
+    _set_recommend_state(job_id, **progress)
+
+
 def _recommend_worker_loop() -> None:
+    global _recommend_worker
     while True:
         with _recommend_lock:
             job_id = next((x for x in _recommend_queue if _recommend_jobs[x]["status"] == "queued"), None)
             if job_id is None:
+                _recommend_worker = None
                 return
             job = _recommend_jobs[job_id]
             job["status"] = "starting"
             job["started_at"] = time.monotonic()
             payload = dict(job["payload"])
+            database = job["database"]
         try:
-            result = recommend_hero_core(EAIARequestHandler.database, payload,
-                                         progress_callback=lambda update: _set_recommend_state(
-                                             job_id, status=update.get("phase", "screening"), **update))
+            result = recommend_hero_core(database, payload,
+                                         progress_callback=lambda update: _report_recommend_progress(job_id, update))
             _set_recommend_state(job_id, status="completed", phase=None, error=None, result=result)
         except Exception as error:
             _set_recommend_state(job_id, status="failed", phase=None, error=str(error), result=None)
@@ -186,15 +202,16 @@ def _recommend_worker_loop() -> None:
                     _recommend_queue.remove(job_id)
 
 
-def _enqueue_recommendation(payload: dict) -> str:
+def _enqueue_recommendation(payload: dict, database: Path = DEFAULT_DATABASE) -> str:
     global _recommend_worker
     job_id = uuid.uuid4().hex
     with _recommend_lock:
         _recommend_jobs[job_id] = {
             "id": job_id, "hero_name": str(payload.get("hero_name") or payload.get("hero_core_id") or "—"),
+            "mode": "team" if payload.get("team") or payload.get("hero_core_ids") else "single",
             "status": "queued", "phase": "queued", "completed": 0, "total": None,
             "overall_completed": 0, "overall_total": None, "error": None, "result": None,
-            "started_at": None, "queued_at": time.monotonic(), "payload": dict(payload),
+            "started_at": None, "queued_at": time.monotonic(), "payload": dict(payload), "database": database,
         }
         _recommend_queue.append(job_id)
         if _recommend_worker is None or not _recommend_worker.is_alive():
@@ -214,7 +231,7 @@ def cancel_recommendation(job_id: str) -> dict:
         job["phase"] = None
         if job_id in _recommend_queue:
             _recommend_queue.remove(job_id)
-        return {key: value for key, value in job.items() if key not in {"payload", "result", "started_at", "queued_at"}}
+        return {key: value for key, value in job.items() if key not in {"payload", "result", "started_at", "queued_at", "database"}}
 
 CATALOG_TABLES = (
     "equipment_categories", "equipment_slots", "set_tiers", "gear_qualities",
@@ -283,28 +300,72 @@ def rows(connection: sqlite3.Connection, source: str) -> list[dict]:
     return [dict(row) for row in result.fetchall()]
 
 
+def _hero_payload(connection: sqlite3.Connection) -> dict:
+    heroes = rows(connection, "official_hero_catalog")
+    skills = rows(connection, "official_skill_catalog")
+    for skill in skills:
+        if skill["value_json"]:
+            try:
+                skill["value_json"] = json.loads(skill["value_json"])
+            except json.JSONDecodeError:
+                pass
+    heroes, skills = _merge_hero_core_codex(heroes, skills)
+    return {"heroes": heroes, "skills": skills}
+
+
+def _catalog_payload(connection: sqlite3.Connection) -> dict:
+    return {table: rows(connection, table) for table in CATALOG_TABLES}
+
+
+def _equipment_payload(connection: sqlite3.Connection) -> dict:
+    equipment = {table: rows(connection, table) for table in EQUIPMENT_TABLES}
+    equipment["v_equipment_full"] = _format_equipment_overview(equipment["v_equipment_full"])
+    return equipment
+
+
+_DATABASE_READERS = {"/api/heroes": _hero_payload, "/api/catalog": _catalog_payload, "/api/equipment": _equipment_payload}
+
+
+def global_bonuses_payload(database: Path) -> dict:
+    """Return the persistent all-hero Pantheon bonuses for frontend editing."""
+    db = EquipmentDatabase(database)
+    try:
+        db.initialize()
+        values = db.load_global_bonuses()
+        rules = db.load_rules()
+        return {
+            "values": values,
+            "defaults": dict(DEFAULT_GLOBAL_BONUSES),
+            "rule_key": GLOBAL_BONUSES_RULE_KEY,
+            "attack_speed_model": {
+                "points_per_ratio": float(rules.get("attack_speed_points_per_ratio", 400.0)),
+                "threshold_base_intervals": sorted((rules.get("attack_speed_thresholds") or {}).keys()),
+                "source": "community_breakpoint_table",
+            },
+        }
+    finally:
+        db.close()
+
+
+def update_global_bonuses(database: Path, payload: dict) -> dict:
+    """Validate and persist global bonuses edited from the frontend."""
+    values = payload.get("values") if isinstance(payload.get("values"), dict) else payload
+    db = EquipmentDatabase(database)
+    try:
+        db.initialize()
+        saved = db.save_global_bonuses(values)
+        return {"values": saved, "rule_key": GLOBAL_BONUSES_RULE_KEY}
+    finally:
+        db.close()
+
+
 def database_payload(database: Path) -> tuple[dict, dict, dict]:
     """Return hero, dictionary, and equipment payloads from one DB snapshot."""
     connection = sqlite3.connect(database)
     connection.row_factory = sqlite3.Row
     try:
-        heroes = rows(connection, "official_hero_catalog")
-        skills = rows(connection, "official_skill_catalog")
-        # Keep value_json structured for API consumers while preserving NULL.
-        for skill in skills:
-            if skill["value_json"]:
-                try:
-                    skill["value_json"] = json.loads(skill["value_json"])
-                except json.JSONDecodeError:
-                    pass
-        heroes, skills = _merge_hero_core_codex(heroes, skills)
-        equipment = {table: rows(connection, table) for table in EQUIPMENT_TABLES}
-        equipment["v_equipment_full"] = _format_equipment_overview(equipment["v_equipment_full"])
-        return (
-            {"heroes": heroes, "skills": skills},
-            {table: rows(connection, table) for table in CATALOG_TABLES},
-            equipment,
-        )
+        connection.execute("BEGIN")
+        return _hero_payload(connection), _catalog_payload(connection), _equipment_payload(connection)
     finally:
         connection.close()
 
@@ -367,15 +428,18 @@ class EAIARequestHandler(SimpleHTTPRequestHandler):
                 if path == "/api/health":
                     self._send_json({"status": "ok", "database": str(self.database), "hero_core": True, "data_management": True})
                 elif path == "/api/device/check":
-                    hdc = find_hdc(HDC)
+                    hdc = find_hdc()
                     targets = list_targets(hdc)
-                    target = choose_target(hdc, SERIAL)
+                    target = choose_target(hdc, targets=targets)
                     self._send_json({"connected": True, "serial": target, "targets": targets})
                 elif path == "/api/scan/status":
-                    self._send_json(scan_status(self.database))
+                    query = parse_qs(urlparse(self.path).query)
+                    self._send_json(scan_status(self.database, include_review=query.get("review") != ["0"]))
                 elif path == "/api/hero-core/recommend/status":
                     requested_job_id = parse_qs(urlparse(self.path).query).get("job_id", [None])[0]
                     self._send_json(recommend_status(requested_job_id))
+                elif path == "/api/global-bonuses":
+                    self._send_json(global_bonuses_payload(self.database))
                 elif path == "/api/hero-cores":
                     self._send_json(hero_core_catalog())
                 elif path.startswith("/api/hero-cores/"):
@@ -386,17 +450,17 @@ class EAIARequestHandler(SimpleHTTPRequestHandler):
                     self._send_json(list_equipment(self.database))
                 elif _managed_resource(path) is not None:
                     self._send_json(list_resource(self.database, _managed_resource(path)))
+                elif path in _DATABASE_READERS:
+                    connection = sqlite3.connect(self.database)
+                    connection.row_factory = sqlite3.Row
+                    try:
+                        connection.execute("BEGIN")
+                        payload = _DATABASE_READERS[path](connection)
+                    finally:
+                        connection.close()
+                    self._send_json(payload)
                 else:
-                    hero_data, catalog_data, equipment_data = database_payload(self.database)
-                    payloads = {
-                        "/api/heroes": hero_data,
-                        "/api/catalog": catalog_data,
-                        "/api/equipment": equipment_data,
-                    }
-                    if path in payloads:
-                        self._send_json(payloads[path])
-                    else:
-                        self._send_json({"error": "unknown endpoint"}, HTTPStatus.NOT_FOUND)
+                    self._send_json({"error": "unknown endpoint"}, HTTPStatus.NOT_FOUND)
             except HeroCoreError as error:
                 self._send_json({"error": str(error)}, HTTPStatus.NOT_FOUND)
             except DataManagerError as error:
@@ -412,15 +476,23 @@ class EAIARequestHandler(SimpleHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802 - required by BaseHTTPRequestHandler
         global _scan_cancel_event
         path = urlparse(self.path).path.rstrip("/") or "/"
-        if path == "/api/scan/stop":
-            with _scan_lock:
-                if _scan_state["status"] in {"starting", "scanning"}:
-                    _scan_state["status"] = "stopping"
-                    if _scan_cancel_event is not None:
-                        _scan_cancel_event.set()
-            self._send_json(scan_status(self.database))
-            return
         try:
+            if path == "/api/scan/stop":
+                requested_id = self._read_json().get("id")
+                with _scan_lock:
+                    if requested_id is not None and requested_id != _scan_state["id"]:
+                        response = ({"error": "scan has changed"}, HTTPStatus.CONFLICT)
+                    else:
+                        if _scan_state["status"] in {"starting", "scanning"}:
+                            _scan_state["status"] = "stopping"
+                            if _scan_cancel_event is not None:
+                                _scan_cancel_event.set()
+                        response = None
+                if response is None:
+                    self._send_json(scan_status(self.database, include_review=requested_id is None))
+                else:
+                    self._send_json(*response)
+                return
             if path == "/api/hero-core/simulate":
                 self._send_json(simulate_hero_core(self.database, self._read_json()))
                 return
@@ -428,7 +500,7 @@ class EAIARequestHandler(SimpleHTTPRequestHandler):
                 self._send_json(recommend_hero_core(self.database, self._read_json()))
                 return
             if path == "/api/hero-core/recommend/start":
-                job_id = _enqueue_recommendation(self._read_json())
+                job_id = _enqueue_recommendation(self._read_json(), self.database)
                 self._send_json({"id": job_id, "status": "queued"}, HTTPStatus.ACCEPTED)
                 return
             if path == "/api/hero-core/recommend/cancel":
@@ -466,8 +538,8 @@ class EAIARequestHandler(SimpleHTTPRequestHandler):
             self._send_json({"error": "unknown endpoint"}, HTTPStatus.NOT_FOUND)
             return
         try:
-            length = int(self.headers.get("Content-Length", "0"))
-            payload = json.loads(self.rfile.read(length) or b"{}") if length else {}
+            payload = self._read_json()
+            serial = str(payload.get("serial") or "").strip() or None
             resume_row = int(payload.get("resume_row", payload.get("start_row", 1)))
             if "resume_column" in payload:
                 resume_column = int(payload["resume_column"])
@@ -482,21 +554,49 @@ class EAIARequestHandler(SimpleHTTPRequestHandler):
             if end_row and (end_row - 1) * 8 + end_column < (resume_row - 1) * 8 + resume_column + 1:
                 raise ValueError
         except (TypeError, ValueError, json.JSONDecodeError):
-            self._send_json({"error": "续扫位置必须是有效的行号和 0-8 列"}, HTTPStatus.BAD_REQUEST)
+            self._send_json({"error": "请填写有效的起始和终止行列，终止位置不能早于起始位置"}, HTTPStatus.BAD_REQUEST)
             return
+        from equipment_scan_checkpoint import ScanCheckpoint
+        from run_equipment_scan import default_checkpoint_path
+
         with _scan_lock:
-            if _scan_state["status"] in {"starting", "scanning"}:
+            if _scan_state["status"] in {"starting", "scanning", "stopping"}:
                 self._send_json({"error": "scan already running"}, HTTPStatus.CONFLICT)
+                return
+            checkpoint_path = default_checkpoint_path(
+                self.database, resume_row, resume_column, end_row, end_column
+            )
+            try:
+                checkpoint = ScanCheckpoint.open(
+                    checkpoint_path,
+                    database=self.database,
+                    start_row=resume_row,
+                    start_column=resume_column + 1,
+                    end_row=end_row,
+                    end_column=end_column,
+                    columns=8,
+                    visible_rows=4,
+                    restart=bool(payload.get("restart", False)),
+                )
+            except (OSError, ValueError) as error:
+                self._send_json({"error": str(error)}, HTTPStatus.CONFLICT)
                 return
             job_id = uuid.uuid4().hex
             cancel_event = threading.Event()
             _scan_cancel_event = cancel_event
-            _scan_state.update({"id": job_id, "status": "starting", "completed": 0,
-                                "total": None, "row": None, "column": None, "error": None,
+            skipped = (resume_row - 1) * 8 + resume_column
+            _scan_state.update({"id": job_id, "status": "starting", "completed": skipped + checkpoint.completed,
+                                "total": (end_row - 1) * 8 + end_column, "row": None, "column": None, "error": None,
                                 "new_count": 0, "duplicate_count": 0, "updated_count": 0,
-                                "session_completed": 0,
+                                "session_completed": checkpoint.completed, "finished_at": None,
+                                "retry_count": 0,
+                                "session_total": (end_row - resume_row) * 8 + end_column - resume_column,
                                 "started_at": time.monotonic()})
-        thread = threading.Thread(target=self._run_scan, args=(job_id, resume_row, resume_column, end_row, end_column, cancel_event), daemon=True)
+        thread = threading.Thread(
+            target=self._run_scan,
+            args=(job_id, resume_row, resume_column, end_row, end_column, cancel_event, serial, checkpoint_path),
+            daemon=True,
+        )
         thread.start()
         self._send_json(scan_status(self.database), HTTPStatus.ACCEPTED)
 
@@ -504,6 +604,9 @@ class EAIARequestHandler(SimpleHTTPRequestHandler):
         path = urlparse(self.path).path.rstrip("/") or "/"
         try:
             payload = self._read_json()
+            if path == "/api/global-bonuses":
+                self._send_json(update_global_bonuses(self.database, payload))
+                return
             if path == "/api/manage/equipment":
                 original = str(payload.get("original_item_id") or "")
                 if not original:
@@ -540,18 +643,43 @@ class EAIARequestHandler(SimpleHTTPRequestHandler):
         except (sqlite3.Error, OSError) as error:
             self._send_json({"error": str(error)}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
-    def _run_scan(self, job_id: str, resume_row: int, resume_column: int, end_row: int, end_column: int, cancel_event: threading.Event) -> None:
-        try:
-            from run_equipment_scan import _build_fast_scanner, _build_legacy_scanner
+    def _run_scan(
+        self,
+        job_id: str,
+        resume_row: int,
+        resume_column: int,
+        end_row: int,
+        end_column: int,
+        cancel_event: threading.Event,
+        serial: str | None = None,
+        checkpoint_path: Path | None = None,
+    ) -> None:
+        from equipment_scan_checkpoint import ScanCheckpoint
+        from run_equipment_scan import _build_fast_scanner, default_checkpoint_path, run_resilient_scan
 
+        checkpoint = None
+        try:
             database = EquipmentDatabase(self.database)
             database.initialize()
             try:
+                if checkpoint_path is None:
+                    checkpoint_path = default_checkpoint_path(
+                        self.database, resume_row, resume_column, end_row, end_column
+                    )
+                checkpoint = ScanCheckpoint.open(
+                    checkpoint_path,
+                    database=self.database,
+                    start_row=resume_row,
+                    start_column=resume_column + 1,
+                    end_row=end_row,
+                    end_column=end_column,
+                    columns=8,
+                    visible_rows=4,
+                )
                 skipped = (resume_row - 1) * 8 + resume_column
+                total_count = (end_row - 1) * 8 + end_column
 
                 def progress(update: dict) -> None:
-                    if cancel_event.is_set():
-                        raise ScanCancelled()
                     normalized = dict(update)
                     equipment_count = normalized.pop("equipment_count", None)
                     if equipment_count is not None:
@@ -559,35 +687,102 @@ class EAIARequestHandler(SimpleHTTPRequestHandler):
                     if "completed" in normalized:
                         normalized["session_completed"] = int(normalized["completed"])
                         normalized["completed"] = skipped + normalized["session_completed"]
+                    if cancel_event.is_set() and not checkpoint.is_complete:
+                        if "completed" in normalized:
+                            normalized.pop("status", None)
+                            _set_scan_state(id=job_id, **normalized)
+                        raise ScanCancelled()
                     _set_scan_state(id=job_id, **normalized)
 
                 def import_result(result: dict) -> None:
-                    refresh_equipment_calculability(self.database, result["item_id"])
                     action = result.get("import_action")
+                    if action != "duplicate":
+                        invalidate_equipment_calculability(self.database, result["item_id"])
                     key = {"created": "new_count", "duplicate": "duplicate_count", "updated": "updated_count"}.get(action)
                     if key:
                         with _scan_lock:
                             _scan_state[key] += 1
 
-                try:
-                    scanner = _build_fast_scanner(database, import_result)
+                def make_scanner():
+                    scanner = _build_fast_scanner(
+                        database,
+                        import_result,
+                        serial=serial,
+                        claimed_ids=checkpoint.claimed_ids,
+                        defer_claim=True,
+                    )
                     scanner.progress_callback = progress
-                except Exception:
-                    scanner = _build_legacy_scanner(database, import_result)
-                    scanner.progress_callback = progress
-                _set_scan_state(status="scanning")
-                records = scanner.scan_until_bottom(resume_row=resume_row, resume_column=resume_column, end_row=end_row, end_column=end_column)
-                skipped = (resume_row - 1) * scanner.grid.columns + resume_column
-                _set_scan_state(status="completed", completed=skipped + len(records),
-                                session_completed=len(records),
-                                total=scanner.equipment_count,
-                                row=None, column=None, error=None)
+                    return scanner
+
+                def on_retry(error: Exception, attempt: int) -> None:
+                    if cancel_event.is_set():
+                        raise ScanCancelled()
+                    checkpoint.status = "running"
+                    checkpoint.save()
+                    _set_scan_state(id=job_id, status="scanning", error=None, retry_count=attempt)
+
+                progress({"status": "scanning"})
+                run_resilient_scan(
+                    make_scanner,
+                    checkpoint,
+                    max_retries=5,
+                    retry_delay=1.0,
+                    max_retry_delay=8.0,
+                    on_retry=on_retry,
+                    fatal_exceptions=(ScanCancelled,),
+                )
+                _set_scan_state(
+                    status="completed",
+                    completed=skipped + checkpoint.completed,
+                    session_completed=checkpoint.completed,
+                    total=total_count,
+                    row=None,
+                    column=None,
+                    error=None,
+                    retry_count=0,
+                )
             finally:
                 database.close()
         except ScanCancelled:
-            _set_scan_state(id=job_id, status="stopped", error=None)
+            if checkpoint is not None and checkpoint.is_complete:
+                checkpoint.status = "completed"
+                checkpoint.save()
+                _set_scan_state(
+                    id=job_id,
+                    status="completed",
+                    completed=skipped + checkpoint.completed,
+                    session_completed=checkpoint.completed,
+                    total=total_count,
+                    row=None,
+                    column=None,
+                    error=None,
+                )
+            elif checkpoint is not None:
+                checkpoint.status = "stopped"
+                checkpoint.save()
+                _set_scan_state(id=job_id, status="stopped", error=None)
+            else:
+                _set_scan_state(id=job_id, status="stopped", error=None)
         except Exception as error:
-            _set_scan_state(id=job_id, status="failed", error=str(error))
+            if checkpoint is not None and checkpoint.is_complete:
+                checkpoint.status = "completed"
+                checkpoint.save()
+                _set_scan_state(
+                    id=job_id,
+                    status="completed",
+                    completed=skipped + checkpoint.completed,
+                    session_completed=checkpoint.completed,
+                    total=total_count,
+                    row=None,
+                    column=None,
+                    error=None,
+                )
+            elif checkpoint is not None:
+                checkpoint.status = "failed"
+                checkpoint.save()
+                _set_scan_state(id=job_id, status="failed", error=str(error))
+            else:
+                _set_scan_state(id=job_id, status="failed", error=str(error))
 
     def log_message(self, format: str, *args: object) -> None:
         print(f"{self.address_string()} - {format % args}")

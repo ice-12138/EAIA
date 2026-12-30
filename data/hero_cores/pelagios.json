@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "PELAGIOS",
+    "name": "佩拉吉奥斯",
+    "title": "激浪之怒",
+    "faction": "至高仲裁者 / 贯星之箭",
+    "role": "射手",
+    "damage_type": "magic",
+    "mechanic_summary": "佩拉吉奥斯普通攻击造成群体魔法伤害、周期性造成真实伤害并施加耀蚀持续伤害，并且可以聚集怪物并拖延怪物前进的射手角色。 角色标签",
+    "base_stats": {
+      "atk": 3982.0,
+      "hp": 13029.0,
+      "def": 630.0,
+      "mres": 871.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 600.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "佩拉吉奥斯普通攻击造成群体魔法伤害、周期性造成真实伤害并施加耀蚀持续伤害，并且可以聚集怪物并拖延怪物前进的射手角色。 角色标签",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 13029.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3982.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 630.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 871.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 22,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "范围魔法攻击",
+        "type": "basic",
+        "description": "对最多5名敌方单位造成120%的范围魔法伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222401",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "海神之怒",
+        "type": "ultimate",
+        "description": "攻击范围里的1个敌人，对目标周围最多10个敌人造成600%的范围魔法伤害，对主目标附加3层耀蚀。 关联效果：耀蚀：每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层",
+        "coefficient": 6.0,
+        "target_cap": 10,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200109,
+              "name": "耀蚀",
+              "description": "每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层"
+            }
+          ],
+          "client_skill_id": "222403",
+          "hit_count": 1,
+          "rage_cost": 600.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "潮汐留痕",
+        "type": "passive",
+        "description": "海神之怒有80%概率会在目标位置形成水旋涡，持续5秒。 关联效果：水旋涡：水旋涡会持续将范围内最多10个敌人往旋涡中心牵引，并每秒造成100%的范围魔法伤害，如果敌人身上被附加耀蚀，则消耗1层耀蚀对敌人造成600%的真实伤害",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322240,
+              "name": "水旋涡",
+              "description": "水旋涡会持续将范围内最多10个敌人往旋涡中心牵引，并每秒造成100%的范围魔法伤害，如果敌人身上被附加耀蚀，则消耗1层耀蚀对敌人造成600%的真实伤害"
+            }
+          ],
+          "client_skill_id": "222406",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "狂澜连击",
+        "type": "passive",
+        "description": "攻击范围内敌人超过5个时，海神之怒有40%概率连续触发并攻击随机敌人，最多可以连续触发2次。如果敌人超过10个时概率翻倍。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222407",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "攻击提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中攻击+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222498",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每隔12秒召唤潮汐，对范围里最多12名敌方单位造成200%的范围真实伤害并30%概率附加1层耀蚀。"
+      },
+      {
+        "level": 2,
+        "description": "每隔12秒召唤潮汐，对范围里最多12名敌方单位造成200%的范围真实伤害并30%概率附加1层耀蚀。潮汐会随着上场时间逐渐增加伤害同时减少触发的时间间隔。"
+      },
+      {
+        "level": 3,
+        "description": "每次释放潮汐，自身额外回复10%的怒气"
+      },
+      {
+        "level": 4,
+        "description": "攻击+5%"
+      },
+      {
+        "level": 5,
+        "description": "海神之怒伤害的目标数量+4"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "至高仲裁者",
+        "贯星之箭"
+      ],
+      "tags": [
+        "可对空",
+        "真实伤害",
+        "持续伤害",
+        "群体魔法攻击"
+      ],
+      "cost": 22,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 11,
+      "source_hero_id": 2224
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "范围魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "海神之怒",
+      "kind": "ultimate",
+      "coefficient": 6.0,
+      "hit_count": 1,
+      "target_cap": 10,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：潮汐留痕、狂澜连击、攻击提升：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：海神之怒",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/pelagios?lang=zh",
+      "updated_at": "2026-12-23T11:35:59.946Z"
+    }
+  ]
+}

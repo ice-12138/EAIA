@@ -1,8 +1,11 @@
 import copy
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 
+from data_manager import list_equipment
 from equipment_db import EquipmentDatabase
 from equipment_persistence import build_database_rows, is_upgrade_of
 
@@ -27,6 +30,95 @@ def fine_record(item_id="item_test"):
 
 
 class EquipmentPersistenceTests(unittest.TestCase):
+    def test_special_labels_do_not_merge_matching_base_stats(self):
+        with tempfile.TemporaryDirectory() as directory, closing(
+            EquipmentDatabase(Path(directory) / "equipment.db")
+        ) as database:
+            database.initialize()
+            variants = (
+                ("ordinary", "神话", ""),
+                ("ancient", "上古神话", ""),
+                ("transmuted", "异化神话", ""),
+                ("faction", "神话", "噩梦议会\n专属"),
+                ("hero", "神话", "诺克图恩\n专属"),
+            )
+            for item_id, quality, probe in variants:
+                record = fine_record(item_id)
+                record["quality"]["raw_text"] = quality
+                if probe:
+                    record.update(profile="exclusive", exclusive_probe_text=probe)
+                if item_id == "transmuted":
+                    record["mutation_effect_name"] = "苦中作乐"
+                if item_id == "faction":
+                    record["team_exclusive_name"] = "噩梦议会"
+                self.assertEqual(database.upsert_recognized_equipment(record)["import_action"], "created")
+                self.assertEqual(
+                    database.upsert_recognized_equipment(dict(record, item_id=f"{item_id}_rescan"))["item_id"],
+                    item_id,
+                )
+            rows = {row["item_id"]: row for row in list_equipment(database.path)["rows"]}
+            self.assertEqual(len(rows), len(variants))
+            self.assertTrue(rows["ancient"]["is_ancient"])
+            self.assertTrue(rows["transmuted"]["is_variant"])
+            self.assertEqual((rows["faction"]["exclusive_kind"], rows["faction"]["exclusive_target"]), ("faction", "噩梦议会"))
+            self.assertEqual((rows["hero"]["exclusive_kind"], rows["hero"]["exclusive_target"]), ("hero", "诺克图恩"))
+            self.assertEqual(rows["faction"]["team_exclusive_name"], "噩梦议会")
+            self.assertEqual(rows["transmuted"]["mutation_effect_name"], "苦中作乐")
+
+    def test_replaying_same_capture_preserves_manual_edits(self):
+        with tempfile.TemporaryDirectory() as directory, closing(
+            EquipmentDatabase(Path(directory) / "equipment.db")
+        ) as database:
+            database.initialize()
+            record = fine_record()
+            item_id = database.upsert_recognized_equipment(record)["item_id"]
+            with database.connection:
+                database.connection.execute(
+                    "UPDATE equipment SET set_id='set_calamity', locked=1, available=0 WHERE item_id=?",
+                    (item_id,),
+                )
+                database.connection.execute(
+                    "UPDATE equipment_stats SET stat_value=? WHERE item_id=? AND stat_index=1",
+                    (0.25, item_id),
+                )
+
+            self.assertEqual(database.upsert_recognized_equipment(record)["import_action"], "duplicate")
+            item = database.connection.execute(
+                "SELECT set_id, locked, available FROM equipment WHERE item_id=?", (item_id,),
+            ).fetchone()
+            stat = database.connection.execute(
+                "SELECT stat_value FROM equipment_stats WHERE item_id=? AND stat_index=1", (item_id,),
+            ).fetchone()
+            self.assertEqual(tuple(item), ("set_calamity", 1, 0))
+            self.assertEqual(stat["stat_value"], 0.25)
+
+    def test_scan_claims_identical_items_separately_and_matches_them_on_rescan(self):
+        with tempfile.TemporaryDirectory() as directory, closing(
+            EquipmentDatabase(Path(directory) / "equipment.db")
+        ) as database:
+            database.initialize()
+            for capture_ids, expected_action in (
+                (("first", "second"), "created"), (("rescan_first", "rescan_second"), "duplicate"),
+            ):
+                claimed = set()
+                for capture_id in capture_ids:
+                    result = database.upsert_recognized_equipment(fine_record(capture_id), claimed_ids=claimed)
+                    self.assertEqual(result["import_action"], expected_action)
+                    claimed.add(result["item_id"])
+                self.assertEqual(claimed, {"first", "second"})
+            self.assertEqual(database.connection.execute("SELECT COUNT(*) FROM equipment").fetchone()[0], 2)
+
+    def test_import_rolls_back_if_learning_fails(self):
+        with tempfile.TemporaryDirectory() as directory, closing(
+            EquipmentDatabase(Path(directory) / "equipment.db")
+        ) as database:
+            database.initialize()
+            with patch.object(database, "_learn_recognized_stats", side_effect=RuntimeError("learning error")):
+                with self.assertRaisesRegex(RuntimeError, "learning error"):
+                    database.upsert_recognized_equipment(fine_record())
+            for table in ("equipment", "equipment_stats", "equipment_recognition"):
+                self.assertEqual(database.connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0], 0)
+
     def test_chest_armor_ocr_slot_maps_to_armor(self):
         from equipment_persistence import _slot
 

@@ -1,0 +1,403 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "EZRYN",
+    "name": "埃泽恩",
+    "title": "翡翠之焱",
+    "faction": "秘法会",
+    "role": "医师",
+    "damage_type": "magic",
+    "mechanic_summary": "埃泽恩是一名能为队友提供有效保护与紧急治疗的单体治疗医师。终结技可以使队友受到的伤害不会超过一定阈值，在队友生命较低时还会立即为其施加紧急治疗。",
+    "base_stats": {
+      "atk": 5493.0,
+      "hp": 10686.0,
+      "def": 854.0,
+      "mres": 2187.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "healing",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 550.0,
+      "auto_per_second": 15.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "埃泽恩是一名能为队友提供有效保护与紧急治疗的单体治疗医师。终结技可以使队友受到的伤害不会超过一定阈值，在队友生命较低时还会立即为其施加紧急治疗。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10686.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5493.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 854.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2187.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 15.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "单体治疗",
+        "type": "basic",
+        "description": "对范围内1名友方单位施加基于攻击的治疗 关联效果：基于攻击的治疗：根据目标最大生命值和自身攻击恢复生命",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310001,
+              "name": "基于攻击的治疗",
+              "description": "根据目标最大生命值和自身攻击恢复生命"
+            }
+          ],
+          "client_skill_id": "218901",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "精纯之息",
+        "type": "skill",
+        "description": "场上我方单位当前生命值低于30%时，立即为其施加260%的基于攻击的治疗。每35秒触发1次 关联效果：基于攻击的治疗：根据目标最大生命值和自身攻击恢复生命",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310001,
+              "name": "基于攻击的治疗",
+              "description": "根据目标最大生命值和自身攻击恢复生命"
+            }
+          ],
+          "client_skill_id": "218902",
+          "hit_count": 1,
+          "cooldown": 35.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "精纯之息",
+        "type": "skill",
+        "description": "场上我方单位当前生命值低于30%时，立即为其施加200%的【基于攻击的治疗】。每40秒触发1次 满级升级：治疗+20%；触发间隔-5秒；治疗+20%；治疗+20%",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "218904",
+          "hit_count": 1,
+          "cooldown": 35.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "苍翠之愈",
+        "type": "ultimate",
+        "description": "为1名我方单位施加300%的基于攻击的治疗,并将自身天赋效果赋予对方，该效果持续4秒。 关联效果：基于攻击的治疗：根据目标最大生命值和自身攻击恢复生命",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 4.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310001,
+              "name": "基于攻击的治疗",
+              "description": "根据目标最大生命值和自身攻击恢复生命"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "苦痛救赎",
+        "type": "passive",
+        "description": "自身苍翠之愈和精纯之息可以对自身攻击范围外的我方单位使用，但是治疗效果降低40%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "218903",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "自身受到的单次伤害不会超过最大生命值的70%"
+      },
+      {
+        "level": 2,
+        "description": "自身受到的单次伤害不会超过最大生命值的65%"
+      },
+      {
+        "level": 3,
+        "description": "自身受到的单次伤害不会超过最大生命值的60%"
+      },
+      {
+        "level": 4,
+        "description": "治疗时附加目标攻击力20%的治疗量"
+      },
+      {
+        "level": 5,
+        "description": "治疗效果+8"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会"
+      ],
+      "tags": [
+        "单体治疗",
+        "队友保护"
+      ],
+      "cost": 18,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2189
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "单体治疗",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "苍翠之愈",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 4.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 550.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "精纯之息",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 35.0,
+      "initial_cooldown": 35.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "aoe"
+      ]
+    },
+    "auto_skill_2": {
+      "id": "auto_skill_2",
+      "name": "精纯之息",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 35.0,
+      "initial_cooldown": 35.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 550"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：苦痛救赎",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/ezryn?lang=zh",
+      "updated_at": "2026-12-23T11:35:59.271Z"
+    }
+  ]
+}

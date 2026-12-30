@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "VARGUS",
+    "name": "瓦格斯",
+    "title": "月夜狼影",
+    "faction": "混沌征服者 / 贯星之箭",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "可以隐没于月光中的狼人射手，一位凌厉的追猎者。",
+    "base_stats": {
+      "atk": 2999.0,
+      "hp": 8982.0,
+      "def": 706.0,
+      "mres": 691.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 1000.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "可以隐没于月光中的狼人射手，一位凌厉的追猎者。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 8982.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2999.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 706.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 691.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 11,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "每次攻击造成110%伤害，优先攻击空中单位。",
+        "coefficient": 1.1,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "217001",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "血弩箭",
+        "type": "ultimate",
+        "description": "对自身当前生命造成50%的生命扣除并解除隐身，每次攻击造成200%的伤害，对流血目标造成的伤害提升25%。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。；隐身：无法被敌方选中为目标",
+        "coefficient": 2.0,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            },
+            {
+              "id": 100023,
+              "name": "隐身",
+              "description": "无法被敌方选中为目标"
+            }
+          ],
+          "client_skill_id": "217003",
+          "hit_count": 1,
+          "rage_cost": 1000.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "狼族凶性",
+        "type": "passive",
+        "description": "击杀敌人后提升自身25%攻击力，持续10秒。最快每20秒触发1次。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "217006",
+          "hit_count": 1,
+          "hit_interval": 20.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "217098",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "上阵后自身附加隐身，攻击血量低于20%的目标时普攻变为2连射。"
+      },
+      {
+        "level": 2,
+        "description": "上阵后自身附加隐身，攻击血量低于30%的目标时普攻变为2连射。"
+      },
+      {
+        "level": 3,
+        "description": "发动狼族凶性时回复50怒气"
+      },
+      {
+        "level": 4,
+        "description": "暴击率+5%"
+      },
+      {
+        "level": 5,
+        "description": "击中流血目标时刷新流血的持续时间，每10秒只能触发1次"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "混沌征服者",
+        "贯星之箭"
+      ],
+      "tags": [],
+      "cost": 11,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 5,
+      "source_hero_id": 2170
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.1,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "血弩箭",
+      "kind": "ultimate",
+      "coefficient": 2.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 1000.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 1000"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：狼族凶性、伤害提升：竞技场",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/vargus?lang=zh",
+      "updated_at": "2026-12-23T11:35:58.881Z"
+    }
+  ]
+}

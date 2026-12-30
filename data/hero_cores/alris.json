@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ALRIS",
+    "name": "艾尔莉丝",
+    "title": "心愈霜梦",
+    "faction": "北境王座 / 守望者小队",
+    "role": "医师",
+    "damage_type": "magic",
+    "mechanic_summary": "艾尔莉丝是一名为队友提供极强生存能力和全图回怒的单体治疗医师。实战中，艾尔莉丝可为友方英雄提供物理&魔法减伤、免死、伤害免疫等多重保护。全图回怒效果能极大增强队伍技能循环，在各类高压副本环境中都比较通用。",
+    "base_stats": {
+      "atk": 5547.0,
+      "hp": 11011.0,
+      "def": 871.0,
+      "mres": 2102.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "healing",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 600.0,
+      "auto_per_second": 15.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "艾尔莉丝是一名为队友提供极强生存能力和全图回怒的单体治疗医师。实战中，艾尔莉丝可为友方英雄提供物理&魔法减伤、免死、伤害免疫等多重保护。全图回怒效果能极大增强队伍技能循环，在各类高压副本环境中都比较通用。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11011.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5547.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 871.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2102.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 15.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "单体治疗",
+        "type": "basic",
+        "description": "对范围内1名友方施加120%基于攻击的治疗。 关联效果：基于攻击的治疗：根据目标最大生命值和自身攻击恢复生命",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310001,
+              "name": "基于攻击的治疗",
+              "description": "根据目标最大生命值和自身攻击恢复生命"
+            }
+          ],
+          "client_skill_id": "220901",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "祷告慈悲",
+        "type": "skill",
+        "description": "为范围内生命百分比最低的1名友方附加【愈合祷言】。 满级升级：愈合祷言治疗倍率+50%；技能消耗-50；愈合祷言治疗倍率+50%；技能消耗-50",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "220903",
+          "hit_count": 1,
+          "cooldown": 500.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "祷告慈悲",
+        "type": "ultimate",
+        "description": "为范围内生命百分比最低的1名友方附加愈合祷言。 关联效果：愈合祷言：携带者生命降低至75%以下时立即提供400%基于施加者攻击的治疗并移除此状态；状态持续时间自然结束或被刷新时，为携带者提供200%基于施加者攻击的治疗。此状态不可被驱散。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322095,
+              "name": "愈合祷言",
+              "description": "携带者生命降低至75%以下时立即提供400%基于施加者攻击的治疗并移除此状态；状态持续时间自然结束或被刷新时，为携带者提供200%基于施加者攻击的治疗。此状态不可被驱散。"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "宁静圣域",
+        "type": "passive",
+        "description": "普攻范围内1名友方可以免受1次致命伤害，该友方触发此效果时若携带静谧之息，则使其同时获得免疫所有伤害的效果，持续5秒。这个效果每50秒最多触发1次。 关联效果：静谧之息：艾尔莉丝治疗携带静谧之息的友方时，额外提升30%治疗加成。场上最多存在2个携带静谧之息的友方。此状态不可被驱散。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322090,
+              "name": "静谧之息",
+              "description": "艾尔莉丝治疗携带静谧之息的友方时，额外提升30%治疗加成。场上最多存在2个携带静谧之息的友方。此状态不可被驱散。"
+            }
+          ],
+          "client_skill_id": "220906",
+          "hit_count": 1,
+          "hit_interval": 50.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "蔚蓝恩典",
+        "type": "passive",
+        "description": "自身在场时，场上的友方每秒额外回复1%怒气，若其携带静谧之息则改为每秒额外回复2%怒气。 关联效果：静谧之息：艾尔莉丝治疗携带静谧之息的友方时，额外提升30%治疗加成。场上最多存在2个携带静谧之息的友方。此状态不可被驱散。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322090,
+              "name": "静谧之息",
+              "description": "艾尔莉丝治疗携带静谧之息的友方时，额外提升30%治疗加成。场上最多存在2个携带静谧之息的友方。此状态不可被驱散。"
+            }
+          ],
+          "client_skill_id": "220916",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "初雪之诺",
+        "type": "passive",
+        "description": "图鉴激活霜角君主瑞文霍德后，【愈合祷言】触发治疗时，自身攻击速度增加100，持续5秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "220990",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "初雪之诺",
+        "type": "bond",
+        "description": "图鉴激活霜角君主瑞文霍德后，愈合祷言触发治疗时，自身攻击速度增加100，持续5秒。 关联效果：愈合祷言：携带者生命降低至75%以下时立即提供300%基于施加者攻击的治疗并移除此状态；状态持续时间自然结束或被刷新时，为携带者提供100%基于施加者攻击的治疗。此状态不可被驱散。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322091,
+              "name": "愈合祷言",
+              "description": "携带者生命降低至75%以下时立即提供300%基于施加者攻击的治疗并移除此状态；状态持续时间自然结束或被刷新时，为携带者提供100%基于施加者攻击的治疗。此状态不可被驱散。"
+            }
+          ],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "治疗友方时，为其施加静谧之息，并为携带静谧之息的友方附加物理减伤和魔法减伤。"
+      },
+      {
+        "level": 2,
+        "description": "治疗友方时，为其施加静谧之息，并为携带静谧之息的友方附加物理减伤和魔法减伤。治疗携带静谧之息的友方时额外为自身回复2%怒气。"
+      },
+      {
+        "level": 3,
+        "description": "普攻和愈合祷言产生的直接治疗会对所有携带静谧之息的友方造成1次15%效果的额外治疗。"
+      },
+      {
+        "level": 4,
+        "description": "治疗效果+8"
+      },
+      {
+        "level": 5,
+        "description": "愈合祷言在携带者生命值低于75%后触发治疗时，同时为所有携带静谧之息的友方附加伤害提升；愈合祷言在持续时间自然结束或被刷新时触发治疗，则为所有携带静谧之息的友方附加伤害提升。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "北境王座",
+        "守望者小队"
+      ],
+      "tags": [
+        "队友增益",
+        "队友保护",
+        "单体治疗"
+      ],
+      "cost": 18,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2209
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "单体治疗",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "祷告慈悲",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "祷告慈悲",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 500.0,
+      "initial_cooldown": 500.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：宁静圣域、蔚蓝恩典、初雪之诺、初雪之诺",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：祷告慈悲、祷告慈悲",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/eirlys?lang=zh",
+      "updated_at": "2026-12-23T11:35:59.682Z"
+    }
+  ]
+}

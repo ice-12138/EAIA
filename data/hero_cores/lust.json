@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "LUST",
+    "name": "拉丝特",
+    "title": "毁灭魅魇",
+    "faction": "噩梦议会",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "拉丝特在技能机制上十分适配噪梦阵营。不仅能通过攻击队友来提升伤害，攻击噪梦阵营英雄还会为其回复怒气，噪梦阵营的英雄施放终结技也能使拉丝特打出更高伤害。此外，拉丝特自身的多段攻击特性使她在公会Boss、首领之书冥河之主挑战中有极佳表现。",
+    "base_stats": {
+      "atk": 4409.0,
+      "hp": 18619.0,
+      "def": 2649.0,
+      "mres": 647.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 800.0,
+      "auto_per_second": 12.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "拉丝特在技能机制上十分适配噪梦阵营。不仅能通过攻击队友来提升伤害，攻击噪梦阵营英雄还会为其回复怒气，噪梦阵营的英雄施放终结技也能使拉丝特打出更高伤害。此外，拉丝特自身的多段攻击特性使她在公会Boss、首领之书冥河之主挑战中有极佳表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 18619.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4409.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2649.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 647.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 12.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "连续物理攻击",
+        "type": "basic",
+        "description": "随机攻击范围里的敌人2次，每次造成80%的伤害，有15%概率会攻击友方。（如果目标是友方，会造成5%目标当前生命值的伤害。） 满级升级：伤害+5%；伤害+5%；伤害+5%；伤害+5%",
+        "coefficient": 1.0,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222801",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "闪电连鞭",
+        "type": "ultimate",
+        "description": "终结技开启后，伤害提高20%，每次普通攻击变成4连鞭，持续15秒 满级升级：伤害提升+10%；伤害提升+10%；持续时间+5秒；技能消耗-100",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222802",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "亢奋凝视",
+        "type": "passive",
+        "description": "每次触发【鞭击】，自身攻速增加30，最多叠加3层。 满级升级：攻速提升+2；攻速提升+2；攻速提升+2；攻速提升+4",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222804",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "战意激发",
+        "type": "passive",
+        "description": "攻击友方后自身伤害提升20%，持续4秒。如果友方目标是噩梦议会阵营的英雄，则有40%概率回复该目标10%的怒气。 满级升级：伤害提升+5%；回复目标怒气概率+20%；伤害提升+5%；持续时间+1秒",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 4.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222806",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "欲望之火",
+        "type": "passive",
+        "description": "英雄图鉴激活烬行者祖希尔后，终结技期间，伤害额外提升20%，对敌人造成所有伤害都会附加【灼烧】。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222890",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "【鞭击】会附加目标【防御降低】"
+      },
+      {
+        "level": 2,
+        "description": "攻击+300"
+      },
+      {
+        "level": 3,
+        "description": "亢奋凝视叠满后，额外增加20%攻速"
+      },
+      {
+        "level": 4,
+        "description": "穿透+8%"
+      },
+      {
+        "level": 5,
+        "description": "终结技期间，普通攻击变成6连鞭"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "噩梦议会"
+      ],
+      "tags": [
+        "队友增益",
+        "多段攻击",
+        "单体物理攻击"
+      ],
+      "cost": 20,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2228
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "连续物理攻击",
+      "kind": "basic",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "闪电连鞭",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 20.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：亢奋凝视、战意激发、欲望之火",
+    "该英雄未匹配到可用的中文满级技能页，满级描述由国服客户端一级说明与升级词条合并，个别条件倍率需人工复核。",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "official_taptap_archive",
+      "url": "https://www.taptap.cn/app/550307/strategy",
+      "updated_at": "2026-12-24"
+    }
+  ]
+}

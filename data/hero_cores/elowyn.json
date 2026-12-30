@@ -1,0 +1,386 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ELOWYN",
+    "name": "艾洛温",
+    "title": "绿茵圣者",
+    "faction": "秘法会",
+    "role": "医师",
+    "damage_type": "magic",
+    "mechanic_summary": "作为一名医师，艾洛温不仅可以通过召唤物树精灵随时为友方英雄提供群体治疗，还能全图为友方英雄回复怒气。开启终结技后更能驱散友方英雄的负面效果，适合绝大多数的副本。在强烈需求医师英雄的装备副本II、首领之书 - 荒沙巨灵挑战中有着极佳的使用体验。",
+    "base_stats": {
+      "atk": 5711.0,
+      "hp": 11746.0,
+      "def": 1110.0,
+      "mres": 2272.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "healing",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 1000.0,
+      "auto_per_second": 15.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "作为一名医师，艾洛温不仅可以通过召唤物树精灵随时为友方英雄提供群体治疗，还能全图为友方英雄回复怒气。开启终结技后更能驱散友方英雄的负面效果，适合绝大多数的副本。在强烈需求医师英雄的装备副本II、首领之书 - 荒沙巨灵挑战中有着极佳的使用体验。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11746.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5711.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 1110.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2272.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 15.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 16,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "群体治疗",
+        "type": "basic",
+        "description": "对范围内3名友方单位施加基于攻击的治疗 关联效果：基于攻击的治疗：根据目标最大生命值和自身攻击恢复生命",
+        "coefficient": null,
+        "target_cap": 3,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310001,
+              "name": "基于攻击的治疗",
+              "description": "根据目标最大生命值和自身攻击恢复生命"
+            }
+          ],
+          "client_skill_id": "206601",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "自然之礼",
+        "type": "ultimate",
+        "description": "每秒以基础治疗量的60%治疗范围内所有友方，首次治疗驱散其减益效果，持续10秒。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "206603",
+          "hit_count": 1,
+          "rage_cost": 1000.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "森之精灵",
+        "type": "skill",
+        "description": "获得1只树精灵，该单位上场后每0.5秒为周围友军回复基础治疗量100%的生命，持续10秒，树精灵最多存在1只。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "206605",
+          "hit_count": 21,
+          "hit_interval": 0.5,
+          "cooldown": 0.5
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "自然眷顾",
+        "type": "skill",
+        "description": "每3秒为全场所有友方单位附加怒气恢复。 关联效果：怒气恢复：每秒怒气恢复1%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100091,
+              "name": "怒气恢复",
+              "description": "每秒怒气恢复1%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "206615",
+          "hit_count": 1,
+          "cooldown": 3.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "使用自然之礼后，自身受到伤害-20%，持续10秒"
+      },
+      {
+        "level": 2,
+        "description": "攻击+300"
+      },
+      {
+        "level": 3,
+        "description": "普通攻击有20%概率驱散友方单位身上的所有减益"
+      },
+      {
+        "level": 4,
+        "description": "自然回怒+1"
+      },
+      {
+        "level": 5,
+        "description": "使用自然之礼后，立即获得1只树精灵"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会"
+      ],
+      "tags": [
+        "队友增益",
+        "防御驱散",
+        "群体治疗"
+      ],
+      "cost": 16,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2066
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "群体治疗",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 3,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "自然之礼",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 10.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 1000.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "森之精灵",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 21,
+      "target_cap": null,
+      "duration": 10.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 0.5,
+      "initial_cooldown": 0.5,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "aoe"
+      ],
+      "hit_interval": 0.5
+    },
+    "auto_skill_2": {
+      "id": "auto_skill_2",
+      "name": "自然眷顾",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 3.0,
+      "initial_cooldown": 3.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 1000"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：自然眷顾",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/elowyn?lang=zh",
+      "updated_at": "2026-12-23T11:35:57.695Z"
+    }
+  ]
+}

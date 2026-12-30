@@ -252,9 +252,12 @@ class SubStatEstimator:
         slot: str | None = None,
         allowed: bool = True,
         set_tier_id: str | None = None,
+        initialize: bool = True,
+        commit: bool = True,
     ) -> str:
         del slot  # reserved for a future slot-conditioned distribution
-        self.ensure_schema()
+        if initialize:
+            self.ensure_schema()
         normalized = _normalize_optimizer_value(stat_type, value, data_source)
         if (
             not item_id
@@ -264,7 +267,7 @@ class SubStatEstimator:
             or not roll_grade_id
             or not allowed
         ):
-            self._queue(item_id, stat_type, roll_grade_id, normalized, data_source, "validation_failed")
+            self._queue(item_id, stat_type, roll_grade_id, normalized, data_source, "validation_failed", commit=commit)
             return "queued"
 
         tier = normalize_set_tier(set_tier_id) or self._set_tier_for_item(item_id)
@@ -289,18 +292,19 @@ class SubStatEstimator:
                  set_tier_id=excluded.set_tier_id""",
             (item_id, str(stat_type).upper(), roll_grade_id, normalized, data_source, now, tier),
         )
-        self.connection.commit()
+        if commit:
+            self.connection.commit()
         return "observed"
 
-    def _queue(self, item_id, stat_type, grade, value, source, reason) -> None:
-        self.ensure_schema()
+    def _queue(self, item_id, stat_type, grade, value, source, reason, *, commit=True) -> None:
         self.connection.execute(
             """INSERT INTO stat_observation_queue(
                  item_id,stat_type,roll_grade_id,stat_value,data_source,reason,created_at
                ) VALUES (?,?,?,?,?,?,?)""",
             (item_id, stat_type, grade, value, source, reason, datetime.now(timezone.utc).isoformat()),
         )
-        self.connection.commit()
+        if commit:
+            self.connection.commit()
 
     def _observation_values(self, stat_type: str, set_tier_id: str | None) -> list[float]:
         query = (
@@ -323,7 +327,6 @@ class SubStatEstimator:
 
     def _learned_range(self, stat_type: str, roll_grade_id: str | None) -> SubStatEstimate | None:
         """Legacy non-tier fallback retained only for callers without tier data."""
-        self.ensure_schema()
         query = "SELECT * FROM sub_stat_learned_ranges WHERE UPPER(stat_type)=UPPER(?)"
         params: list[object] = [stat_type]
         if roll_grade_id:
@@ -419,8 +422,10 @@ class SubStatEstimator:
         *,
         set_tier_id: str | None = None,
         item_id: str | None = None,
+        initialize: bool = True,
     ) -> SubStatEstimate:
-        self.ensure_schema()
+        if initialize:
+            self.ensure_schema()
         tier = normalize_set_tier(set_tier_id) or self._set_tier_for_item(item_id or "")
         observations = self._observation_values(stat_type, tier)
         representative = _robust_iqr_filter(observations, self.outlier_factor)

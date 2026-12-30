@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "YANG_JIAN",
+    "name": "杨戬",
+    "title": "清源妙道真君",
+    "faction": "贯星之箭 / 至高仲裁者",
+    "role": "守护者",
+    "damage_type": "physical",
+    "mechanic_summary": "杨戬是对空输出阵容的核心辅助英雄，其天赋可造成高额防御降低效果，终结技可提供物理&魔法易伤，并使隐身效果无效。杨戬自身拥有不俗对空群体输出能力与优秀的前排承伤能力。在竞技场对空挑战等需要对空、对群输出的环境中，有着极为重要的作用。",
+    "base_stats": {
+      "atk": 4872.0,
+      "hp": 22896.0,
+      "def": 3058.0,
+      "mres": 904.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 300.0,
+      "max": 500.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "杨戬是对空输出阵容的核心辅助英雄，其天赋可造成高额防御降低效果，终结技可提供物理&魔法易伤，并使隐身效果无效。杨戬自身拥有不俗对空群体输出能力与优秀的前排承伤能力。在竞技场对空挑战等需要对空、对群输出的环境中，有着极为重要的作用。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 22896.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4872.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3058.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 904.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 7.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对最多5名敌人造成1次120%的范围伤害。可攻击空中目标。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "228301",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "天威显圣",
+        "type": "ultimate",
+        "description": "对范围内最多3名敌人附加天劫。持续时间内自身生命上限和攻击提升20%，每次普攻交替造成20%额外伤害或附加1层耀蚀，普攻范围增加。 关联效果：天劫：携带者持续被附加20%的物理易伤和魔法易伤。期间隐身效果无效。不可被驱散。；耀蚀：每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层",
+        "coefficient": 0.2,
+        "target_cap": 3,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322831,
+              "name": "天劫",
+              "description": "携带者持续被附加20%的物理易伤和魔法易伤。期间隐身效果无效。不可被驱散。"
+            },
+            {
+              "id": 200109,
+              "name": "耀蚀",
+              "description": "每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层"
+            }
+          ],
+          "client_skill_id": "228303",
+          "hit_count": 1,
+          "rage_cost": 500.0,
+          "initial_rage": 300.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "护法神犬",
+        "type": "passive",
+        "description": "哮天犬每次攻击时提升主人5%的伤害，持续3秒，这个效果最多叠加3层。天威显圣期间触发天赋攻击，改为派出强化哮天犬攻击终结技范围内1名敌人，造成150%的伤害并继续攻击目标周围的其他敌人，最多连续攻击6个目标，且优先攻击携带天劫的目标。 关联效果：天劫：携带者持续被附加10%的物理易伤和魔法易伤。期间隐身效果无效。不可被驱散。",
+        "coefficient": 0.05,
+        "target_cap": 6,
+        "duration": 3.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322830,
+              "name": "天劫",
+              "description": "携带者持续被附加10%的物理易伤和魔法易伤。期间隐身效果无效。不可被驱散。"
+            }
+          ],
+          "client_skill_id": "228305",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "清源妙道",
+        "type": "passive",
+        "description": "对空中目标造成的伤害提升35%。触发天赋攻击时额外回复自身15%的生命。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "228307",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "肉身成圣·金阙",
+        "type": "passive",
+        "description": "图鉴激活三坛海会大神哪吒时，天威显圣附加【天劫】的最大目标数+2，且携带【天劫】的敌人对自身造成的伤害降低20%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "228390",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "肉身成圣·金阙",
+        "type": "bond",
+        "description": "图鉴激活三坛海会大神哪吒时，天威显圣附加天劫的最大目标数+2，且携带天劫的敌人对自身造成的伤害降低20%。 关联效果：天劫：携带者持续被附加10%的物理易伤和魔法易伤。期间隐身效果无效。不可被驱散。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322830,
+              "name": "天劫",
+              "description": "携带者持续被附加10%的物理易伤和魔法易伤。期间隐身效果无效。不可被驱散。"
+            }
+          ],
+          "client_skill_id": "228398",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "伤害减免提升15%。每普攻4次，若终结技范围内存在至少2名敌人，派出哮天犬对终结技范围内1名敌人造成90%的伤害并继续攻击目标周围的其他敌人，最多连续攻击3个目标。"
+      },
+      {
+        "level": 2,
+        "description": "伤害减免提升15%。每普攻4次，若终结技范围内存在至少2名敌人，派出哮天犬对终结技范围内1名敌人造成90%的伤害并继续攻击目标周围的其他敌人，最多连续攻击3个目标。哮天犬攻击时附加防御降低。"
+      },
+      {
+        "level": 3,
+        "description": "天威显圣期间有敌人在终结技范围内被击杀时，回复20点怒气。每次天威显圣期间最多回复300点怒气。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "自身对携带耀蚀的目标造成伤害提升25%，强化哮天犬攻击时额外附加减速。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "贯星之箭",
+        "至高仲裁者"
+      ],
+      "tags": [
+        "可对空",
+        "生存",
+        "队友增益",
+        "群体物理攻击"
+      ],
+      "cost": 19,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2283
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "天威显圣",
+      "kind": "ultimate",
+      "coefficient": 0.2,
+      "hit_count": 1,
+      "target_cap": 3,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 500.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 500"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：护法神犬、清源妙道、肉身成圣·金阙、肉身成圣·金阙、费用降低：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：天威显圣",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/erlang-shen?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.623Z"
+    }
+  ]
+}

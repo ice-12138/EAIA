@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "CAROSA",
+    "name": "柯罗莎",
+    "title": "禁忌学者",
+    "faction": "诅咒神教",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "柯罗莎可以为队友带来高额群体魔法输出增益。在编队中能提升队伍中法师英雄造成的伤害，且能附加魔法易伤效果。自身也拥有不俗的群体输出能力。适用于装备副本I等群攻副本环境。",
+    "base_stats": {
+      "atk": 2307.0,
+      "hp": 9010.0,
+      "def": 579.0,
+      "mres": 2837.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 600.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "柯罗莎可以为队友带来高额群体魔法输出增益。在编队中能提升队伍中法师英雄造成的伤害，且能附加魔法易伤效果。自身也拥有不俗的群体输出能力。适用于装备副本I等群攻副本环境。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 9010.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2307.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 579.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2837.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 16,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "210601",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "秘法奔流",
+        "type": "ultimate",
+        "description": "进入秘法形态：攻击+60%，且普攻时魔法书也会同时发动攻击，持续15秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "210603",
+          "hit_count": 1,
+          "rage_cost": 600.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_2",
+        "name": "秘法智慧",
+        "type": "bond",
+        "description": "所有法师造成伤害提升6%，仅柯罗莎在编队中时生效。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "210609",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "能量过载",
+        "type": "passive",
+        "description": "秘法形态期间召唤秘法力场时，魔法书50%概率也会召唤1个秘法力场。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "210605",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "能量转化",
+        "type": "passive",
+        "description": "英雄或魔法书召唤秘法力场后，永久提高英雄攻击7%，最多叠加5层。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "210607",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "秘法智慧",
+        "type": "passive",
+        "description": "所有法师造成伤害提升6%，仅柯罗莎在编队中时生效。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "英雄和魔法书每累计普攻8次，下次普攻变为以1名敌人为中心召唤秘法力场，持续5秒。秘法力场内的敌人被附加魔法易伤，且每秒受到60%的范围伤害。"
+      },
+      {
+        "level": 2,
+        "description": "英雄和魔法书每累计普攻7次，下次普攻变为以1名敌人为中心召唤秘法力场，持续5秒。秘法力场内的敌人被附加魔法易伤，且每秒受到60%的范围伤害。"
+      },
+      {
+        "level": 3,
+        "description": "英雄和魔法书每累计普攻6次，下次普攻变为以1名敌人为中心召唤秘法力场，持续5秒。秘法力场内的敌人被附加魔法易伤，且每秒受到60%的范围伤害。"
+      },
+      {
+        "level": 4,
+        "description": "秘法形态期间攻速+120。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "诅咒神教"
+      ],
+      "tags": [
+        "群体魔法攻击",
+        "队友增益",
+        "可对空"
+      ],
+      "cost": 16,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 7,
+      "source_hero_id": 2106
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "秘法奔流",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 15.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：秘法智慧、能量过载、能量转化、秘法智慧",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：秘法奔流",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/carosa?lang=zh",
+      "updated_at": "2026-12-16T12:52:50.495Z"
+    }
+  ]
+}

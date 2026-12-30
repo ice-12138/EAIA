@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "DIAOCHAN",
+    "name": "貂蝉",
+    "title": "闭月",
+    "faction": "守望者小队 / 炼狱爆破",
+    "role": "医师",
+    "damage_type": "magic",
+    "mechanic_summary": "貂蜾可透过终极技能切换承平舞与天魔舞，分别对友方英雄提供治疗与攻击增益，同时兼具团队治疗与辅助的作用。此外，貂蜾在治疗的同时还会附加减伤效果，在提供攻击增益的同时还会附加穿透提升效果。在绝大大多数副本环境中都是必不可少的万能辅助。",
+    "base_stats": {
+      "atk": 2583.0,
+      "hp": 9711.0,
+      "def": 1794.0,
+      "mres": 2529.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 6.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "healing",
+    "archetype": "attack",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 100.0,
+      "max": 100.0,
+      "auto_per_second": 18.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "貂蜾可透过终极技能切换承平舞与天魔舞，分别对友方英雄提供治疗与攻击增益，同时兼具团队治疗与辅助的作用。此外，貂蜾在治疗的同时还会附加减伤效果，在提供攻击增益的同时还会附加穿透提升效果。在绝大大多数副本环境中都是必不可少的万能辅助。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 9711.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2583.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 1794.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2529.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 6.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 18.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 9.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 6,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "群体治疗",
+        "type": "basic",
+        "description": "承平舞时：周期性地对范围内所有友方施加3次基于攻击的治疗。\n天魔舞时：对范围内所有友方附加25%的激励。 关联效果：承平舞：可以持续治愈和保护友方的一种舞姿。；基于攻击的治疗：根据目标最大生命值和自身攻击恢复生命；天魔舞：可以持续强化友方力量的一种舞姿。；激励：增加施加者攻击一定比例的攻击力，施加者无法受到激励效果影响，且激励效果只能存在1个",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321790,
+              "name": "承平舞",
+              "description": "可以持续治愈和保护友方的一种舞姿。"
+            },
+            {
+              "id": 310001,
+              "name": "基于攻击的治疗",
+              "description": "根据目标最大生命值和自身攻击恢复生命"
+            },
+            {
+              "id": 321791,
+              "name": "天魔舞",
+              "description": "可以持续强化友方力量的一种舞姿。"
+            },
+            {
+              "id": 310005,
+              "name": "激励",
+              "description": "增加施加者攻击一定比例的攻击力，施加者无法受到激励效果影响，且激励效果只能存在1个"
+            }
+          ],
+          "client_skill_id": "217901",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "两生花·晦明之舞",
+        "type": "ultimate",
+        "description": "承平舞时：切换到天魔舞。\n天魔舞时：切换到承平舞。 关联效果：承平舞：可以持续治愈和保护友方的一种舞姿。；天魔舞：可以持续强化友方力量的一种舞姿。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 1.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321790,
+              "name": "承平舞",
+              "description": "可以持续治愈和保护友方的一种舞姿。"
+            },
+            {
+              "id": 321791,
+              "name": "天魔舞",
+              "description": "可以持续强化友方力量的一种舞姿。"
+            }
+          ],
+          "client_skill_id": "217903",
+          "hit_count": 1,
+          "rage_cost": 100.0,
+          "initial_rage": 100.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "余韵不绝",
+        "type": "passive",
+        "description": "切换舞姿后15秒内，普攻继承前一个舞姿一半的效果。每45秒最多触发一次。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "217905",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "天人之姿",
+        "type": "passive",
+        "description": "承平舞时：对范围内友方持续附加物理减伤和魔法减伤。\n天魔舞时：对范围内攻击最高的2个非医师职业的其他友方持续附加穿透提升。 关联效果：承平舞：可以持续治愈和保护友方的一种舞姿。；物理减伤：物理减伤增加20%，同类效果取最高；魔法减伤：魔法减伤增加20%，同类效果取最高；天魔舞：可以持续强化友方力量的一种舞姿。；穿透提升：无视20%防御和魔抗，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321790,
+              "name": "承平舞",
+              "description": "可以持续治愈和保护友方的一种舞姿。"
+            },
+            {
+              "id": 100118,
+              "name": "物理减伤",
+              "description": "物理减伤增加20%，同类效果取最高"
+            },
+            {
+              "id": 100121,
+              "name": "魔法减伤",
+              "description": "魔法减伤增加20%，同类效果取最高"
+            },
+            {
+              "id": 321791,
+              "name": "天魔舞",
+              "description": "可以持续强化友方力量的一种舞姿。"
+            },
+            {
+              "id": 100110,
+              "name": "穿透提升",
+              "description": "无视20%防御和魔抗，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "217907",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "情深不寿·殇",
+        "type": "passive",
+        "description": "英雄图鉴激活飞将吕布后，普攻范围内存在其他友方时，自身受到的范围伤害降低30%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "217990",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "情深不寿·殇",
+        "type": "bond",
+        "description": "英雄图鉴激活飞将吕布后，普攻范围内存在其他友方时，自身受到的范围伤害降低30%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "提升50%的治疗加成。上阵时开始跳承平舞。承平舞时：每2秒额外提升2%的治疗加成，20秒后达到最大提升。天魔舞时：每2秒提升1%的攻击，20秒后达到最大提升。切换舞姿时以上效果消失。"
+      },
+      {
+        "level": 2,
+        "description": "提升50%的治疗加成。上阵时开始跳承平舞。承平舞时：每2秒额外提升4%的治疗加成，20秒后达到最大提升。天魔舞时：每2秒提升1%的攻击，20秒后达到最大提升。切换舞姿时以上效果消失。"
+      },
+      {
+        "level": 3,
+        "description": "提升50%的治疗加成。上阵时开始跳承平舞。承平舞时：每2秒额外提升4%的治疗加成，20秒后达到最大提升。天魔舞时：每2秒提升2%的攻击，20秒后达到最大提升。切换舞姿时以上效果消失。"
+      },
+      {
+        "level": 4,
+        "description": "普攻范围增加。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "守望者小队",
+        "炼狱爆破"
+      ],
+      "tags": [
+        "队友保护",
+        "群体治疗",
+        "队友增益"
+      ],
+      "cost": 6,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 3,
+      "source_hero_id": 2179
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "群体治疗",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "两生花·晦明之舞",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 1.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 100.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 100"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：余韵不绝、天人之姿、情深不寿·殇、情深不寿·殇",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：两生花·晦明之舞",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/diaochan?lang=zh",
+      "updated_at": "2026-12-16T12:52:50.950Z"
+    }
+  ]
+}

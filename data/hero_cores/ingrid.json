@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "INGRID",
+    "name": "英格丽德",
+    "title": "至高女皇",
+    "faction": "守望者小队 / 至高仲裁者",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "英格丽德是守望者阵营领主，可通过手动释放终结技切换单体与群体输出模式。单体输出可造成多段攻击与灼烧&耀蚀的持续伤害，群体输出可造成超大范围AOE与真实伤害。由于既能对单也能对群，英格丽德在绝大多数副本中都比较泛用，属于全能型输出英雄。",
+    "base_stats": {
+      "atk": 6102.0,
+      "hp": 13268.0,
+      "def": 888.0,
+      "mres": 2682.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 100.0,
+      "max": 100.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "英格丽德是守望者阵营领主，可通过手动释放终结技切换单体与群体输出模式。单体输出可造成多段攻击与灼烧&耀蚀的持续伤害，群体输出可造成超大范围AOE与真实伤害。由于既能对单也能对群，英格丽德在绝大多数副本中都比较泛用，属于全能型输出英雄。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 13268.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 6102.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 888.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2682.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 25,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "日耀模式:攻击对最多8名敌人造成1次120%的范围伤害。\n星辉模式:攻击对1名敌人造成2次60%的伤害。 关联效果：日耀模式：太阳之力灌注的模式，此模式下擅长应对大批量敌人。；星辉模式：星辰之力灌注的模式，此模式下擅长应对单个强力敌人。",
+        "coefficient": 1.2,
+        "target_cap": 8,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322664,
+              "name": "日耀模式",
+              "description": "太阳之力灌注的模式，此模式下擅长应对大批量敌人。"
+            },
+            {
+              "id": 322665,
+              "name": "星辉模式",
+              "description": "星辰之力灌注的模式，此模式下擅长应对单个强力敌人。"
+            }
+          ],
+          "client_skill_id": "226601",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "日换星移",
+        "type": "ultimate",
+        "description": "日耀模式:切换到星辉模式。\n星辉模式:切换到日耀模式。 关联效果：日耀模式：太阳之力灌注的模式，此模式下擅长应对大批量敌人。；星辉模式：星辰之力灌注的模式，此模式下擅长应对单个强力敌人。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 1.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322664,
+              "name": "日耀模式",
+              "description": "太阳之力灌注的模式，此模式下擅长应对大批量敌人。"
+            },
+            {
+              "id": 322665,
+              "name": "星辉模式",
+              "description": "星辰之力灌注的模式，此模式下擅长应对单个强力敌人。"
+            }
+          ],
+          "client_skill_id": "226603",
+          "hit_count": 1,
+          "rage_cost": 100.0,
+          "initial_rage": 100.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "秘法洪流",
+        "type": "passive",
+        "description": "$49",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "226605",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "天穹之力",
+        "type": "passive",
+        "description": "烈阳炮对命中的敌人额外造成1次自身攻击150%的真实伤害。群星坠落每次伤害25%概率附加灼烧，25%概率附加耀蚀。 关联效果：烈阳炮：对前方大范围内最多15个敌人造成270%的范围伤害。；群星坠落：对普攻范围内1个敌人造成9次50%的伤害。；灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存；耀蚀：每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层",
+        "coefficient": 1.5,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322660,
+              "name": "烈阳炮",
+              "description": "对前方大范围内最多15个敌人造成270%的范围伤害。"
+            },
+            {
+              "id": 322662,
+              "name": "群星坠落",
+              "description": "对普攻范围内1个敌人造成9次50%的伤害。"
+            },
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            },
+            {
+              "id": 200109,
+              "name": "耀蚀",
+              "description": "每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层"
+            }
+          ],
+          "client_skill_id": "226607",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "226698",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "圣光之耀Ⅲ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n阵营小队成员伤害和治疗加成周期性提升50%，持续20秒。阵营小队中阵营成员数量越多，效果生效越频繁。\n领主对敌人造成直接伤害后3秒内，阵营小队成员对该敌人造成额外20%伤害，领主每次攻击时这个效果最多影响1个敌人。",
+        "coefficient": 0.2,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "226665",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "上阵时进入日耀模式。\n日耀模式:每4次普攻后下次普攻改为烈阳炮。\n星辉模式:每4次普攻后下次普攻改为群星坠落。"
+      },
+      {
+        "level": 2,
+        "description": "星辉模式下，自身对携带耀蚀的目标造成的伤害提升20%，受到来自携带耀蚀的目标的伤害降低20%。"
+      },
+      {
+        "level": 3,
+        "description": "攻击+300"
+      },
+      {
+        "level": 4,
+        "description": "日能过载和星能过载期间使天赋触发烈阳炮或群星坠落需要的普攻次数减少到1次。"
+      },
+      {
+        "level": 5,
+        "description": "穿透+8%"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "守望者小队",
+        "至高仲裁者"
+      ],
+      "tags": [
+        "可对空",
+        "持续伤害",
+        "超远射程",
+        "群体魔法攻击",
+        "单体魔法攻击"
+      ],
+      "cost": 25,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 12,
+      "source_hero_id": 2266
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 8,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "日换星移",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 1.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 100.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 100"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：秘法洪流、天穹之力、伤害提升：竞技场、圣光之耀Ⅲ",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：日换星移",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/ingrid?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.319Z"
+    }
+  ]
+}

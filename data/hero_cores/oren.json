@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "OREN",
+    "name": "奥伦",
+    "title": "凛焰骄阳",
+    "faction": "至高仲裁者",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "奥伦是仲裁者阵营群体物理输出领主兼耀蚀引爆手，拥有极远的攻击距离，和超大范围的物理、魔法、真实伤害易伤能力，拥有较强群体控制能力。此外，奥伦还有可手动全图释放的领主技，造成群体伤害与眩晕，同时为仲裁者阵营英雄带来所有伤害提升效果。几乎适用于所有群体输出环境！",
+    "base_stats": {
+      "atk": 5472.0,
+      "hp": 21938.0,
+      "def": 3179.0,
+      "mres": 562.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 300.0,
+      "max": 800.0,
+      "auto_per_second": 12.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "奥伦是仲裁者阵营群体物理输出领主兼耀蚀引爆手，拥有极远的攻击距离，和超大范围的物理、魔法、真实伤害易伤能力，拥有较强群体控制能力。此外，奥伦还有可手动全图释放的领主技，造成群体伤害与眩晕，同时为仲裁者阵营英雄带来所有伤害提升效果。几乎适用于所有群体输出环境！",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 21938.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5472.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3179.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 562.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 12.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 7.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 22,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "群体物理攻击",
+        "type": "basic",
+        "description": "对目标及其周围最多5名敌人造成120%的范围物理伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "226501",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "神骸领域",
+        "type": "ultimate",
+        "description": "开启终结技后，范围里的敌人会获得魔法易伤、物理易伤、真实伤害易伤。末日贯穿冷却时间缩短为1秒，并且末日贯穿会附加减速。终结技范围里的敌人受到友方普攻伤害时会被附加1层耀蚀。 关联效果：魔法易伤：受到魔法伤害增加30%，同类效果取最高；物理易伤：受到物理伤害增加30%，同类效果取最高；真实伤害易伤：受到真实伤害增加30%，同类效果取最高；末日贯穿：使敌人及其周围最多5个敌人移除所有耀蚀并造成1次250%的范围物理伤害和1次150%的范围真实伤害，且斩杀血量低于20%的敌人，对精英首领无效，可对空中单位触发。；减速：移动速度降低50%，同类效果取最高；耀蚀：每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层",
+        "coefficient": 2.5,
+        "target_cap": null,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200079,
+              "name": "魔法易伤",
+              "description": "受到魔法伤害增加30%，同类效果取最高"
+            },
+            {
+              "id": 200100,
+              "name": "物理易伤",
+              "description": "受到物理伤害增加30%，同类效果取最高"
+            },
+            {
+              "id": 200114,
+              "name": "真实伤害易伤",
+              "description": "受到真实伤害增加30%，同类效果取最高"
+            },
+            {
+              "id": 322650,
+              "name": "末日贯穿",
+              "description": "使敌人及其周围最多5个敌人移除所有耀蚀并造成1次250%的范围物理伤害和1次150%的范围真实伤害，且斩杀血量低于20%的敌人，对精英首领无效，可对空中单位触发。"
+            },
+            {
+              "id": 200034,
+              "name": "减速",
+              "description": "移动速度降低50%，同类效果取最高"
+            },
+            {
+              "id": 200109,
+              "name": "耀蚀",
+              "description": "每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层"
+            }
+          ],
+          "client_skill_id": "226502",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 300.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "收割罪业",
+        "type": "skill",
+        "description": "每10秒，下次普通攻击改为对最多8个敌人造成300%的范围物理伤害和100%的范围真实伤害并附加1层耀蚀。终结技期间，收割罪业范围扩大成终结技范围，并且触发所需时间间隔减少6秒。 关联效果：耀蚀：每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层",
+        "coefficient": 3.0,
+        "target_cap": 8,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200109,
+              "name": "耀蚀",
+              "description": "每2秒根据携带者防御造成持续性真实伤害，至多可叠加3层"
+            }
+          ],
+          "client_skill_id": "226505",
+          "hit_count": 1,
+          "cooldown": 10.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_4",
+        "name": "焚世残响",
+        "type": "passive",
+        "description": "末日贯穿击杀敌人时会给自身附加怒气恢复，并且减少收割罪业1秒冷却时间。 关联效果：末日贯穿：使敌人及其周围最多5个敌人移除所有耀蚀并造成1次250%的范围物理伤害和1次150%的范围真实伤害，且斩杀血量低于20%的敌人，对精英首领无效，可对空中单位触发。；怒气恢复：每秒怒气恢复1.4%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322650,
+              "name": "末日贯穿",
+              "description": "使敌人及其周围最多5个敌人移除所有耀蚀并造成1次250%的范围物理伤害和1次150%的范围真实伤害，且斩杀血量低于20%的敌人，对精英首领无效，可对空中单位触发。"
+            },
+            {
+              "id": 100093,
+              "name": "怒气恢复",
+              "description": "每秒怒气恢复1.4%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "226506",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "费用降低：竞技场",
+        "type": "bond",
+        "description": "在竞技场中费用-3。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "226598",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "至高神力Ⅲ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n每15秒获得1点神力，上限3点。可消耗所有神力发动审判，所有上场的同阵营小队成员会参与协助提升审判伤害。审判：根据消耗神力数量产生【1阶审判】【2阶审判】【终末审判】效果。\n每次消耗神力同阵营小队成员获得神息祝福。 关联效果：1阶审判：召唤3次审判之枪，每额外上场一名非领主的阵营小队成员会额外增加1次，最多增加2次。每次对场上1名敌人及周围最多5名敌人造成80%的范围物理伤害和80%的范围真实伤害，并附加0.5秒眩晕。无法对空中单位生效。；2阶审判：召唤3次审判之枪，每额外上场一名非领主的阵营小队成员会额外增加1次，最多增加2次。每次对场上1名敌人及周围最多5名敌人造成160%的范围物理伤害和160%的范围真实伤害，并附加0.5秒眩晕和1层10秒耀蚀。无法对空中单位生效。；终末审判：召唤3次审判之枪，每额外上场一名非领主的阵营小队成员会额外增加1次，最多增加2次。每次对场上1名敌人及周围最多5名敌人造成240%的范围物理伤害和240%的范围真实伤害，并附加1秒眩晕和1层10秒耀蚀。同时延长神息祝福16秒持续时间。无法对空中单位生效。；神息祝福：所有伤害增加50%（包括真实伤害）",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322651,
+              "name": "1阶审判",
+              "description": "召唤3次审判之枪，每额外上场一名非领主的阵营小队成员会额外增加1次，最多增加2次。每次对场上1名敌人及周围最多5名敌人造成80%的范围物理伤害和80%的范围真实伤害，并附加0.5秒眩晕。无法对空中单位生效。"
+            },
+            {
+              "id": 322652,
+              "name": "2阶审判",
+              "description": "召唤3次审判之枪，每额外上场一名非领主的阵营小队成员会额外增加1次，最多增加2次。每次对场上1名敌人及周围最多5名敌人造成160%的范围物理伤害和160%的范围真实伤害，并附加0.5秒眩晕和1层10秒耀蚀。无法对空中单位生效。"
+            },
+            {
+              "id": 322653,
+              "name": "终末审判",
+              "description": "召唤3次审判之枪，每额外上场一名非领主的阵营小队成员会额外增加1次，最多增加2次。每次对场上1名敌人及周围最多5名敌人造成240%的范围物理伤害和240%的范围真实伤害，并附加1秒眩晕和1层10秒耀蚀。同时延长神息祝福16秒持续时间。无法对空中单位生效。"
+            },
+            {
+              "id": 322825,
+              "name": "神息祝福",
+              "description": "所有伤害增加50%（包括真实伤害）"
+            }
+          ],
+          "client_skill_id": "226565",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-3。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "终结技范围内敌人被附加3层耀蚀时，触发末日贯穿，有5秒冷却时间。"
+      },
+      {
+        "level": 2,
+        "description": "终结技范围内敌人被附加3层耀蚀时，触发末日贯穿，有5秒冷却时间。友方对敌人附加耀蚀时，会额外附加1层耀蚀。"
+      },
+      {
+        "level": 3,
+        "description": "终结技范围内敌人被附加3层耀蚀时，触发末日贯穿，有5秒冷却时间。友方对敌人附加耀蚀时，会额外附加1层耀蚀并额外造成攻击力30%的真伤伤害。"
+      },
+      {
+        "level": 4,
+        "description": "终结技开启后前2次普通攻击都会变成收割罪业"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "至高仲裁者"
+      ],
+      "tags": [
+        "队友增益",
+        "强控制",
+        "超远射程",
+        "群体物理攻击"
+      ],
+      "cost": 22,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2265
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "群体物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "神骸领域",
+      "kind": "ultimate",
+      "coefficient": 2.5,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 20.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "true_damage",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "收割罪业",
+      "kind": "skill",
+      "coefficient": 3.0,
+      "hit_count": 1,
+      "target_cap": 8,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 10.0,
+      "initial_cooldown": 10.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "true_damage",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：焚世残响、费用降低：竞技场、至高神力Ⅲ、费用降低：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：神骸领域、收割罪业",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/oren?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.314Z"
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "SOLCADENS",
+    "name": "索尔卡登斯",
+    "title": "魔焰君王",
+    "faction": "炼狱爆破",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "索尔卡登斯是炼狱爆破阵营领主，可通过炼狱集火效果使小队成员对单体敌人打出爆发输出，自身还可造成灼烧持续伤害并使敌方受到的所有灼烧伤害增加。索尔卡登斯在面对大多数单体BOSS时都比较适用。",
+    "base_stats": {
+      "atk": 4530.0,
+      "hp": 10602.0,
+      "def": 768.0,
+      "mres": 2340.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 450.0,
+      "max": 500.0,
+      "auto_per_second": 19.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "索尔卡登斯是炼狱爆破阵营领主，可通过炼狱集火效果使小队成员对单体敌人打出爆发输出，自身还可造成灼烧持续伤害并使敌方受到的所有灼烧伤害增加。索尔卡登斯在面对大多数单体BOSS时都比较适用。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10602.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4530.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 768.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2340.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 19.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法持续攻击",
+        "type": "basic",
+        "description": "持续攻击对1名敌人造成100%魔法伤害。",
+        "coefficient": 1.0,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "213601",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "炼狱降临",
+        "type": "ultimate",
+        "description": "开启时，天赋效果的增加伤害提升至11%，持续12秒。同时标记范围内当前生命最高的1个目标，使目标会被优先攻击，标记持续10秒。标记结束时爆炸，对周围敌人造成300%范围伤害。做为领主时，获得炼狱集火效果。 关联效果：炼狱集火：同阵营2名攻击力最高的小队成员会无视距离参与蓄力，领主获得每个同阵营成员当时50%攻击和60%暴击伤害属性同时开始聚集能量准备集火，同阵营成员越多伤害越高，对标记目标最高可达到800%伤害，同时对周围目标造成固定300%溅射伤害并眩晕2秒。若目标周围半径2.5格内有其他敌人则可弹射1次造成原伤害100%的伤害",
+        "coefficient": 3.0,
+        "target_cap": null,
+        "duration": 12.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321522,
+              "name": "炼狱集火",
+              "description": "同阵营2名攻击力最高的小队成员会无视距离参与蓄力，领主获得每个同阵营成员当时50%攻击和60%暴击伤害属性同时开始聚集能量准备集火，同阵营成员越多伤害越高，对标记目标最高可达到800%伤害，同时对周围目标造成固定300%溅射伤害并眩晕2秒。若目标周围半径2.5格内有其他敌人则可弹射1次造成原伤害100%的伤害"
+            }
+          ],
+          "client_skill_id": "213606",
+          "hit_count": 1,
+          "rage_cost": 500.0,
+          "initial_rage": 450.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "灼热回响",
+        "type": "passive",
+        "description": "每当目标被成功附加灼烧时，自身有20%概率获得1个烈焰精华，最多获得4个。下一次开启终结技时，每颗精华额外造成80%的伤害。 关联效果：灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存",
+        "coefficient": 0.8,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            }
+          ],
+          "client_skill_id": "213611",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "魔焰君王",
+        "type": "passive",
+        "description": "自身免疫灼烧伤害，处于领主小队中时同阵营成员也会获得免疫效果。天赋成功为目标附加灼烧后有100%概率额外附加30%的灼烧加深。 关联效果：灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存；灼烧加深：受到所有灼烧伤害增加",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            },
+            {
+              "id": 310016,
+              "name": "灼烧加深",
+              "description": "受到所有灼烧伤害增加"
+            }
+          ],
+          "client_skill_id": "213612",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "毁灭狂宴Ⅲ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n领主索尔卡登斯施放炼狱降临时，全体阵营小队成员获得穿透提升，对有护盾的目标造成伤害提升50%，同时对精英和首领类型的敌方单位造成伤害增加30%，持续20秒。 关联效果：穿透提升：无视30%所有防御",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100137,
+              "name": "穿透提升",
+              "description": "无视30%所有防御"
+            }
+          ],
+          "client_skill_id": "213665",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普攻对同1个目标造成伤害逐渐增加，每次增加6%，持续10秒，最多增加10次。"
+      },
+      {
+        "level": 2,
+        "description": "普攻对同1个目标造成伤害逐渐增加，每次增加6%，持续10秒，最多增加10次，且额外附加灼烧。"
+      },
+      {
+        "level": 3,
+        "description": "终结技标记的目标获得物理易伤和魔法易伤"
+      },
+      {
+        "level": 4,
+        "description": "攻击+5%"
+      },
+      {
+        "level": 5,
+        "description": "目标身上每有1个灼烧，自身伤害提升5%，最多提升35%"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "炼狱爆破"
+      ],
+      "tags": [
+        "可对空",
+        "持续伤害",
+        "队友增益",
+        "单体魔法攻击"
+      ],
+      "cost": 20,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2136
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法持续攻击",
+      "kind": "basic",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "炼狱降临",
+      "kind": "ultimate",
+      "coefficient": 3.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 12.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 500.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 500"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：灼热回响、魔焰君王、毁灭狂宴Ⅲ",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：炼狱降临",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/solcadens?lang=zh",
+      "updated_at": "2026-12-23T11:35:58.392Z"
+    }
+  ]
+}

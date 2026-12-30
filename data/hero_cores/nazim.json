@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "NAZIM",
+    "name": "纳齐姆",
+    "title": "远古魔刃",
+    "faction": "秘法会",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "当心这位蜥蜴人的“魔刃”，纳齐姆可以召唤幻影之刃，吸取敌人的生命值，为友方单位提供恢复。",
+    "base_stats": {
+      "atk": 3655.0,
+      "hp": 7632.0,
+      "def": 566.0,
+      "mres": 1997.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 1200.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "当心这位蜥蜴人的“魔刃”，纳齐姆可以召唤幻影之刃，吸取敌人的生命值，为友方单位提供恢复。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 7632.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3655.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 566.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 1997.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成60%的伤害。",
+        "coefficient": 0.6,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "204901",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "诅咒魔刃",
+        "type": "ultimate",
+        "description": "召唤魔法利刃，每0.5秒发动飞刃攻击范围内1个随机敌人，造成120%的伤害。飞刃对本次终结技期间攻击过至少3次的敌人改为造成170%的伤害，并附加眩晕。 关联效果：眩晕：处于眩晕状态，无法行动",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200022,
+              "name": "眩晕",
+              "description": "处于眩晕状态，无法行动"
+            }
+          ],
+          "client_skill_id": "204909",
+          "hit_count": 31,
+          "hit_interval": 0.5,
+          "rage_cost": 1200.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "巫术汲取",
+        "type": "passive",
+        "description": "诅咒魔刃造成伤害时，也会同时为攻击范围内生命百分比最低的1个友方回复5%生命值。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "204914",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "对携带诅咒的敌人造成额外15%的伤害。"
+      },
+      {
+        "level": 2,
+        "description": "对携带诅咒的敌人造成额外30%的伤害。"
+      },
+      {
+        "level": 3,
+        "description": "开启诅咒魔刃时，立即对范围内最近的2个敌人附加诅咒。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+5%"
+      },
+      {
+        "level": 5,
+        "description": "当自己当前生命低于50%时，巫术汲取回血效果对自己额外生效一次"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "秘法会"
+      ],
+      "tags": [],
+      "cost": 18,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2049
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 0.6,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "诅咒魔刃",
+      "kind": "ultimate",
+      "coefficient": 1.2,
+      "hit_count": 31,
+      "target_cap": 1,
+      "duration": 15.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "hit_interval": 0.5,
+      "resource": {
+        "name": "rage",
+        "cost": 1200.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 1200"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：巫术汲取",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：诅咒魔刃",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/nazeem?lang=zh",
+      "updated_at": "2026-12-16T12:52:50.194Z"
+    }
+  ]
+}

@@ -13,9 +13,10 @@ discarding the physical item. Stored inventory rows are never mutated.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable, Iterator
 
 from equipment_db import EquipmentDatabase, STAT_TYPES
 from equipment_models import EquipmentItem, EquipmentStat, Slot, StatType
@@ -86,14 +87,18 @@ class OptimizerEquipmentDatabase(EquipmentDatabase):
         self.projection_reports: dict[str, dict[str, Any]] = {}
         self.projection_exclusions: dict[str, str] = {}
         self._set_variant_overrides: dict[str, str] = {}
+        self._inventory_snapshot: dict[str, EquipmentItem] | None = None
+        self._substat_schema_ready = False
 
     def initialize(self) -> None:
+        self._inventory_snapshot = None
         super().initialize()
         SubStatEstimator(
             self.connection,
             min_samples_for_estimation=self.min_samples_for_percentile,
             percentile=self.percentile,
         ).ensure_schema()
+        self._substat_schema_ready = True
 
     def load_set_effects(self):
         """Return all semantically normalizable set effects for HeroCore."""
@@ -261,6 +266,7 @@ class OptimizerEquipmentDatabase(EquipmentDatabase):
                         stat["roll_grade_id"],
                         set_tier_id=set_tier_id,
                         item_id=item_id,
+                        initialize=not self._substat_schema_ready,
                     )
                     projected = estimate.expected
                     projection_source = estimate.source
@@ -331,29 +337,66 @@ class OptimizerEquipmentDatabase(EquipmentDatabase):
         )
 
     def load_equipment(self, item_ids: list[str] | None = None) -> list[EquipmentItem]:
+        return self._load_equipment(item_ids, strict=bool(item_ids))
+
+    def snapshot_inventory(self) -> list[EquipmentItem]:
+        """Reuse projected stats for all simulations in one recommendation."""
+        self.clear_variant_overrides()
+        items = self.load_equipment()
+        self._inventory_snapshot = {item.item_id: item for item in items}
+        return items
+
+    @contextmanager
+    def use_inventory_snapshot(self, items: Iterable[EquipmentItem]) -> Iterator["OptimizerEquipmentDatabase"]:
+        """Temporarily score in-memory item variants without mutating SQLite.
+
+        ``load_equipment`` already honors ``_inventory_snapshot``. Exposing a
+        scoped context lets recommendation post-processing compare a current
+        enhancement level with the projected cap while reusing the same
+        optimizer database and caches.
+        """
+        previous = self._inventory_snapshot
+        self._inventory_snapshot = {item.item_id: item for item in items}
+        try:
+            yield self
+        finally:
+            self._inventory_snapshot = previous
+
+    def _load_equipment(self, item_ids: list[str] | None = None, *, strict: bool = False) -> list[EquipmentItem]:
+        if self._inventory_snapshot is not None:
+            if item_ids and strict:
+                for item_id in item_ids:
+                    if item_id in self.projection_exclusions:
+                        raise EquipmentProjectionError(self.projection_exclusions[item_id])
+            if item_ids:
+                items = (self._inventory_snapshot[key] for key in sorted(set(item_ids)) if key in self._inventory_snapshot)
+            else:
+                items = self._inventory_snapshot.values()
+            return [self._with_variant(item) for item in items]
+
         query = "SELECT * FROM equipment WHERE available=1 AND locked=0"
         params: tuple[Any, ...] = ()
         if item_ids:
             marks = ",".join("?" for _ in item_ids)
             query += f" AND item_id IN ({marks})"
             params = tuple(item_ids)
-        rows = self.connection.execute(query, params).fetchall()
+        rows = self.connection.execute(query + " ORDER BY item_id", params).fetchall()
         result: list[EquipmentItem] = []
-        direct = bool(item_ids)
         for row in rows:
             item_id = str(row["item_id"])
             try:
                 item = self._project_item(row)
-                override = self._set_variant_overrides.get(item_id)
-                if override:
-                    item = replace(item, set_id=override)
-                result.append(item)
+                result.append(self._with_variant(item))
                 self.projection_exclusions.pop(item_id, None)
             except EquipmentProjectionError as error:
                 self.projection_exclusions[item_id] = str(error)
-                if direct:
+                if strict:
                     raise
         return result
+
+    def _with_variant(self, item: EquipmentItem) -> EquipmentItem:
+        override = self._set_variant_overrides.get(item.item_id)
+        return replace(item, set_id=override) if override else item
 
     def projection_summary(self, item_ids: list[str] | tuple[str, ...] | None = None) -> dict[str, Any]:
         selected = set(item_ids or self.projection_reports)

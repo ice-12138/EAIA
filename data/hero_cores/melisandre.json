@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "MELISANDRE",
+    "name": "梅丽珊卓",
+    "title": "红袍女巫",
+    "faction": "炼狱爆破",
+    "role": "医师",
+    "damage_type": "magic",
+    "mechanic_summary": "梅丽珊卓可为范围内友方提供群体治疗，当范围内友方单次受到的伤害高于其最大生命值的30%时，她会为其添加护盾，同时可通过终结技和被动技能提升自身的治疗效果。梅丽珊卓治疗量高，还能提供护盾和所有伤害降低效果，每场战斗可无视距离复活一次阵亡友方，拥有出色的队友保护能力。梅丽珊卓1觉后可提供范围回怒，能进一步提高功能性，适用于多数奶妈需求场景。",
+    "base_stats": {
+      "atk": 2610.0,
+      "hp": 9711.0,
+      "def": 1777.0,
+      "mres": 2564.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "healing",
+    "archetype": "attack",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 500.0,
+      "auto_per_second": 18.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "梅丽珊卓可为范围内友方提供群体治疗，当范围内友方单次受到的伤害高于其最大生命值的30%时，她会为其添加护盾，同时可通过终结技和被动技能提升自身的治疗效果。梅丽珊卓治疗量高，还能提供护盾和所有伤害降低效果，每场战斗可无视距离复活一次阵亡友方，拥有出色的队友保护能力。梅丽珊卓1觉后可提供范围回怒，能进一步提高功能性，适用于多数奶妈需求场景。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 9711.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2610.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 1777.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2564.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 18.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 3.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 9.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 6,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "持续范围治疗",
+        "type": "basic",
+        "description": "对范围内所有友方英雄施加【基于攻击的治疗】。 满级升级：治疗量提升+5%；治疗量提升+5%；治疗量提升+5%；治疗量提升+5%",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "233801",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "光辉永驻",
+        "type": "skill",
+        "description": "开启后，治疗量提升20%，范围内友军受到所有伤害降低15%，持续15秒。第2次激活后，持续时间永久。 满级升级：治疗量提升+10%；治疗量提升+10%；治疗量提升+10%；技能消耗-100",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 15.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "233803",
+          "hit_count": 1,
+          "cooldown": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "光焰愈烈",
+        "type": "passive",
+        "description": "每3秒，自身治疗量永久增加3%，最多叠加10层。叠加至上限时，治疗范围提升。 满级升级：治疗量提升+1%；治疗量提升+1%；治疗量提升+1%；治疗量提升+1%",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "233805",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "光明庇佑",
+        "type": "passive",
+        "description": "普通攻击范围的友方英雄受到单次高于其最大生命值30%的伤害后，该英雄会获得最大生命值10%的护盾，持续5秒。每个友方英雄20秒内最多触发1次。终结技持续期间，护盾比例提升至20%最大生命值。 满级升级：护盾比例+5%；护盾比例+5%；护盾比例+5%；触发间隔-5秒",
+        "coefficient": 0.3,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "233807",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每秒为攻击范围内的友方英雄附加【怒气恢复】。"
+      },
+      {
+        "level": 2,
+        "description": "治疗效果+8"
+      },
+      {
+        "level": 3,
+        "description": "光焰愈烈每次叠加效果提升3%。终结技减伤提升5%。"
+      },
+      {
+        "level": 4,
+        "description": "自然回怒+1"
+      },
+      {
+        "level": 5,
+        "description": "携带【光之余温】的友方英雄，额外获得【受治疗效果提升】。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "炼狱爆破"
+      ],
+      "tags": [
+        "队友增益",
+        "队友保护",
+        "群体治疗"
+      ],
+      "cost": 6,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 3,
+      "source_hero_id": 2338
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "持续范围治疗",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 3.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "aoe"
+      ]
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "光辉永驻",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 15.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 400.0,
+      "initial_cooldown": 400.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {},
+  "default_policy": "",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：光焰愈烈、光明庇佑",
+    "该英雄未匹配到可用的中文满级技能页，满级描述由国服客户端一级说明与升级词条合并，个别条件倍率需人工复核。",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "official_taptap_archive",
+      "url": "https://www.taptap.cn/app/550307/strategy",
+      "updated_at": "2026-12-24"
+    }
+  ]
+}

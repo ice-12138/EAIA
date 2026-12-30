@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ELYSIA",
+    "name": "爱莉希雅",
+    "title": "天空女王",
+    "faction": "至高仲裁者",
+    "role": "战士",
+    "damage_type": "magic",
+    "mechanic_summary": "爱莉希雅为了自由城邦与摩苏尼的和平加入至高仲裁者，作为和平的象征，她可以发动至高仲裁者的神雷与裁决。",
+    "base_stats": {
+      "atk": 4325.0,
+      "hp": 15659.0,
+      "def": 2883.0,
+      "mres": 734.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "爱莉希雅为了自由城邦与摩苏尼的和平加入至高仲裁者，作为和平的象征，她可以发动至高仲裁者的神雷与裁决。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 15659.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4325.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2883.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 734.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 8.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 23,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成110%的魔法伤害，可以攻击空中单位。",
+        "coefficient": 1.1,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231401",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "雷霆之怒",
+        "type": "ultimate",
+        "description": "向敌人投出1个雷光球，随后自身普通攻击会额外造成60%基于自身攻击力的真实伤害。 关联效果：雷光球：在她和附近的敌人之间弹跳最多10次，雷光球对被击中的敌人造成200%伤害，并对其附加1层耀蚀。",
+        "coefficient": 0.6,
+        "target_cap": 1,
+        "duration": 16.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323140,
+              "name": "雷光球",
+              "description": "在她和附近的敌人之间弹跳最多10次，雷光球对被击中的敌人造成200%伤害，并对其附加1层耀蚀。"
+            }
+          ],
+          "client_skill_id": "231403",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "神圣威能",
+        "type": "passive",
+        "description": "终结技期间攻击提升30%。释放第3次终结技后，攻击提升效果变为永久。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231408",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "至高神力Ⅱ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升10%。\n每15秒获得1点神力，上限3点。可消耗所有神力发动裁决神雷。裁决神雷：根据消耗神力数量产生【1阶裁决】【2阶裁决】【最终裁决】效果。 关联效果：1阶裁决：阵营小队成员每有1个人便对场上随机敌人造成2次领主攻击力70%的真实伤害。；2阶裁决：阵营小队成员每有1个人便对场上随机敌人造成3次领主攻击力105%的真实伤害，并附加眩晕0.5秒。；最终裁决：阵营小队成员每有1个人便对场上随机敌人造成4次领主攻击力140%的真实伤害，并附加眩晕0.5秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323141,
+              "name": "1阶裁决",
+              "description": "阵营小队成员每有1个人便对场上随机敌人造成2次领主攻击力70%的真实伤害。"
+            },
+            {
+              "id": 323142,
+              "name": "2阶裁决",
+              "description": "阵营小队成员每有1个人便对场上随机敌人造成3次领主攻击力105%的真实伤害，并附加眩晕0.5秒。"
+            },
+            {
+              "id": 323143,
+              "name": "最终裁决",
+              "description": "阵营小队成员每有1个人便对场上随机敌人造成4次领主攻击力140%的真实伤害，并附加眩晕0.5秒。"
+            }
+          ],
+          "client_skill_id": "231465",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231498",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普通攻击可以回复自身2%的怒气。"
+      },
+      {
+        "level": 2,
+        "description": "普通攻击可以回复自身2%的怒气，每次释放终结技自身伤害永久提升10%（包括真实伤害），最多提升3次。"
+      },
+      {
+        "level": 3,
+        "description": "雷光球击中自己时，雷光球下次对击中的敌人造成的伤害翻倍，并可对敌人附加2层耀蚀"
+      },
+      {
+        "level": 4,
+        "description": "攻击+200"
+      },
+      {
+        "level": 5,
+        "description": "雷光球击中自己时，可以回复自身10%生命，并可驱散自身负面效果"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "至高仲裁者"
+      ],
+      "tags": [],
+      "cost": 23,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 11,
+      "source_hero_id": 2314
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.1,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 8.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "雷霆之怒",
+      "kind": "ultimate",
+      "coefficient": 0.6,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 16.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "true_damage",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：神圣威能、至高神力Ⅱ、伤害提升：竞技场",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/elysia?lang=zh",
+      "updated_at": "2026-12-23T11:36:01.830Z"
+    }
+  ]
+}

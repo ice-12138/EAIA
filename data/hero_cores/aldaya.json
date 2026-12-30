@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ALDAYA",
+    "name": "阿尔代垭",
+    "title": "炽焰之刃",
+    "faction": "混沌征服者 / 北境王座",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "阿尔代埊拥有超远的攻击距离，极高的攻击力。技能通过制造飞轮对范围内的AOE伤害，开启终结技后可大幅提升自身攻击力，随着生命值降低会逐渐增加暴击概率和暴击伤害。在竞技场，首领之书等副本中能打出极致的群攻效果。",
+    "base_stats": {
+      "atk": 7976.0,
+      "hp": 27419.0,
+      "def": 2152.0,
+      "mres": 512.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.4
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 700.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "阿尔代埊拥有超远的攻击距离，极高的攻击力。技能通过制造飞轮对范围内的AOE伤害，开启终结技后可大幅提升自身攻击力，随着生命值降低会逐渐增加暴击概率和暴击伤害。在竞技场，首领之书等副本中能打出极致的群攻效果。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 27419.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 7976.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2152.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 512.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.4,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 17,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对最多7名敌人造成1次120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 7,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "221101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "原始暴怒",
+        "type": "skill",
+        "description": "进入狂怒姿态：攻击提高30%，每秒对自身造成当前生命15%的【生命扣除】，且天赋触发时会快速射出2个飞轮。 满级升级：攻击+5%；攻击+5%；攻击+10%；技能消耗-100",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "221103",
+          "hit_count": 1,
+          "cooldown": 600.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "原始暴怒",
+        "type": "ultimate",
+        "description": "进入狂怒姿态：攻击提高50%，每秒对自身造成当前生命15%的生命扣除，且天赋触发时会快速射出2个飞轮。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "绝命奋战",
+        "type": "passive",
+        "description": "随生命降低提高天赋触发的概率，在30%生命时达到最高提升量50%。每次飞轮回到手中后，提升100攻速，持续5秒，这个效果最多叠加2层。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "221105",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "夺命连环",
+        "type": "passive",
+        "description": "对同一个敌人造成飞轮伤害后5秒内再次对其造成飞轮伤害时，立即对其造成1次70%的额外伤害，并附加流血。 关联效果：流血：每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果",
+        "coefficient": 0.7,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200026,
+              "name": "流血",
+              "description": "每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果"
+            }
+          ],
+          "client_skill_id": "221107",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "费用降低：竞技场",
+        "type": "bond",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "221198",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普攻25%概率改为对前方射出1个飞轮并回复10点怒气，飞到普攻最远距离后飞回手中，期间英雄停止普攻。飞轮对首次碰到的所有敌人造成180%的伤害。"
+      },
+      {
+        "level": 2,
+        "description": "普攻25%概率改为对前方射出1个飞轮并回复10点怒气，飞到普攻最远距离后飞回手中，期间英雄停止普攻。飞轮对首次碰到的所有敌人造成210%的伤害。"
+      },
+      {
+        "level": 3,
+        "description": "普攻25%概率改为对前方射出1个飞轮并回复10点怒气，飞到普攻最远距离后飞回手中，期间英雄停止普攻。飞轮对首次碰到的所有敌人造成240%的伤害。"
+      },
+      {
+        "level": 4,
+        "description": "飞轮造成伤害时会附加防御降低。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者",
+        "北境王座"
+      ],
+      "tags": [
+        "超远射程",
+        "持续伤害",
+        "群体物理攻击"
+      ],
+      "cost": 17,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2211
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 7,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "原始暴怒",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 15.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "原始暴怒",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 15.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 600.0,
+      "initial_cooldown": 600.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：绝命奋战、夺命连环、费用降低：竞技场、费用降低：竞技场",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/ardea?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.097Z"
+    }
+  ]
+}

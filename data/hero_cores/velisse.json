@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "VELISSE",
+    "name": "薇莉丝",
+    "title": "惑心之蛇",
+    "faction": "诅咒神教",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "薇莉丝是召唤流派的核心支援手，召唤物缚偶傀儡会支援场上正在攻击的召唤物，也会优先移动至埃萨雷斯位置被其吞噬。自身和召唤物攻击都能附加魔抗降低和减速效果，有效召唤流派的整体输出。",
+    "base_stats": {
+      "atk": 4222.0,
+      "hp": 10497.0,
+      "def": 717.0,
+      "mres": 2649.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "薇莉丝是召唤流派的核心支援手，召唤物缚偶傀儡会支援场上正在攻击的召唤物，也会优先移动至埃萨雷斯位置被其吞噬。自身和召唤物攻击都能附加魔抗降低和减速效果，有效召唤流派的整体输出。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10497.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4222.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 717.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2649.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击对最多5名敌人造成120%的范围伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "229601",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "恶戏帷幕",
+        "type": "ultimate",
+        "description": "在攻击范围内召唤3个缚魂魔偶。持续永久。缚魂魔偶停止攻击4秒后，会支援场上正在攻击的召唤物单位。 关联效果：缚魂魔偶：攻击半径2格或主人范围内的敌人，初始状态可以攻击15次，每次对目标及周围最多5名敌人造成60%的范围伤害。次数耗尽后缚魂魔偶停止攻击进入虚弱状态，持续15秒后会自然消亡。若场上存在埃萨雷斯，则虚弱时会移动至其位置。最多存在5个缚魂魔偶。",
+        "coefficient": 0.6,
+        "target_cap": null,
+        "duration": 3.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322964,
+              "name": "缚魂魔偶",
+              "description": "攻击半径2格或主人范围内的敌人，初始状态可以攻击15次，每次对目标及周围最多5名敌人造成60%的范围伤害。次数耗尽后缚魂魔偶停止攻击进入虚弱状态，持续15秒后会自然消亡。若场上存在埃萨雷斯，则虚弱时会移动至其位置。最多存在5个缚魂魔偶。"
+            }
+          ],
+          "client_skill_id": "229603",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "谢幕一击",
+        "type": "passive",
+        "description": "被缚魂魔偶命中的目标后续受到缚魂魔偶的伤害逐渐增加，每次增加6%，最多增加30%。 关联效果：缚魂魔偶：攻击半径2格或主人范围内的敌人，初始状态可以攻击10次，每次对目标及周围最多5名敌人造成60%的范围伤害。次数耗尽后缚魂魔偶停止攻击进入虚弱状态，持续15秒后会自然消亡。若场上存在埃萨雷斯，则虚弱时会移动至其位置。最多存在5个缚魂魔偶。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322960,
+              "name": "缚魂魔偶",
+              "description": "攻击半径2格或主人范围内的敌人，初始状态可以攻击10次，每次对目标及周围最多5名敌人造成60%的范围伤害。次数耗尽后缚魂魔偶停止攻击进入虚弱状态，持续15秒后会自然消亡。若场上存在埃萨雷斯，则虚弱时会移动至其位置。最多存在5个缚魂魔偶。"
+            }
+          ],
+          "client_skill_id": "229605",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "断弦之怒",
+        "type": "passive",
+        "description": "每个缚魂魔偶消亡，自身增加2%攻击，最多增加30%。若缚魂魔偶不是自然消亡，则提升4%。 关联效果：缚魂魔偶：攻击半径2格或主人范围内的敌人，初始状态可以攻击10次，每次对目标及周围最多5名敌人造成60%的范围伤害。次数耗尽后缚魂魔偶停止攻击进入虚弱状态，持续15秒后会自然消亡。若场上存在埃萨雷斯，则虚弱时会移动至其位置。最多存在5个缚魂魔偶。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322960,
+              "name": "缚魂魔偶",
+              "description": "攻击半径2格或主人范围内的敌人，初始状态可以攻击10次，每次对目标及周围最多5名敌人造成60%的范围伤害。次数耗尽后缚魂魔偶停止攻击进入虚弱状态，持续15秒后会自然消亡。若场上存在埃萨雷斯，则虚弱时会移动至其位置。最多存在5个缚魂魔偶。"
+            }
+          ],
+          "client_skill_id": "229609",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "自身和缚魂魔偶攻击会对目标附加魔抗降低。"
+      },
+      {
+        "level": 2,
+        "description": "自身和缚魂魔偶攻击会对目标附加魔抗降低和减速。"
+      },
+      {
+        "level": 3,
+        "description": "缚魂魔偶攻击有10%概率附加眩晕"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "缚魂魔偶攻击次数增加2次。击杀敌人额外增加2次，每20秒最多增加1次"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "诅咒神教"
+      ],
+      "tags": [
+        "群体魔法攻击",
+        "队友增益",
+        "可对空",
+        "召唤"
+      ],
+      "cost": 20,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2296
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "恶戏帷幕",
+      "kind": "ultimate",
+      "coefficient": 0.6,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 3.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：谢幕一击、断弦之怒",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：恶戏帷幕",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/velisse?lang=zh",
+      "updated_at": "2026-12-23T11:36:01.372Z"
+    }
+  ]
+}

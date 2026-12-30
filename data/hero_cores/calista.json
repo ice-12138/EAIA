@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "CALISTA",
+    "name": "卡莉斯特",
+    "title": "英勇之矛",
+    "faction": "守望者小队",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "卡莉斯特主要通过普攻与终结技进行群体击退与输出，被击退的敌人还会依据移动距离，额外受到来自击退施加者的伤害。在装备地下城Ⅱ中有着优异表现。",
+    "base_stats": {
+      "atk": 4718.0,
+      "hp": 19937.0,
+      "def": 3111.0,
+      "mres": 579.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 400.0,
+      "auto_per_second": 12.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "卡莉斯特主要通过普攻与终结技进行群体击退与输出，被击退的敌人还会依据移动距离，额外受到来自击退施加者的伤害。在装备地下城Ⅱ中有着优异表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 19937.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4718.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3111.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 579.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 12.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 7.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "范围物理攻击",
+        "type": "basic",
+        "description": "攻击对最多5名敌人造成120%的范围伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227401",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "晨曦突刺",
+        "type": "skill",
+        "description": "造成2次240%的范围伤害并击退最多5个目标。 满级升级：伤害+20%；伤害+20%；伤害+20%；技能消耗-50",
+        "coefficient": 3.0,
+        "target_cap": 5,
+        "duration": 3.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227402",
+          "hit_count": 2,
+          "cooldown": 350.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "晨曦突刺",
+        "type": "ultimate",
+        "description": "造成2次300%的范围伤害并击退最多5个目标。",
+        "coefficient": 3.0,
+        "target_cap": 5,
+        "duration": 3.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w2",
+          "hit_count": 2
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "救赎之力",
+        "type": "passive",
+        "description": "每成功击退1个目标，造成伤害增加5%，最多叠加5次，持续10秒。满层时，天赋触发概率增加5%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227405",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "荣耀惩戒",
+        "type": "passive",
+        "description": "击退触发时会对目标附加10秒惩戒标记，目标自发每移动0.5格距离，受到1次基于施加者70%的伤害。",
+        "coefficient": 0.7,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227408",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "攻击有15%概率触发特殊攻击，对范围内2个目标造成220%的范围伤害并击退。"
+      },
+      {
+        "level": 2,
+        "description": "攻击有15%概率触发特殊攻击，对范围内2个目标造成250%的范围伤害并击退。"
+      },
+      {
+        "level": 3,
+        "description": "攻击有15%概率触发特殊攻击，对范围内2个目标造成250%的范围伤害并击退。攻击自己未阻挡的目标伤害提升20%。"
+      },
+      {
+        "level": 4,
+        "description": "终结技伤害增加50%且击退力度加强"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "守望者小队"
+      ],
+      "tags": [
+        "群体物理攻击"
+      ],
+      "cost": 20,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2274
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "范围物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "晨曦突刺",
+      "kind": "ultimate",
+      "coefficient": 3.0,
+      "hit_count": 2,
+      "target_cap": 5,
+      "duration": 3.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 400.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "晨曦突刺",
+      "kind": "skill",
+      "coefficient": 3.0,
+      "hit_count": 2,
+      "target_cap": 5,
+      "duration": 3.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 350.0,
+      "initial_cooldown": 350.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 400"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：救赎之力、荣耀惩戒",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/calista?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.360Z"
+    }
+  ]
+}

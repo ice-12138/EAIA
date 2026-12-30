@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "GRAVES_GREYBEARD",
+    "name": "“骸影”灰胡子",
+    "title": "雾海孤魂",
+    "faction": "秘法会",
+    "role": "守护者",
+    "damage_type": "magic",
+    "mechanic_summary": "\"骸影\"灰胡子是一名可以为队友附加迷雾保护和激励的万金油团队辅助英雄。其攻击距离极远、输出可对空、拥有较高物理和魔法减伤，有着优秀的前排承伤能力，还可造成击退与长时间眩晕效果。本身可搭配任何阵容使用，搭配隐身英雄会提升激励的覆盖率，会有更好的团队增益表现。",
+    "base_stats": {
+      "atk": 3350.0,
+      "hp": 23973.0,
+      "def": 3315.0,
+      "mres": 2357.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.4
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "\"骸影\"灰胡子是一名可以为队友附加迷雾保护和激励的万金油团队辅助英雄。其攻击距离极远、输出可对空、拥有较高物理和魔法减伤，有着优秀的前排承伤能力，还可造成击退与长时间眩晕效果。本身可搭配任何阵容使用，搭配隐身英雄会提升激励的覆盖率，会有更好的团队增益表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 23973.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3350.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3315.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2357.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.4,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 9.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "对范围内最多8名敌人造成100%的范围伤害。普通攻击每施放5次，额外回复20点怒气。",
+        "coefficient": 1.0,
+        "target_cap": 8,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231901",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "亡魂怒潮",
+        "type": "ultimate",
+        "description": "自身从天赋获得的物理和魔法减伤翻倍。对范围内至多12名敌人造成200%魔法伤害，并以2力度将其击退。此外，自身会被远程敌人优先锁定为目标，终结技开启时对天赋范围内所有友方英雄，施加迷雾效果。 关联效果：迷雾：不会被敌人锁定为目标，并每秒恢复“骸影”灰胡子10%攻击力的生命值，自身阻挡敌人时，则移除迷雾效果，并对周围一圈至多5名敌人敌人造成100%的伤害和持续3秒的眩晕",
+        "coefficient": 2.0,
+        "target_cap": 12,
+        "duration": 16.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323190,
+              "name": "迷雾",
+              "description": "不会被敌人锁定为目标，并每秒恢复“骸影”灰胡子10%攻击力的生命值，自身阻挡敌人时，则移除迷雾效果，并对周围一圈至多5名敌人敌人造成100%的伤害和持续3秒的眩晕"
+            }
+          ],
+          "client_skill_id": "231902",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "深海筹码",
+        "type": "passive",
+        "description": "上阵时，最大生命值提升30%，并增加相当于自身攻击力30%的防御。普攻可以恢复自身10%生命。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231904",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "雾中杀机",
+        "type": "passive",
+        "description": "场上所有隐身和获得迷雾的友方英雄，获得12%激励，自身终结技期间，场上所有隐身和获得迷雾的友方英雄，获得20%激励。 关联效果：隐身：不会被敌人锁定为目标；迷雾：不会被敌人锁定为目标，并每秒恢复“骸影”灰胡子10%攻击力的生命值，自身阻挡敌人时，则移除迷雾效果，并对周围一圈至多5名敌人敌人造成100%的伤害和持续3秒的眩晕；激励：增加施加者攻击一定比例的攻击力，施加者无法受到激励效果影响，且激励效果只能存在1个",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 320340,
+              "name": "隐身",
+              "description": "不会被敌人锁定为目标"
+            },
+            {
+              "id": 323190,
+              "name": "迷雾",
+              "description": "不会被敌人锁定为目标，并每秒恢复“骸影”灰胡子10%攻击力的生命值，自身阻挡敌人时，则移除迷雾效果，并对周围一圈至多5名敌人敌人造成100%的伤害和持续3秒的眩晕"
+            },
+            {
+              "id": 310005,
+              "name": "激励",
+              "description": "增加施加者攻击一定比例的攻击力，施加者无法受到激励效果影响，且激励效果只能存在1个"
+            }
+          ],
+          "client_skill_id": "231905",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "自身周围2格范围内除自身外的友方英雄受到伤害时，对其附加迷雾，每个英雄30秒内只能触发一次。"
+      },
+      {
+        "level": 2,
+        "description": "自身周围2格范围内除自身外的友方英雄受到伤害时，对其附加迷雾，每个英雄30秒内只能触发一次。自身获得20%物理减伤和魔法减伤。"
+      },
+      {
+        "level": 3,
+        "description": "自身周围2格范围内除自身外的友方英雄受到伤害时，对其附加迷雾，每个英雄30秒内只能触发一次。自身获得20%物理减伤和魔法减伤。自身对敌人造成伤害对其附加减速"
+      },
+      {
+        "level": 4,
+        "description": "上阵后回复5点费用，并马上给范围内攻击最高的2名友方附加迷雾"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会"
+      ],
+      "tags": [
+        "可对空",
+        "队友增益",
+        "队友保护"
+      ],
+      "cost": 18,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2319
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": 8,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "亡魂怒潮",
+      "kind": "ultimate",
+      "coefficient": 2.0,
+      "hit_count": 1,
+      "target_cap": 12,
+      "duration": 16.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：深海筹码、雾中杀机",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/graves-greybeard?lang=zh",
+      "updated_at": "2026-08-23T23:09:06.622Z"
+    }
+  ]
+}

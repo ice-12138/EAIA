@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "FILIPPA",
+    "name": "菲丽帕",
+    "title": "魔力之箭",
+    "faction": "秘法会",
+    "role": "射手",
+    "damage_type": "magic",
+    "mechanic_summary": "将魔力灌注箭矢来摧毁敌人的魔法射手，必须小心她的每一支箭，因为没人可以分辨哪支箭灌注了魔法。",
+    "base_stats": {
+      "atk": 2970.0,
+      "hp": 8622.0,
+      "def": 706.0,
+      "mres": 691.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "将魔力灌注箭矢来摧毁敌人的魔法射手，必须小心她的每一支箭，因为没人可以分辨哪支箭灌注了魔法。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 8622.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2970.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 706.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 691.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 11,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成110%的伤害，会优先攻击空中单位。",
+        "coefficient": 1.1,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "228701",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "迅捷连射",
+        "type": "ultimate",
+        "description": "射出6波造成220%伤害的箭矢，攻击1名敌人。",
+        "coefficient": 2.2,
+        "target_cap": 1,
+        "duration": 4.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "228703",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "魔能一击",
+        "type": "skill",
+        "description": "每过6秒，下次攻击造成300%的伤害。",
+        "coefficient": 3.0,
+        "target_cap": 1,
+        "duration": 1.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "228705",
+          "hit_count": 1,
+          "cooldown": 6.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每次攻击时自身攻速提高10，持续5秒，最多叠加5层。"
+      },
+      {
+        "level": 2,
+        "description": "每次攻击时自身攻速提高10，持续5秒，最多叠加10层。"
+      },
+      {
+        "level": 3,
+        "description": "迅捷连射和魔能一击获得20%的穿透"
+      },
+      {
+        "level": 4,
+        "description": "攻击+200"
+      },
+      {
+        "level": 5,
+        "description": "天赋的攻速提高的最大层数+5，且每次攻击时50%的概率获得2层天赋的攻速提高效果。"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "秘法会"
+      ],
+      "tags": [],
+      "cost": 11,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 5,
+      "source_hero_id": 2287
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.1,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "迅捷连射",
+      "kind": "ultimate",
+      "coefficient": 2.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 4.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "魔能一击",
+      "kind": "skill",
+      "coefficient": 3.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 1.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 6.0,
+      "initial_cooldown": 6.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/filippa?lang=zh",
+      "updated_at": "2026-12-23T11:36:01.191Z"
+    }
+  ]
+}

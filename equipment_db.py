@@ -4,10 +4,17 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from dataclasses import dataclass
 from pathlib import Path
 
 from equipment_models import DamageProfile, DamageType, EffectType, EquipmentItem, EquipmentStat, MainOutput, SetDefinition, SetEffect, Skill, Slot, SourceType, StatType
 from equipment_persistence import normalize_set_name
+from equipment_special import equipment_special
+from equipment_rules import DEFAULT_ATTACK_SPEED_THRESHOLDS
+from global_bonuses import (
+    DEFAULT_GLOBAL_BONUSES, GLOBAL_BONUSES_DESCRIPTION, GLOBAL_BONUSES_RULE_KEY,
+    normalize_global_bonuses,
+)
 
 STAT_TYPES = tuple(stat.value for stat in StatType)
 STAT_TYPE_SQL = ",".join(f"'{value}'" for value in STAT_TYPES)
@@ -106,6 +113,12 @@ def _resolve_ocr_set_name(
     return None, cleaned, candidate_names
 
 
+@dataclass(frozen=True)
+class RecognitionMatch:
+    item_id: str
+    duplicate: bool = False
+
+
 EQUIPMENT_STATS_SCHEMA = f"""
 CREATE TABLE equipment_stats (
  item_id TEXT NOT NULL REFERENCES equipment(item_id) ON DELETE CASCADE,
@@ -150,7 +163,27 @@ class EquipmentDatabase:
         self.path.parent.mkdir(parents=True, exist_ok=True); self.connection.executescript(SCHEMA); self._ensure_equipment_stats_schema(); self._migrate_v11()
         from equipment_v22 import ensure_v22_schema, seed_v22_defaults
         ensure_v22_schema(self.connection); seed_v22_defaults(self.connection); self._ensure_effective_stat_view()
-        defaults = [("crit_rate_cap", "1.0", "number", "暴击率上限"), ("attack_pct_mode", '"base_plus_flat"', "string", "攻击百分比合成模式"), ("defense_formula", '"linear"', "string", "防御减伤公式"), ("defense_constant", "100.0", "number", "线性防御公式常数"), ("attack_interval_base", "1.0", "number", "默认攻击间隔")]
+        scale_version = self.connection.execute(
+            "SELECT 1 FROM game_rules WHERE rule_key='attack_speed_ratio_scale_version'"
+        ).fetchone()
+        if scale_version is None:
+            self.connection.execute(
+                """UPDATE game_rules
+                   SET rule_value='400',
+                       description='攻击速度点数换算：每100额外攻速约提升25%攻击频率；总攻速包含基础100、全局加成与装备'
+                   WHERE rule_key='attack_speed_points_per_ratio' AND rule_value='100'"""
+            )
+        defaults = [
+            ("crit_rate_cap", "1.0", "number", "暴击率上限"),
+            ("attack_pct_mode", '"base_plus_flat"', "string", "攻击百分比合成模式"),
+            ("defense_formula", '"linear"', "string", "防御减伤公式"),
+            ("defense_constant", "100.0", "number", "线性防御公式常数"),
+            ("attack_interval_base", "1.0", "number", "默认攻击间隔"),
+            ("attack_speed_points_per_ratio", "400", "number", "攻击速度点数换算：每100额外攻速约提升25%攻击频率"),
+            ("attack_speed_ratio_scale_version", "2", "number", "攻速比例换算版本；2 表示每100额外攻速约+25%攻击频率"),
+            ("attack_speed_thresholds", json.dumps(DEFAULT_ATTACK_SPEED_THRESHOLDS, ensure_ascii=False), "json", "按英雄基础攻击间隔配置的总攻速档位表；总攻速包含基础100、全局加成与装备"),
+            (GLOBAL_BONUSES_RULE_KEY, json.dumps(DEFAULT_GLOBAL_BONUSES, ensure_ascii=False), "json", GLOBAL_BONUSES_DESCRIPTION),
+        ]
         self.connection.executemany("INSERT OR IGNORE INTO game_rules(rule_key, rule_value, value_type, description) VALUES (?, ?, ?, ?)", defaults); self.connection.commit()
 
     def _ensure_equipment_stats_schema(self) -> None:
@@ -204,32 +237,89 @@ class EquipmentDatabase:
         self.connection.commit()
         return count
 
-    def find_upgrade_match(self, record: dict) -> str | None:
-        from equipment_persistence import is_upgrade_of
-        rows = self.connection.execute("SELECT item_id, raw_result FROM equipment_recognition ORDER BY recognized_at DESC").fetchall()
-        for row in rows:
-            if row["item_id"] == record.get("item_id"): continue
-            try: previous = json.loads(row["raw_result"])
-            except (TypeError, json.JSONDecodeError): continue
-            if is_upgrade_of(previous, record): return row["item_id"]
-        # OCR may truncate or corrupt only the set name.  The remaining
-        # fields still identify an upgrade, after which the set is resolved
-        # again from the current title and the matched historical record.
-        for row in rows:
-            if row["item_id"] == record.get("item_id"): continue
-            try: previous = json.loads(row["raw_result"])
-            except (TypeError, json.JSONDecodeError): continue
-            if is_upgrade_of(previous, record, compare_set=False): return row["item_id"]
-        return None
+    def _match_recognized_equipment(
+        self, record: dict, *, resolved_set_id: str | None, set_candidates: list[str],
+        claimed_ids: set[str] | None,
+    ) -> RecognitionMatch | None:
+        from equipment_persistence import _slot, is_upgrade_of
 
-    def upsert_recognized_equipment(self, record: dict, *, source_screenshot: str | Path | None = None) -> dict:
+        slot = _slot(_field_raw_text(record.get("slot")))
+        main_value = _field_numeric_value(record.get("primary"))
+        if main_value is None:
+            return None
+        rows = self.connection.execute(
+            """SELECT r.item_id, r.raw_result, e.set_id, s.set_name FROM equipment_recognition r
+               JOIN equipment e ON e.item_id=r.item_id
+               LEFT JOIN sets s ON s.set_id=e.set_id
+               WHERE r.profile=? AND e.slot=? AND r.item_id<>?
+                 AND (r.main_stat_value<=? OR r.main_stat_value IS NULL)
+               ORDER BY r.recognized_at DESC, r.item_id""",
+            (record.get("profile", "general"), slot, record.get("item_id", ""), main_value),
+        )
+        matches = []
+        fallback_matches = []
+        quality = _quality_id(record.get("quality"))
+        level = _field_numeric_value(record.get("enhancement_level"))
+        special = equipment_special(record)
+        for row in rows:
+            if claimed_ids and row["item_id"] in claimed_ids:
+                continue
+            try:
+                previous = json.loads(row["raw_result"])
+            except (TypeError, json.JSONDecodeError):
+                continue
+            if not isinstance(previous, dict):
+                continue
+            if resolved_set_id and row["set_id"] not in (None, resolved_set_id) and not str(row["set_id"]).startswith("OCR_"):
+                continue
+            old_quality = _quality_id(previous.get("quality"))
+            if quality and old_quality and quality != old_quality:
+                continue
+            old_special = equipment_special(previous)
+            if any(special[key] != old_special[key] for key in ("is_ancient", "is_variant", "exclusive_target")):
+                continue
+            if is_upgrade_of(previous, record):
+                old_level = _field_numeric_value(previous.get("enhancement_level"))
+                if ((quality is None or quality == old_quality)
+                        and (level is None or level == old_level)
+                        and is_upgrade_of(record, previous)):
+                    return RecognitionMatch(row["item_id"], duplicate=True)
+                matches.append(row["item_id"])
+            elif row["set_name"] in set_candidates and is_upgrade_of(previous, record, compare_set=False):
+                fallback_matches.append(row["item_id"])
+        candidates = matches or fallback_matches
+        return RecognitionMatch(candidates[0]) if len(candidates) == 1 else None
+
+    def upsert_recognized_equipment(
+        self, record: dict, *, source_screenshot: str | Path | None = None, claimed_ids: set[str] | None = None,
+    ) -> dict:
+        from sub_stat_estimator import SubStatEstimator
+
+        graded_substats = [
+            sub for sub in record.get("sub_attributes", [])
+            if isinstance(sub, dict) and not sub.get("locked")
+            and sub.get("value") not in (None, -1) and (sub.get("roll_grade_id") or sub.get("roll_grade"))
+        ]
+        estimator = SubStatEstimator(self.connection) if graded_substats else None
+        if estimator is not None:
+            estimator.ensure_schema()
+        with self.connection:
+            self.connection.execute("BEGIN IMMEDIATE")
+            return self._upsert_recognized_equipment(
+                record, source_screenshot=source_screenshot, claimed_ids=claimed_ids,
+                estimator=estimator, graded_substats=graded_substats,
+            )
+
+    def _upsert_recognized_equipment(
+        self, record: dict, *, source_screenshot, claimed_ids, estimator, graded_substats,
+    ) -> dict:
         from equipment_persistence import build_database_rows
         detected_item_id = str(record["item_id"])
-        already_recognized = self.connection.execute(
-            "SELECT 1 FROM equipment_recognition WHERE item_id=?", (detected_item_id,)
-        ).fetchone() is not None
-        matched_item_id = self.find_upgrade_match(record); stored_record = dict(record)
-        if matched_item_id is not None: stored_record["item_id"] = matched_item_id
+        previous_capture = self.connection.execute(
+            "SELECT raw_result, source_screenshot FROM equipment_recognition WHERE item_id=?", (detected_item_id,)
+        ).fetchone()
+        already_recognized = previous_capture is not None
+        stored_record = dict(record)
         raw_set_name = stored_record.get("set_name")
         slot_text = stored_record.get("slot")
         profile = str(stored_record.get("profile", "general"))
@@ -238,17 +328,39 @@ class EquipmentDatabase:
         )
         if resolved_set_id is not None:
             stored_record["set_name"] = corrected_set_name
-        elif matched_item_id is not None and candidates:
+        match = None if already_recognized else self._match_recognized_equipment(
+            stored_record, resolved_set_id=resolved_set_id, set_candidates=candidates, claimed_ids=claimed_ids,
+        )
+        matched_item_id = match.item_id if match else None
+        if match and match.duplicate:
+            return {"item_id": match.item_id, "detected_item_id": detected_item_id,
+                    "matched_upgrade": False, "matched_previous_item_id": match.item_id,
+                    "入库类型": "重复", "import_action": "duplicate"}
+        if matched_item_id is not None:
+            stored_record["item_id"] = matched_item_id
+            previous_capture = self.connection.execute(
+                "SELECT raw_result FROM equipment_recognition WHERE item_id=?", (matched_item_id,)
+            ).fetchone()
+        if resolved_set_id is None and matched_item_id is not None and candidates:
             previous_set = self.connection.execute(
                 "SELECT s.set_id, s.set_name FROM equipment e JOIN sets s ON s.set_id=e.set_id WHERE e.item_id=?",
                 (matched_item_id,),
             ).fetchone()
             if previous_set is not None and not str(previous_set[0]).startswith("OCR_"):
-                stored_record["set_name"] = previous_set[1]
+                resolved_set_id, corrected_set_name = previous_set
+                stored_record["set_name"] = corrected_set_name
         item, stats, recognition = build_database_rows(stored_record, source_screenshot=source_screenshot)
-        resolved_set_id, set_name, candidates = _resolve_ocr_set_name(
-            self.connection, recognition[16], slot_text, profile=profile
-        )
+        if already_recognized and previous_capture["raw_result"] == recognition[-2]:
+            screenshot = recognition[-1]
+            if screenshot is not None and screenshot != previous_capture["source_screenshot"]:
+                self.connection.execute(
+                    "UPDATE equipment_recognition SET source_screenshot=? WHERE item_id=?",
+                    (screenshot, detected_item_id),
+                )
+            return {"item_id": detected_item_id, "detected_item_id": detected_item_id,
+                    "matched_upgrade": False, "matched_previous_item_id": None,
+                    "入库类型": "重复", "import_action": "duplicate"}
+        set_name = corrected_set_name if resolved_set_id is not None else recognition[16]
         if resolved_set_id is None and candidates:
             set_name = f"待确认：{set_name}"
         if resolved_set_id is not None:
@@ -259,29 +371,46 @@ class EquipmentDatabase:
         if quality_id is not None:
             item = (*item[:3], quality_id, item[4])
         enhancement_level = item[4] or 0
-        self.connection.execute("""INSERT INTO equipment(item_id,slot,set_id,tier,level,locked,available,slot_id,quality_id,enhancement_level,item_locked,source,updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, 'ocr', datetime('now')) ON CONFLICT(item_id) DO UPDATE SET slot=excluded.slot,set_id=excluded.set_id,tier=excluded.tier,level=excluded.level,locked=excluded.locked,available=1,slot_id=excluded.slot_id,quality_id=COALESCE(excluded.quality_id,equipment.quality_id),enhancement_level=excluded.enhancement_level,item_locked=excluded.item_locked,source='ocr',updated_at=datetime('now')""", (*item[:5], 0, item[1], quality_id, enhancement_level, 0))
-        self.connection.execute("DELETE FROM equipment_stats WHERE item_id=?", (item[0],)); self.connection.executemany("""INSERT INTO equipment_stats(item_id,stat_index,stat_source,stat_type,stat_value,unlock_level,is_unlocked) VALUES (?, ?, ?, ?, ?, ?, ?)""", stats)
+        self.connection.execute("""INSERT INTO equipment(item_id,slot,set_id,tier,level,locked,available,slot_id,quality_id,enhancement_level,item_locked,is_ancient,source,updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, 'ocr', datetime('now')) ON CONFLICT(item_id) DO UPDATE SET slot=excluded.slot,set_id=excluded.set_id,tier=excluded.tier,level=excluded.level,slot_id=excluded.slot_id,quality_id=COALESCE(excluded.quality_id,equipment.quality_id),enhancement_level=excluded.enhancement_level,is_ancient=excluded.is_ancient,source='ocr',updated_at=datetime('now')""", (*item[:5], 0, item[1], quality_id, enhancement_level, 0, int(equipment_special(stored_record)["is_ancient"])))
+        self.connection.executemany("""INSERT INTO equipment_stats(item_id,stat_index,stat_source,stat_type,stat_value,unlock_level,is_unlocked)
+            VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(item_id,stat_index) DO UPDATE SET
+            stat_source=excluded.stat_source, stat_value=excluded.stat_value, unlock_level=excluded.unlock_level,
+            is_unlocked=excluded.is_unlocked,
+            roll_grade_id=CASE WHEN equipment_stats.stat_type=excluded.stat_type THEN roll_grade_id END,
+            estimate_override=CASE WHEN equipment_stats.stat_type=excluded.stat_type THEN estimate_override END,
+            stat_type=excluded.stat_type""", stats)
         self.connection.execute("""INSERT INTO equipment_recognition(item_id,profile,fully_unlocked,quality_text,slot_text,primary_text,main_stat_name,main_stat_value,sub_stat_1_name,sub_stat_1_value,sub_stat_2_name,sub_stat_2_value,sub_stat_3_name,sub_stat_3_value,sub_stat_4_name,sub_stat_4_value,set_name_text,raw_result,source_screenshot,recognized_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now')) ON CONFLICT(item_id) DO UPDATE SET profile=excluded.profile,fully_unlocked=excluded.fully_unlocked,quality_text=excluded.quality_text,slot_text=excluded.slot_text,primary_text=excluded.primary_text,main_stat_name=excluded.main_stat_name,main_stat_value=excluded.main_stat_value,sub_stat_1_name=excluded.sub_stat_1_name,sub_stat_1_value=excluded.sub_stat_1_value,sub_stat_2_name=excluded.sub_stat_2_name,sub_stat_2_value=excluded.sub_stat_2_value,sub_stat_3_name=excluded.sub_stat_3_name,sub_stat_3_value=excluded.sub_stat_3_value,sub_stat_4_name=excluded.sub_stat_4_name,sub_stat_4_value=excluded.sub_stat_4_value,set_name_text=excluded.set_name_text,raw_result=excluded.raw_result,source_screenshot=excluded.source_screenshot,recognized_at=excluded.recognized_at""", recognition)
-        self.connection.commit(); self._learn_recognized_stats(stored_record, item_id=item[0])
+        if not already_recognized:
+            self._learn_recognized_stats(stored_record, item_id=item[0], estimator=estimator, graded_substats=graded_substats)
         matched_upgrade = matched_item_id is not None
+        updated = matched_upgrade or already_recognized
         return {"item_id": item[0], "detected_item_id": detected_item_id,
                 "matched_upgrade": matched_upgrade, "matched_previous_item_id": matched_item_id,
-                "入库类型": "更新" if matched_upgrade else ("重复" if already_recognized else "新入库"),
-                "import_action": "updated" if matched_upgrade else ("duplicate" if already_recognized else "created")}
+                "入库类型": "更新" if updated else "新入库",
+                "import_action": "updated" if updated else "created"}
 
-    def _learn_recognized_stats(self, record: dict, *, item_id: str) -> None:
+    def _learn_recognized_stats(self, record: dict, *, item_id: str, estimator, graded_substats) -> None:
         from main_stat_cap_learner import MainStatCapLearner
-        from sub_stat_estimator import SubStatEstimator
-        quality = str(record.get("quality_id") or _quality_id(record.get("quality")) or "").lower(); slot = _field_raw_text(record.get("slot")).lower()
-        for label, canonical in {"武器":"weapon","护甲":"armor","铠甲":"armor","防具":"armor","胸甲":"armor","手镯":"bracelet","手环":"bracelet","项链":"necklace","戒指":"ring"}.items():
-            if label in slot: slot = canonical; break
-        level = _field_numeric_value(record.get("enhancement_level", record.get("level"))); primary = record.get("primary") or {}; ptype = _record_stat_type(primary); pvalue = _field_numeric_value(primary)
-        if quality == "mythic_red" and level is not None and ptype and pvalue is not None: MainStatCapLearner(self.connection).learn(item_id=item_id, quality_id=quality, slot=slot, stat_type=ptype, enhancement_level=int(level), value=float(pvalue))
-        estimator = SubStatEstimator(self.connection)
-        for sub in record.get("sub_attributes", []):
-            if not isinstance(sub, dict) or sub.get("locked") is True or sub.get("value") in (None, -1): continue
-            stype = _record_stat_type(sub); grade = sub.get("roll_grade_id") or sub.get("roll_grade")
-            if stype and grade: estimator.observe(item_id=item_id, stat_type=stype, roll_grade_id=str(grade), value=float(sub["value"]), ocr_confidence=float(sub.get("confidence", sub.get("ocr_confidence", 1.0))))
+        from equipment_persistence import _slot
+
+        quality = str(record.get("quality_id") or _quality_id(record.get("quality")) or "").lower()
+        level = _field_numeric_value(record.get("enhancement_level", record.get("level")))
+        primary = record.get("primary")
+        stat_type = _record_stat_type(primary)
+        value = _field_numeric_value(primary)
+        if quality == "mythic_red" and level is not None and stat_type and value is not None:
+            MainStatCapLearner(self.connection).learn(
+                item_id=item_id, quality_id=quality, slot=_slot(_field_raw_text(record.get("slot"))),
+                stat_type=stat_type, enhancement_level=int(level), value=value, commit=False,
+            )
+        for sub in graded_substats:
+            stat_type = _record_stat_type(sub)
+            if stat_type:
+                estimator.observe(
+                    item_id=item_id, stat_type=stat_type, roll_grade_id=str(sub.get("roll_grade_id") or sub.get("roll_grade")),
+                    value=float(sub["value"]), ocr_confidence=float(sub.get("confidence", sub.get("ocr_confidence", 1.0))),
+                    initialize=False, commit=False,
+                )
 
     def seed_minimal_fixture(self) -> None:
         self.connection.execute("INSERT INTO heroes(hero_id,hero_name,atk_base,crit_rate_base,crit_dmg_base,atk_speed_base,atk_interval_base,rage_start,rage_max,damage_type,main_output) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", ("H1","测试英雄",100,0.8,1.5,1,1,0,100,"physical","single")); self.connection.execute("INSERT INTO scenarios(scenario_id,scenario_name,duration,target_mode,target_count,target_def,target_mres,spawn_pattern,kill_rate_hint,target_hp,weight_primary,weight_secondary) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", ("S1","测试场景",10,"single",1,0,0,"static",0,None,1,1)); self.connection.execute("INSERT INTO hero_damage_profiles(hero_id,scenario_id,basic_share,skill_share,ultimate_share,expected_targets_basic,expected_targets_skill,expected_targets_ult,ult_uptime_base) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", ("H1","S1",0.3,0.2,0.5,1,1,1,0.5)); self.connection.execute("INSERT INTO sets(set_id,set_name,required_pieces,slot_group,output_set) VALUES (?, ?, ?, ?, ?)", ("SET_A","测试三件套",3,"right3",1)); self.connection.execute("INSERT INTO sets(set_id,set_name,required_pieces,slot_group,output_set) VALUES (?, ?, ?, ?, ?)", ("SET_B","测试二件套",2,"left2",1)); self.connection.execute("INSERT INTO set_effects(set_id,effect_id,effect_type,value,applies_to,trigger,duration,max_stacks,stack_rule,proc_chance,internal_cd,condition,approximate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", ("SET_A","atk","ATK_PCT",0.2,"all","always",None,1,"add",1,0,None,0)); self.connection.execute("INSERT INTO set_effects(set_id,effect_id,effect_type,value,applies_to,trigger,duration,max_stacks,stack_rule,proc_chance,internal_cd,condition,approximate,enabled_in_v1_1) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", ("SET_A","ult_buff","DAMAGE_PCT",0.3,"all","on_ult",12.0,1,"refresh",1,0,None,0,1))
@@ -325,3 +454,28 @@ class EquipmentDatabase:
             elif r["value_type"]=="json": result[r["rule_key"]]=json.loads(r["rule_value"])
             else: result[r["rule_key"]]=r["rule_value"].strip('"')
         return result
+
+    def load_global_bonuses(self) -> dict[str, float]:
+        stored = self.load_rules().get(GLOBAL_BONUSES_RULE_KEY)
+        return normalize_global_bonuses(stored, defaults=DEFAULT_GLOBAL_BONUSES)
+
+    def save_global_bonuses(self, values: dict[str, object]) -> dict[str, float]:
+        if not isinstance(values, dict):
+            raise ValueError("global bonuses payload must be an object")
+        current = self.load_global_bonuses()
+        normalized = normalize_global_bonuses(values, defaults=current)
+        self.connection.execute(
+            """INSERT INTO game_rules(rule_key, rule_value, value_type, description, game_version, source, confidence, updated_at)
+               VALUES (?, ?, 'json', ?, 'CN-2026-12', 'frontend', 1.0, datetime('now'))
+               ON CONFLICT(rule_key) DO UPDATE SET
+                   rule_value=excluded.rule_value,
+                   value_type='json',
+                   description=excluded.description,
+                   game_version=excluded.game_version,
+                   source=excluded.source,
+                   confidence=excluded.confidence,
+                   updated_at=excluded.updated_at""",
+            (GLOBAL_BONUSES_RULE_KEY, json.dumps(normalized, ensure_ascii=False), GLOBAL_BONUSES_DESCRIPTION),
+        )
+        self.connection.commit()
+        return dict(normalized)

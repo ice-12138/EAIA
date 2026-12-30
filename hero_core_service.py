@@ -856,6 +856,12 @@ def recommend_hero_core(
                 "excluded_item_count": len(database.projection_exclusions),
                 "excluded_items": dict(sorted(database.projection_exclusions.items())),
             },
+            "global_hero_bonuses": database.load_global_bonuses(),
+            "attack_speed_model": {
+                "points_per_ratio": float(database.load_rules().get("attack_speed_points_per_ratio", 400.0)),
+                "threshold_mode": "step_threshold_table",
+                "threshold_base_intervals": sorted((database.load_rules().get("attack_speed_thresholds") or {}).keys()),
+            },
             "set_model": {
                 "normalized_v22_effects": True,
                 "dynamic_set_effects": True,

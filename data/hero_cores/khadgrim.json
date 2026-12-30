@@ -1,0 +1,428 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "KHADGRIM",
+    "name": "卡德格里姆",
+    "title": "霜髯傲魂",
+    "faction": "至高仲裁者 / 北境王座",
+    "role": "守护者",
+    "damage_type": "physical",
+    "mechanic_summary": "卡德格里姆是一位拥有极强控制与生存能力的前排守护者英雄。自身拥有高减伤、高生命、高护盾、不死能力，还能为队友提供物理&魔法减伤和护盾。能很好承担阻挡、承伤、队友保护的作用，几乎适用于所有高压生存环境。",
+    "base_stats": {
+      "atk": 3024.0,
+      "hp": 33174.0,
+      "def": 4426.0,
+      "mres": 888.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 10.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "卡德格里姆是一位拥有极强控制与生存能力的前排守护者英雄。自身拥有高减伤、高生命、高护盾、不死能力，还能为队友提供物理&魔法减伤和护盾。能很好承担阻挡、承伤、队友保护的作用，几乎适用于所有高压生存环境。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 33174.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3024.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 4426.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 888.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 10.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 9.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "范围物理攻击",
+        "type": "basic",
+        "description": "对1名主目标以及其周围的至多7名敌人造成100%范围伤害，每次普攻额外回复自身20点怒气。",
+        "coefficient": 1.0,
+        "target_cap": 7,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "224001",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "山之心律",
+        "type": "skill",
+        "description": "为自己附加基于自身最大生命值70%持续时间永久的护盾，并为自身周围一圈的友方附加基于施加者自身最大生命值20%持续10秒的护盾。 满级升级：为自己附加的护盾值+10%；为自己附加的护盾值+10%；为友方附加的护盾值+10%；技能消耗-100",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "224002",
+          "hit_count": 1,
+          "cooldown": 600.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "山之心律",
+        "type": "ultimate",
+        "description": "为自己附加基于自身最大生命值100%持续时间永久的护盾，并为自身周围一圈的友方附加基于施加者自身最大生命值30%持续10秒的护盾。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "王座重临",
+        "type": "passive",
+        "description": "自身获得寒冰庇佑效果。释放3次终结技后，进入霜脉化身状态，并重置寒冰庇佑效果。 关联效果：寒冰庇佑：受到致命伤害后，马上回复自身100%生命，并在3秒内免疫所有伤害。若在霜脉化身状态期间触发，则会马上退出霜脉化身状态。；霜脉化身：从冰川壁垒获得的减伤翻倍，且自身最大生命值提升40%，获得的护盾量提升15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322402,
+              "name": "寒冰庇佑",
+              "description": "受到致命伤害后，马上回复自身100%生命，并在3秒内免疫所有伤害。若在霜脉化身状态期间触发，则会马上退出霜脉化身状态。"
+            },
+            {
+              "id": 322408,
+              "name": "霜脉化身",
+              "description": "从冰川壁垒获得的减伤翻倍，且自身最大生命值提升40%，获得的护盾量提升15%。"
+            }
+          ],
+          "client_skill_id": "224005",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "冻绝重击",
+        "type": "passive",
+        "description": "自身有护盾时，普攻造成伤害后会额外追加70%的自身最大生命值的真实伤害，并可以对敌人附加冰冻。若敌人免疫冰冻，则对其附加伤害降低。霜脉化身状态对敌人附加冰冻和伤害降低的持续时间额外延长1秒。 关联效果：冰冻：处于冰冻状态，无法行动；伤害降低：伤害降低30%，同类效果取最高；霜脉化身：从冰川壁垒获得的减伤翻倍，且自身最大生命值和获得的护盾量大幅提升。",
+        "coefficient": 0.7,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200041,
+              "name": "冰冻",
+              "description": "处于冰冻状态，无法行动"
+            },
+            {
+              "id": 200048,
+              "name": "伤害降低",
+              "description": "伤害降低30%，同类效果取最高"
+            },
+            {
+              "id": 322403,
+              "name": "霜脉化身",
+              "description": "从冰川壁垒获得的减伤翻倍，且自身最大生命值和获得的护盾量大幅提升。"
+            }
+          ],
+          "client_skill_id": "224008",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "费用降低：竞技场",
+        "type": "bond",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "224098",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "常态处于冰川壁垒状态，普通攻击或释放技能时，解除冰川壁垒。"
+      },
+      {
+        "level": 2,
+        "description": "常态处于冰川壁垒状态，普通攻击或释放技能时，解除冰川壁垒。当处于冰川壁垒状态时，为自身周围一圈除自身外的其他友方附加物理减伤和魔法减伤。"
+      },
+      {
+        "level": 3,
+        "description": "冻绝重击得到强化，自身有护盾时普攻可以对敌人附加防御降低"
+      },
+      {
+        "level": 4,
+        "description": "生命+1200"
+      },
+      {
+        "level": 5,
+        "description": "释放2次终结技后，即可进入霜脉化身状态"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "至高仲裁者",
+        "北境王座"
+      ],
+      "tags": [
+        "强控制",
+        "队友保护",
+        "生存"
+      ],
+      "cost": 19,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2240
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "范围物理攻击",
+      "kind": "basic",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": 7,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "山之心律",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 10.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "山之心律",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 10.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 600.0,
+      "initial_cooldown": 600.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：王座重临、冻绝重击、费用降低：竞技场、费用降低：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：山之心律、山之心律",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/khadgrim?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.221Z"
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "SOLARIS",
+    "name": "索拉利斯",
+    "title": "弈命魔牌",
+    "faction": "北境王座",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "索拉利斯主要通过终结技生成、升级和切换天体塔罗卡牌，全图施放造成群体输出。卡牌可在物理和魔法输出之间切换，能附加深寒/眩晕控制效果。搭配能提供护盾的北境群攻阵容，可以有效提升护盾附加伤害的覆盖率，在马尔里克终极试炼中有着优异的输出与控制表现。",
+    "base_stats": {
+      "atk": 4137.0,
+      "hp": 10822.0,
+      "def": 717.0,
+      "mres": 2545.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 1000.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "索拉利斯主要通过终结技生成、升级和切换天体塔罗卡牌，全图施放造成群体输出。卡牌可在物理和魔法输出之间切换，能附加深寒/眩晕控制效果。搭配能提供护盾的北境群攻阵容，可以有效提升护盾附加伤害的覆盖率，在马尔里克终极试炼中有着优异的输出与控制表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10822.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4137.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 717.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2545.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击对目标及其周围最多5名敌人造成120%的范围伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "星轨演算",
+        "type": "skill",
+        "description": "生成1张【天体塔罗】，若存在未使用的【天体塔罗】则可升级卡牌，最多升级2次。【天体塔罗】可在【霜暴】与【火陨】之间切换，若施放【火陨】之后则会将所有伤害切换成物理伤害，反之则切换回魔法伤害。 满级升级：技能消耗-100；技能消耗-100；技能消耗-100；技能消耗-100",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 2.5,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230103",
+          "hit_count": 1,
+          "cooldown": 600.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "星轨演算",
+        "type": "ultimate",
+        "description": "生成1张天体塔罗，若存在未使用的天体塔罗则可升级卡牌，最多升级2次。天体塔罗可在霜暴与火陨之间切换，若施放火陨之后则会将所有伤害切换成物理伤害，反之则切换回魔法伤害。 关联效果：天体塔罗：在上阵位的1张天体塔罗牌，可拖动施放强力技能，对自身英雄范围内的敌人造成伤害增加80%。点击卡牌可进行效果切换。；霜暴：持续10秒，每秒对目标位置周围1格范围内最多10个敌人造成80%的范围魔法伤害并附加1层3秒的深寒，每级伤害增加80%；火陨：持续10秒，每秒对目标位置周围1格范围内最多10个敌人造成80%的范围物理伤害并附加0.5秒的眩晕，每级伤害增加80%",
+        "coefficient": 0.8,
+        "target_cap": 1,
+        "duration": 3.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323012,
+              "name": "天体塔罗",
+              "description": "在上阵位的1张天体塔罗牌，可拖动施放强力技能，对自身英雄范围内的敌人造成伤害增加80%。点击卡牌可进行效果切换。"
+            },
+            {
+              "id": 323013,
+              "name": "霜暴",
+              "description": "持续10秒，每秒对目标位置周围1格范围内最多10个敌人造成80%的范围魔法伤害并附加1层3秒的深寒，每级伤害增加80%"
+            },
+            {
+              "id": 323014,
+              "name": "火陨",
+              "description": "持续10秒，每秒对目标位置周围1格范围内最多10个敌人造成80%的范围物理伤害并附加0.5秒的眩晕，每级伤害增加80%"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "命运庇护",
+        "type": "passive",
+        "description": "造成伤害时额外附加自身护盾量30%的伤害。上阵立即获得自身最大生命100%的护盾。",
+        "coefficient": 0.3,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230105",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "死兆星印",
+        "type": "passive",
+        "description": "普攻范围内有敌方单位死亡，下次攻击额外触发天赋2次魔导牌，每10秒最多触发1次。若场上有友方英雄撤退或死亡，可额外触发5次。额外触发次数最多累积10次 关联效果：魔导牌：对范围内敌人造成200%伤害并弹射周围其他敌人4次，结束时会对魔导牌半径3格范围内2名友方英雄附加其最大生命20%的护盾。护盾持续10秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323010,
+              "name": "魔导牌",
+              "description": "对范围内敌人造成200%伤害并弹射周围其他敌人4次，结束时会对魔导牌半径3格范围内2名友方英雄附加其最大生命20%的护盾。护盾持续10秒。"
+            }
+          ],
+          "client_skill_id": "230109",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每攻击4次，下次攻击触发魔导牌。"
+      },
+      {
+        "level": 2,
+        "description": "每攻击4次，下次攻击触发魔导牌。周围2格范围内每有1个友方英雄获得护盾，自身伤害增加5%，受到护盾量增加5%，持续10秒，最多叠加3次。"
+      },
+      {
+        "level": 3,
+        "description": "魔导牌每命中1名敌方目标，自身恢复2%怒气"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "魔导牌触发时，自身获得攻击力50%的护盾，持续8秒"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "北境王座"
+      ],
+      "tags": [
+        "可对空",
+        "强控制",
+        "群体魔法攻击"
+      ],
+      "cost": 20,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2301
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "星轨演算",
+      "kind": "ultimate",
+      "coefficient": 0.8,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 3.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 1000.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "星轨演算",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 2.5,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 600.0,
+      "initial_cooldown": 600.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "magic",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 1000"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：命运庇护、死兆星印",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：星轨演算、星轨演算",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/solaris-skyre?lang=zh",
+      "updated_at": "2026-12-23T11:36:01.482Z"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "MORIDEN",
+    "name": "莫里登",
+    "title": "黯灵骑士",
+    "faction": "秘法会 / 噩梦议会",
+    "role": "战术大师",
+    "damage_type": "physical",
+    "mechanic_summary": "莫里登是一名能进行蓄力爆发与无视防御的单体输出英雄。其终结技可位移至无法攻击到敌人的安全位置进行蓄力，大幅提升下次终结技时自身属性。终技期间蓄力还可为周围友方英雄百分比恢复怒气。在面对巨龙遗迹深渊I等单体环境时，有着极佳输出表现。",
+    "base_stats": {
+      "atk": 5402.0,
+      "hp": 28487.0,
+      "def": 2699.0,
+      "mres": 630.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 1000.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "莫里登是一名能进行蓄力爆发与无视防御的单体输出英雄。其终结技可位移至无法攻击到敌人的安全位置进行蓄力，大幅提升下次终结技时自身属性。终技期间蓄力还可为周围友方英雄百分比恢复怒气。在面对巨龙遗迹深渊I等单体环境时，有着极佳输出表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 28487.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5402.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2699.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 630.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成120%伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "232601",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "黯灵冲锋",
+        "type": "ultimate",
+        "description": "可以选择并传送到一个3格内未被占用的地面格子，到达终点时触发回旋斩，对自身周围2格范围内的1名敌人造成无视防御的600%伤害。并在随后进入黯灵帝王状态。 关联效果：黯灵帝王：普攻变为幽影斩，造成360%伤害，黯灵帝王状态期间的蓄力，可以为自身周围2格内的友方附加每秒回复1.6%的怒气回复，同样效果取最高",
+        "coefficient": 6.0,
+        "target_cap": null,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323262,
+              "name": "黯灵帝王",
+              "description": "普攻变为幽影斩，造成360%伤害，黯灵帝王状态期间的蓄力，可以为自身周围2格内的友方附加每秒回复1.6%的怒气回复，同样效果取最高"
+            }
+          ],
+          "client_skill_id": "232602",
+          "hit_count": 1,
+          "rage_cost": 1000.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "幽影贯穿",
+        "type": "passive",
+        "description": "终结技期间，幽影斩有25%的概率会被强化，无视目标60%防御，且释放后回复自身50点怒气。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "232604",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "冥神使者",
+        "type": "passive",
+        "description": "黯灵帝王状态总计维持60秒后，自身永久获得50%伤害提升，击杀敌人会缩短5秒获得这一效果的时间。 关联效果：黯灵帝王：普攻变为幽影斩，黯灵帝王状态期间的蓄力，可以为自身周围2格内的友方附加每秒回复1.6%的怒气回复，同样效果取最高",
+        "coefficient": 0.5,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323263,
+              "name": "黯灵帝王",
+              "description": "普攻变为幽影斩，黯灵帝王状态期间的蓄力，可以为自身周围2格内的友方附加每秒回复1.6%的怒气回复，同样效果取最高"
+            }
+          ],
+          "client_skill_id": "232606",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "悲叹长夜",
+        "type": "bond",
+        "description": "图鉴激活渡灵人瓦蕾亚后，首次上阵费用降低6，且上阵时获得满层黑暗能量 关联效果：黑暗能量：每个黑暗能量会提升下次黯灵帝王状态自身10%基础属性，并延长下次黯灵帝王状态持续时间4秒，最多叠加5次",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323260,
+              "name": "黑暗能量",
+              "description": "每个黑暗能量会提升下次黯灵帝王状态自身10%基础属性，并延长下次黯灵帝王状态持续时间4秒，最多叠加5次"
+            }
+          ],
+          "client_skill_id": "232690",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "上阵触发顺劈斩，对普攻范围内的1名敌人造成无视防御的300%伤害。"
+      },
+      {
+        "level": 2,
+        "description": "上阵触发顺劈斩，对普攻范围内的1名敌人造成无视防御的300%伤害。范围内不存在敌方目标时，进入蓄力状态，每4秒获得1层黑暗能量。"
+      },
+      {
+        "level": 3,
+        "description": "上阵触发顺劈斩，对普攻范围内的1名敌人造成无视防御的300%伤害。范围内不存在敌方目标时，进入蓄力状态，每4秒获得1层黑暗能量。黑暗能量满层后，蓄力状态改为每秒回复自身10怒气。"
+      },
+      {
+        "level": 4,
+        "description": "终结技期间，普攻释放幽影斩可以回复自身10%最大生命值的生命，且释放强化幽影斩的概率提升20%"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会",
+        "噩梦议会"
+      ],
+      "tags": [
+        "队友增益",
+        "位移",
+        "单体物理攻击"
+      ],
+      "cost": 18,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2326
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "黯灵冲锋",
+      "kind": "ultimate",
+      "coefficient": 6.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 1000.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 1000"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：幽影贯穿、冥神使者、悲叹长夜",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/moriden?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.956Z"
+    }
+  ]
+}

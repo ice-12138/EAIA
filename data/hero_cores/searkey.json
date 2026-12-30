@@ -1,0 +1,395 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "SEARKEY",
+    "name": "瑟亚凯",
+    "title": "绝殇烈手",
+    "faction": "混沌征服者 / 噩梦议会",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "瑟亚凯是一名可以连续释放终结技的单体输出核心。输出端拥有二连击、无视防御、连续释放终结技等特性，生存端拥有护盾、伤害强制降低等特性，拥有极强的单体爆发输出和较强的战场生存能力。是巨龙-遗迹深渊I、竞技场-单体输出等单体环境中的关键核心。",
+    "base_stats": {
+      "atk": 6218.0,
+      "hp": 26726.0,
+      "def": 2170.0,
+      "mres": 512.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 200.0,
+      "max": 400.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "瑟亚凯是一名可以连续释放终结技的单体输出核心。输出端拥有二连击、无视防御、连续释放终结技等特性，生存端拥有护盾、伤害强制降低等特性，拥有极强的单体爆发输出和较强的战场生存能力。是巨龙-遗迹深渊I、竞技场-单体输出等单体环境中的关键核心。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 26726.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 6218.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2170.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 512.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "对范围内1名敌人造成120%物理伤害，20%的概率改为2连击并造成自身当前生命值10%的生命扣除。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            }
+          ],
+          "client_skill_id": "228601",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "碎乾坤",
+        "type": "ultimate",
+        "description": "造成当前生命值10%的生命扣除并获得6秒的免疫减益，同时对范围里的1名敌人造成一次700%且无视50%防御的物理伤害。如果有2层以上真气则消耗2层真气，立即回复满怒气。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。；免疫减益：免疫大多数减益效果。；真气：流转的生命能量。最多叠加6层。",
+        "coefficient": 7.0,
+        "target_cap": null,
+        "duration": 2.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            },
+            {
+              "id": 322000,
+              "name": "免疫减益",
+              "description": "免疫大多数减益效果。"
+            },
+            {
+              "id": 322861,
+              "name": "真气",
+              "description": "流转的生命能量。最多叠加6层。"
+            }
+          ],
+          "client_skill_id": "228603",
+          "hit_count": 1,
+          "rage_cost": 400.0,
+          "initial_rage": 200.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "妄念",
+        "type": "passive",
+        "description": "每次受到直接伤害时都会获得基于自身40%攻击力持续15秒的护盾，该效果5秒内最多触发1次。最多叠加攻击力80%的护盾。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "228605",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "煞身",
+        "type": "passive",
+        "description": "释放终结技后，2秒内受到敌人伤害强制降低为1。受到致死伤害时会消耗2层真气免疫这次伤害，并且立即释放一次终结技同时获得50%攻击的护盾10秒，该效果30秒内最多触发1次。 关联效果：真气：流转的生命能量。最多叠加6层。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322861,
+              "name": "真气",
+              "description": "流转的生命能量。最多叠加6层。"
+            }
+          ],
+          "client_skill_id": "228607",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "费用降低：竞技场",
+        "type": "bond",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "228698",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每15秒获得1层真气，上场立即获得4层真气。"
+      },
+      {
+        "level": 2,
+        "description": "每15秒获得1层真气，上场立即获得4层真气。自身血量低于65%时，会缩短自身真气获得速度3秒，并且自身受到伤害降低50%。"
+      },
+      {
+        "level": 3,
+        "description": "每15秒获得1层真气，上场立即获得4层真气。自身血量低于65%时，会缩短自身真气获得速度3秒，并且自身受到伤害降低50%。每次使用终结技会使自身伤害提升75%，持续6秒。"
+      },
+      {
+        "level": 4,
+        "description": "受到敌人直接伤害时立即获得1层真气，自身额外获得攻击力提升20%，持续15秒。该效果12秒内最多触发1次。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者",
+        "噩梦议会"
+      ],
+      "tags": [
+        "无视防御",
+        "生存",
+        "单体物理攻击"
+      ],
+      "cost": 19,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2286
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "碎乾坤",
+      "kind": "ultimate",
+      "coefficient": 7.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 2.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 400.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 400"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：妄念、煞身、费用降低：竞技场、费用降低：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：碎乾坤",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/sergei?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.641Z"
+    }
+  ]
+}

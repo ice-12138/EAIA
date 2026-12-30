@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "LIEGE",
+    "name": "烈戈",
+    "title": "弃世狂徒",
+    "faction": "噩梦议会",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "烈戈是拥有极强控制与破防能力的噩梦阵营领主，攻击距离较远、能无视敌人防御，自身拥有不俗的单体输出能力。领主技还能对普攻提供伤害加成和吸血效果。搭配以普攻输出为主的噩梦阵营英雄，在泰坦废墟、巨龙遗迹等单体BOSS挑战中能大幅提升团队输出上限。",
+    "base_stats": {
+      "atk": 6223.0,
+      "hp": 28077.0,
+      "def": 2136.0,
+      "mres": 477.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 800.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "烈戈是拥有极强控制与破防能力的噩梦阵营领主，攻击距离较远、能无视敌人防御，自身拥有不俗的单体输出能力。领主技还能对普攻提供伤害加成和吸血效果。搭配以普攻输出为主的噩梦阵营英雄，在泰坦废墟、巨龙遗迹等单体BOSS挑战中能大幅提升团队输出上限。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 28077.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 6223.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2136.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 477.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "40%概率使用大锤攻击造成120%伤害；40%概率使用斧头攻击造成120%伤害，20%概率进行巨兽怒击，造成2次120%伤害。 关联效果：巨兽怒击：同时使用两把武器进行攻击，并且也可概率触发天赋效果。并对目标附加流血，持续5秒。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322361,
+              "name": "巨兽怒击",
+              "description": "同时使用两把武器进行攻击，并且也可概率触发天赋效果。并对目标附加流血，持续5秒。"
+            }
+          ],
+          "client_skill_id": "223601",
+          "hit_count": 2
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "野蛮撼地",
+        "type": "ultimate",
+        "description": "开启后，自身最大生命值提升30%，普通攻击变为巨兽怒击，且对目标附加的眩晕和防御降低概率翻倍。每3次攻击，引发地震，对1名主目标造成300%伤害，并对其周围的最多5名敌人造成70%的伤害。 关联效果：巨兽怒击：同时使用两把武器进行攻击，并且也可概率触发天赋效果。并对目标附加流血，持续5秒。；眩晕：处于眩晕状态，无法行动；防御降低：防御降低20%，同类效果取最高",
+        "coefficient": 3.0,
+        "target_cap": 5,
+        "duration": 30.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322361,
+              "name": "巨兽怒击",
+              "description": "同时使用两把武器进行攻击，并且也可概率触发天赋效果。并对目标附加流血，持续5秒。"
+            },
+            {
+              "id": 200022,
+              "name": "眩晕",
+              "description": "处于眩晕状态，无法行动"
+            },
+            {
+              "id": 200051,
+              "name": "防御降低",
+              "description": "防御降低20%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "223602",
+          "hit_count": 3,
+          "rage_cost": 800.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "伤痛反制",
+        "type": "skill",
+        "description": "每60秒可以抵御1次伤害，效果触发后，获得25%伤害提升效果，持续15秒。自身每次造成伤害缩减这一效果生效的1秒冷却时间。终结技释放时，马上会重置冷却时间。",
+        "coefficient": 0.25,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "223606",
+          "hit_count": 1,
+          "hit_interval": 60.0,
+          "cooldown": 60.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "力大无穷",
+        "type": "passive",
+        "description": "巨兽怒击无视目标30%防御，且触发巨兽怒击时，获得5%攻击提升，持续10秒。最多叠加3次。 关联效果：巨兽怒击：同时使用两把武器进行攻击，并且也可概率触发天赋效果。并对目标附加流血，持续5秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322361,
+              "name": "巨兽怒击",
+              "description": "同时使用两把武器进行攻击，并且也可概率触发天赋效果。并对目标附加流血，持续5秒。"
+            }
+          ],
+          "client_skill_id": "223604",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "噩梦狂暴Ⅲ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n每名阵营小队成员上阵时，依次增加所有场上阵营小队成员5%、10%、20%、35%的攻速（最高35%），但阵营小队成员受到的治疗效果降低15%。\n当烈戈为领主时，烈戈开启终结技后，阵营小队成员获得增益：普攻伤害提升30%，并且每次普攻回复自身6%生命，持续终结技全程。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "223665",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "大锤攻击10%概率对目标附加眩晕，斧头攻击10%概率附加防御降低。"
+      },
+      {
+        "level": 2,
+        "description": "大锤攻击15%概率对目标附加眩晕，斧头攻击15%概率附加防御降低。"
+      },
+      {
+        "level": 3,
+        "description": "大锤攻击20%概率对目标附加眩晕，斧头攻击20%概率附加防御降低。"
+      },
+      {
+        "level": 4,
+        "description": "终结技期间变为每2次攻击可触发1次地震，且地震对主目标的伤害倍率额外增加60%。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "噩梦议会"
+      ],
+      "tags": [
+        "强控制",
+        "队友增益",
+        "单体物理攻击"
+      ],
+      "cost": 19,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2236
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 2,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "野蛮撼地",
+      "kind": "ultimate",
+      "coefficient": 3.0,
+      "hit_count": 3,
+      "target_cap": 5,
+      "duration": 30.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "伤痛反制",
+      "kind": "skill",
+      "coefficient": 0.25,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 15.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 60.0,
+      "initial_cooldown": 60.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "hit_interval": 60.0
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：力大无穷、噩梦狂暴Ⅲ",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：野蛮撼地",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/rygar?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.201Z"
+    }
+  ]
+}

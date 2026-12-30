@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "JAMIE_LANNISTER",
+    "name": "詹姆·兰尼斯特",
+    "title": "弑君者",
+    "faction": "噩梦议会 / 守望者小队",
+    "role": "守护者",
+    "damage_type": "physical",
+    "mechanic_summary": "詹姆·兰尼斯特拥有不错的单体输出能力和生存能力，可以为范围内2名友方附加持续的减伤，自身基于生命属性计算伤害，具有高额单体物理易伤，终结技拥有无视防御的高爆发单体伤害。",
+    "base_stats": {
+      "atk": 2940.0,
+      "hp": 24620.0,
+      "def": 3897.0,
+      "mres": 854.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.4
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "詹姆·兰尼斯特拥有不错的单体输出能力和生存能力，可以为范围内2名友方附加持续的减伤，自身基于生命属性计算伤害，具有高额单体物理易伤，终结技拥有无视防御的高爆发单体伤害。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 24620.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2940.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3897.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 854.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.4,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 9.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成100%伤害。 满级升级：伤害+5%；伤害+5%；伤害+5%；伤害+5%",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "234101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "听我怒吼",
+        "type": "ultimate",
+        "description": "终结技开启时回满自身生命值。触发回旋斩击，对1名敌人造成1次无视目标50%防御的300%伤害，随后普攻变为强化普攻，每次造成无视目标50%防御的230%伤害。\n蓄力最大时：终结技持续时间翻倍，终结技开启时回满自身生命值。为自身周围2格范围内友方附加【伤害提升】，并触发回旋斩击，对至多5名敌人造成2次无视目标防御50%的300%伤害，随后普攻变为强化普攻，每次造成无视目标50%防御的230%伤害。 满级升级：技能伤害+100%；技能伤害+100%；强化普攻伤害+50%；技能消耗-100",
+        "coefficient": 3.0,
+        "target_cap": 5,
+        "duration": 10.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "234102",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "狮心强袭",
+        "type": "passive",
+        "description": "每普通攻击8次，触发强击，造成无视目标50%防御的300%伤害，并对敌人附加【物理易伤】，并回复自身15%最大生命值的生命。强化普攻期间，技能触发需要的普攻次数-3。 满级升级：物理易伤持续时间+0.5秒；物理易伤持续时间+0.5秒；物理易伤持续时间+0.5秒；触发需要的普通攻击次数-1",
+        "coefficient": 0.5,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "234104",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "绝境格挡",
+        "type": "passive",
+        "description": "自身生命值小于15%时，自身在3秒内免疫所有伤害，但是格挡期间无法进行普通攻击，释放2次满蓄力终结技可以重置该技能使用次数。 满级升级：触发时生命比例+5%；触发时生命比例+5%；持续时间+1秒；持续时间+1秒",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "234105",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "雄狮之爪",
+        "type": "passive",
+        "description": "英雄图鉴激活雄狮之智提利昂·兰尼斯特后，初始怒气+300，满蓄力终结技期间可以获得30%单体伤害提升",
+        "coefficient": 0.3,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "234190",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "满蓄力终结技变为可为自身周围3格范围内友方附加【伤害提升】。每次释放满蓄力终结技提升自身10%最大生命值，最多提升3次。"
+      },
+      {
+        "level": 2,
+        "description": "生命+1200"
+      },
+      {
+        "level": 3,
+        "description": "自身对护盾目标造成的伤害提升40%，且强化普攻期间释放的狮心强袭，变为对敌人附加【物理易伤】。满蓄力终结技开启后触发的回旋斩击对目标附加【物理易伤】"
+      },
+      {
+        "level": 4,
+        "description": "所有减伤+8%"
+      },
+      {
+        "level": 5,
+        "description": "绝境格挡处于准备就绪状态时，天赋中【凯岩城之荫】可附加的目标数+1，每个【凯岩城之荫】还会为詹姆提供5%穿透。且自身触发绝境格挡后可以马上恢复50%怒气"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "噩梦议会",
+        "守望者小队"
+      ],
+      "tags": [
+        "队友保护",
+        "队友增益",
+        "生存",
+        "单体物理攻击"
+      ],
+      "cost": 19,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2341
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "听我怒吼",
+      "kind": "ultimate",
+      "coefficient": 3.0,
+      "hit_count": 1,
+      "target_cap": 5,
+      "duration": 10.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：狮心强袭、绝境格挡、雄狮之爪",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：听我怒吼",
+    "该英雄未匹配到可用的中文满级技能页，满级描述由国服客户端一级说明与升级词条合并，个别条件倍率需人工复核。",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "official_taptap_archive",
+      "url": "https://www.taptap.cn/app/550307/strategy",
+      "updated_at": "2026-12-24"
+    }
+  ]
+}

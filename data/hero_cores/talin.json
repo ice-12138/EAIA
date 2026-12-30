@@ -1,0 +1,387 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "TALIN",
+    "name": "塔琳",
+    "title": "灵爪德鲁伊",
+    "faction": "贯星之箭 / 守望者小队",
+    "role": "射手",
+    "damage_type": "magic",
+    "mechanic_summary": "塔琳在高台与地面位都可部署，拥有两种形态。部署在高台位时为射手英雄，能提供高额单体魔法输出与无视魔抗效果；部署在地面位时为咆哮者形态，拥有高阻挡、高减伤、驱散负面效果等特性，是优秀的前排生存英雄。",
+    "base_stats": {
+      "atk": 4324.0,
+      "hp": 13097.0,
+      "def": 1026.0,
+      "mres": 972.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "塔琳在高台与地面位都可部署，拥有两种形态。部署在高台位时为射手英雄，能提供高额单体魔法输出与无视魔抗效果；部署在地面位时为咆哮者形态，拥有高阻挡、高减伤、驱散负面效果等特性，是优秀的前排生存英雄。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 13097.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4324.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 1026.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 972.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 16,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成120%伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227501",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "万象誓言",
+        "type": "ultimate",
+        "description": "开启后，攻击间隔降低50%，攻击无视60%魔抗。若处于咆哮者形态，则效果替换为增加50%攻击，20%所有减伤，每5秒驱散自身1个减益效果，同时受到直接伤害会回复自身和周围一圈友方其5%最大生命。 关联效果：咆哮者形态：攻击范围缩小，基础攻击间隔延长到3秒，攻击对范围内造成范围物理伤害，阻挡值+3，最大生命增加100%，增加相当于攻击力80%的防御，攻击有20%概率附加10%物理易伤，无法攻击空中单位。职业切换成守护者且在公会战中也会被视为高台单位。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 20.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322750,
+              "name": "咆哮者形态",
+              "description": "攻击范围缩小，基础攻击间隔延长到3秒，攻击对范围内造成范围物理伤害，阻挡值+3，最大生命增加100%，增加相当于攻击力80%的防御，攻击有20%概率附加10%物理易伤，无法攻击空中单位。职业切换成守护者且在公会战中也会被视为高台单位。"
+            }
+          ],
+          "client_skill_id": "227503",
+          "hit_count": 5,
+          "hit_interval": 5.0,
+          "rage_cost": 800.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "铁棘韧甲",
+        "type": "skill",
+        "description": "上场每15秒自身获得1层树皮，最多叠加15层。每次触发丛林之怒，降低5秒冷却时间。若处于咆哮者形态，则替换为每受到1次治疗，降低1秒冷却时间，每2秒最多触发1次。 关联效果：树皮：攻击增加2%，防御增加2%，重新上场会保留所有层数；咆哮者形态：攻击范围缩小，基础攻击间隔延长到3秒，攻击对范围内造成范围物理伤害，阻挡值+3，最大生命增加100%，增加相当于攻击力80%的防御，攻击有20%概率附加10%物理易伤，无法攻击空中单位。职业切换成守护者且在公会战中也会被视为高台单位。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322752,
+              "name": "树皮",
+              "description": "攻击增加2%，防御增加2%，重新上场会保留所有层数"
+            },
+            {
+              "id": 322750,
+              "name": "咆哮者形态",
+              "description": "攻击范围缩小，基础攻击间隔延长到3秒，攻击对范围内造成范围物理伤害，阻挡值+3，最大生命增加100%，增加相当于攻击力80%的防御，攻击有20%概率附加10%物理易伤，无法攻击空中单位。职业切换成守护者且在公会战中也会被视为高台单位。"
+            }
+          ],
+          "client_skill_id": "227509",
+          "hit_count": 1,
+          "cooldown": 15.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "丛林之怒",
+        "type": "passive",
+        "description": "每攻击7次，下次攻击造成480%伤害并驱散目标1个增益效果。若处于咆哮者形态，则效果替换为攻击有20%概率触发裂地震击。任何形态终结技开启后必定触发1次。 关联效果：咆哮者形态：攻击范围缩小，基础攻击间隔延长到3秒，攻击对范围内造成范围物理伤害，阻挡值+3，最大生命增加100%，增加相当于攻击力80%的防御，攻击有20%概率附加10%物理易伤，无法攻击空中单位。职业切换成守护者且在公会战中也会被视为高台单位。；裂地震击：对前方2排范围内5名敌人造成340%范围物理伤害并击退。终结技期间伤害范围扩大并对击中目标眩晕1秒。",
+        "coefficient": 4.8,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322750,
+              "name": "咆哮者形态",
+              "description": "攻击范围缩小，基础攻击间隔延长到3秒，攻击对范围内造成范围物理伤害，阻挡值+3，最大生命增加100%，增加相当于攻击力80%的防御，攻击有20%概率附加10%物理易伤，无法攻击空中单位。职业切换成守护者且在公会战中也会被视为高台单位。"
+            },
+            {
+              "id": 322751,
+              "name": "裂地震击",
+              "description": "对前方2排范围内5名敌人造成340%范围物理伤害并击退。终结技期间伤害范围扩大并对击中目标眩晕1秒。"
+            }
+          ],
+          "client_skill_id": "227505",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "战斗中攻击增加15%，可以上阵在高台和地面，上阵在地面时变身为咆哮者形态。"
+      },
+      {
+        "level": 2,
+        "description": "战斗中攻击增加15%，可以上阵在高台和地面，上阵在地面时变身为咆哮者形态。再部署时间降低15秒。"
+      },
+      {
+        "level": 3,
+        "description": "每有1层树皮，伤害额外增加2%"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "初始怒气增加300，树皮的最大层数提高5层且每次施放终结技会获得4层树皮"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "贯星之箭",
+        "守望者小队"
+      ],
+      "tags": [
+        "可对空",
+        "强控制",
+        "进攻驱散",
+        "群体魔法攻击",
+        "单体魔法攻击"
+      ],
+      "cost": 16,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2275
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "万象誓言",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 5,
+      "target_cap": null,
+      "duration": 20.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "aoe"
+      ],
+      "hit_interval": 5.0,
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "铁棘韧甲",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 0.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 15.0,
+      "initial_cooldown": 15.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：丛林之怒",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：万象誓言、铁棘韧甲",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/talin?lang=zh",
+      "updated_at": "2026-12-23T11:36:00.945Z"
+    }
+  ]
+}

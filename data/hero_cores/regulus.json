@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "REGULUS",
+    "name": "雷古拉斯",
+    "title": "曙光之盾",
+    "faction": "守望者小队",
+    "role": "守护者",
+    "damage_type": "physical",
+    "mechanic_summary": "雷古拉斯是一名极为优秀的生存前排，拥有高阻挡、高防御、高生命，还能分摊自身守卫队友受到的伤害，在血量较低时会召唤圣光护体，免疫所有伤害，基本可以适用于任何生存压力较大的环境，是一名万金油的承伤英雄。",
+    "base_stats": {
+      "atk": 2837.0,
+      "hp": 27360.0,
+      "def": 4205.0,
+      "mres": 939.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.4
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 1000.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "雷古拉斯是一名极为优秀的生存前排，拥有高阻挡、高防御、高生命，还能分摊自身守卫队友受到的伤害，在血量较低时会召唤圣光护体，免疫所有伤害，基本可以适用于任何生存压力较大的环境，是一名万金油的承伤英雄。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 27360.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2837.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 4205.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 939.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.4,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 12.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成伤害。每阻挡1名敌人，防御提升5%。普通攻击每施放4次，额外回复12点怒气。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "204501",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "昂扬",
+        "type": "ultimate",
+        "description": "雷古拉斯自身生命值上限增加60%，分摊自身附近一圈范围内友方单位受到的50%伤害，持续12秒。",
+        "coefficient": 0.5,
+        "target_cap": null,
+        "duration": 12.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "204512",
+          "hit_count": 1,
+          "rage_cost": 1000.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "狮心王权",
+        "type": "passive",
+        "description": "雷古拉斯每承受10次伤害后，对所有阻挡的目标附加眩晕，并造成150%的伤害，该效果最快每10秒触发一次。 关联效果：眩晕：处于眩晕状态，无法行动",
+        "coefficient": 1.5,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200022,
+              "name": "眩晕",
+              "description": "处于眩晕状态，无法行动"
+            }
+          ],
+          "client_skill_id": "204513",
+          "hit_count": 10
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "狮心",
+        "type": "passive",
+        "description": "当雷古拉斯生命值低于10%时，召唤圣光护体，免疫所有伤害，持续12秒，每次上场只能触发1次。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 12.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "204511",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "昂扬开启时，范围内友方防御提升"
+      },
+      {
+        "level": 2,
+        "description": "生命+1200"
+      },
+      {
+        "level": 3,
+        "description": "在场时，所有守护者英雄获得物理减伤和魔法减伤"
+      },
+      {
+        "level": 4,
+        "description": "所有减伤+8%"
+      },
+      {
+        "level": 5,
+        "description": "触发狮心后，回满生命"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "守望者小队"
+      ],
+      "tags": [
+        "生存",
+        "队友保护"
+      ],
+      "cost": 19,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2045
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "昂扬",
+      "kind": "ultimate",
+      "coefficient": 0.5,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 12.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 1000.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 1000"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：狮心王权、狮心",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/regulus?lang=zh",
+      "updated_at": "2026-12-16T12:52:50.171Z"
+    }
+  ]
+}

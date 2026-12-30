@@ -1,0 +1,399 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "JIXIN",
+    "name": "极心",
+    "title": "不屈刀客",
+    "faction": "守望者小队 / 噩梦议会",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "极心主要通过天赋与终结技格挡时反击的居合和残焰太刀打出高额单体爆发与少量AOE伤害。发动格挡反击不仅可以提升自身攻击力，还能无视敌人一定防御并驱散其增益状态。可以有效应对泰坦废墟BOSS塞姆拉的钢盾战斗模式。此外，极心在竞技场单体输出挑战中也有着极佳表现。",
+    "base_stats": {
+      "atk": 6470.0,
+      "hp": 26726.0,
+      "def": 2085.0,
+      "mres": 477.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 600.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "极心主要通过天赋与终结技格挡时反击的居合和残焰太刀打出高额单体爆发与少量AOE伤害。发动格挡反击不仅可以提升自身攻击力，还能无视敌人一定防御并驱散其增益状态。可以有效应对泰坦废墟BOSS塞姆拉的钢盾战斗模式。此外，极心在竞技场单体输出挑战中也有着极佳表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 26726.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 6470.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2085.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 477.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 17,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成1次120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "226401",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "明镜止水",
+        "type": "ultimate",
+        "description": "纳刀并准备在最多8秒后发动一次额外的居合。纳刀期间受到直接伤害会格挡该伤害并提前发动居合。若在进入纳刀状态的3秒内触发格挡，改为发动残焰太刀。纳刀期间无法普攻。 关联效果：居合：向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次180%的范围伤害，然后对其中1个目标造成1次480%的伤害。施放期间免疫所有伤害。；残焰太刀：向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次240%的范围伤害，然后对其中1个目标造成2次480%的伤害。施放期间免疫所有伤害。",
+        "coefficient": 1.8,
+        "target_cap": 1,
+        "duration": 8.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322642,
+              "name": "居合",
+              "description": "向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次180%的范围伤害，然后对其中1个目标造成1次480%的伤害。施放期间免疫所有伤害。"
+            },
+            {
+              "id": 322646,
+              "name": "残焰太刀",
+              "description": "向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次240%的范围伤害，然后对其中1个目标造成2次480%的伤害。施放期间免疫所有伤害。"
+            }
+          ],
+          "client_skill_id": "226403",
+          "hit_count": 1,
+          "rage_cost": 600.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "破势之刃",
+        "type": "passive",
+        "description": "明镜止水中发动格挡会提高30%攻击，持续10秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "226405",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "燕返",
+        "type": "passive",
+        "description": "居合和残焰太刀结束时25%概率立即发动一次反方向的相同攻击。这次攻击无法再次触发此效果。 关联效果：居合：向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次180%的范围伤害，然后对其中1个目标造成1次480%的伤害。施放期间免疫所有伤害。；残焰太刀：向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次200%的范围伤害，然后对其中1个目标造成2次400%的伤害。施放期间免疫所有伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322642,
+              "name": "居合",
+              "description": "向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次180%的范围伤害，然后对其中1个目标造成1次480%的伤害。施放期间免疫所有伤害。"
+            },
+            {
+              "id": 322643,
+              "name": "残焰太刀",
+              "description": "向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次200%的范围伤害，然后对其中1个目标造成2次400%的伤害。施放期间免疫所有伤害。"
+            }
+          ],
+          "client_skill_id": "226407",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "刀客夜归途",
+        "type": "passive",
+        "description": "英雄图鉴激活幻焰九尾优璃后，发动【拔刀斩】时回复10%的生命，发动【残焰长刀】时回复25%的生命。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "226490",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "浪客夜归途",
+        "type": "bond",
+        "description": "英雄图鉴激活幻焰九尾优璃后，发动居合时回复10%的生命，发动残焰太刀时回复25%的生命。 关联效果：居合：向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次180%的范围伤害，然后对其中1个目标造成1次480%的伤害。施放期间免疫所有伤害。；残焰太刀：向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次200%的范围伤害，然后对其中1个目标造成2次400%的伤害。施放期间免疫所有伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322642,
+              "name": "居合",
+              "description": "向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次180%的范围伤害，然后对其中1个目标造成1次480%的伤害。施放期间免疫所有伤害。"
+            },
+            {
+              "id": 322643,
+              "name": "残焰太刀",
+              "description": "向目标方向冲刺并拔刀斩击，对路径上最多6个敌人造成1次200%的范围伤害，然后对其中1个目标造成2次400%的伤害。施放期间免疫所有伤害。"
+            }
+          ],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每40秒可以对终结技范围内最远的敌人发动居合，普攻每造成1次伤害都会降低居合的冷却时间1秒。"
+      },
+      {
+        "level": 2,
+        "description": "每40秒可以对终结技范围内最远的敌人发动居合，普攻每造成1次伤害都会降低居合的冷却时间1秒。居合和残焰太刀的范围伤害附加流血。"
+      },
+      {
+        "level": 3,
+        "description": "每40秒可以对终结技范围内最远的敌人发动居合，普攻每造成1次伤害都会降低居合的冷却时间1秒。居合和残焰太刀的范围伤害附加流血，追加伤害忽略50%的防御并驱散1个有益状态。"
+      },
+      {
+        "level": 4,
+        "description": "发动普攻时额外回复3点怒气和3%的生命。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "守望者小队",
+        "噩梦议会"
+      ],
+      "tags": [
+        "持续伤害",
+        "进攻驱散",
+        "群体物理攻击"
+      ],
+      "cost": 17,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2264
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "明镜止水",
+      "kind": "ultimate",
+      "coefficient": 1.8,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 8.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：破势之刃、燕返、刀客夜归途、浪客夜归途",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/kigiri?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.310Z"
+    }
+  ]
+}

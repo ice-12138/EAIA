@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "BARON",
+    "name": "巴隆",
+    "title": "不朽之火",
+    "faction": "噩梦议会",
+    "role": "守护者",
+    "damage_type": "physical",
+    "mechanic_summary": "指挥官对这个邪灵守护者了如指掌。巴隆在受到足以使其被击败的一击时会造成大量伤害。",
+    "base_stats": {
+      "atk": 2493.0,
+      "hp": 24729.0,
+      "def": 3013.0,
+      "mres": 662.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.4
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 400.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "指挥官对这个邪灵守护者了如指掌。巴隆在受到足以使其被击败的一击时会造成大量伤害。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 24729.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2493.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3013.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 662.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.4,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 12.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "202501",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "恶灵护身",
+        "type": "ultimate",
+        "description": "释放一个100%最大生命值的伤害的护盾，持续10秒。护盾消失或被击破时造成一次范围伤害。",
+        "coefficient": 1.0,
+        "target_cap": null,
+        "duration": 10.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "202504",
+          "hit_count": 1,
+          "rage_cost": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "不死怒火",
+        "type": "passive",
+        "description": "攻击造成额外1次20%伤害。同时受到致死伤害时进入不灭状态，多存活8秒，在不灭状态结束后会对周围造成一次自身最大生命值60%的范围伤害，每次上场最多触发1次。 关联效果：不灭状态：受到任何伤害不会死亡",
+        "coefficient": 0.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 320250,
+              "name": "不灭状态",
+              "description": "受到任何伤害不会死亡"
+            }
+          ],
+          "client_skill_id": "202506",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "恶灵护身的护盾存在时，自身攻击和防御+15%"
+      },
+      {
+        "level": 2,
+        "description": "防御+100"
+      },
+      {
+        "level": 3,
+        "description": "不死怒火的持续时间延长+3秒"
+      },
+      {
+        "level": 4,
+        "description": "所有减伤+5%"
+      },
+      {
+        "level": 5,
+        "description": "不死怒火时间结束时，回复50%生命值"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "噩梦议会"
+      ],
+      "tags": [],
+      "cost": 18,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2025
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "恶灵护身",
+      "kind": "ultimate",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 10.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 400.0
+      }
+    }
+  },
+  "triggers": [
+    {
+      "id": "deploy_damage_1",
+      "event": "BATTLE_START",
+      "priority": 20,
+      "actions": [
+        {
+          "type": "deal_damage",
+          "coefficient": 0.2,
+          "hit_count": 1,
+          "target_cap": 1,
+          "can_crit": true,
+          "source": "deploy_1",
+          "tags": [
+            "deploy",
+            "physical",
+            "direct_damage",
+            "aoe"
+          ]
+        }
+      ]
+    }
+  ],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 400"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：不死怒火",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：恶灵护身",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/baron?lang=zh",
+      "updated_at": "2026-12-16T12:52:50.083Z"
+    }
+  ]
+}

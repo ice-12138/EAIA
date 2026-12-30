@@ -1,0 +1,400 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "VIERNA",
+    "name": "维尔娜",
+    "title": "黑女王",
+    "faction": "诅咒神教",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "维尔娜拥有大范围的终结机制，是一位非常优秀的群伤法师英雄。",
+    "base_stats": {
+      "atk": 4341.0,
+      "hp": 10497.0,
+      "def": 734.0,
+      "mres": 2598.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "维尔娜拥有大范围的终结机制，是一位非常优秀的群伤法师英雄。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10497.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4341.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 734.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2598.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成120%的伤害。无法受到攻速加成的影响。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "218801",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "死亡之握",
+        "type": "ultimate",
+        "description": "对范围内敌人造成900%的范围伤害，短暂延迟后立即杀死其中生命低于35%的敌人（斩杀效果对精英和boss无效）。",
+        "coefficient": 9.0,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "218803",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "骸骨之盾",
+        "type": "skill",
+        "description": "为范围内生命百分比最低的友方施加骨盾。每次击杀敌人，此技能冷却时间减少2秒，此效果最多使冷却时间降低至12秒。 关联效果：骨盾：提高15%物理减伤，每秒对附近敌人造成施加者20%攻击力的范围魔法伤害，对空中单位造成的伤害减半。",
+        "coefficient": 0.2,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321886,
+              "name": "骨盾",
+              "description": "提高15%物理减伤，每秒对附近敌人造成施加者20%攻击力的范围魔法伤害，对空中单位造成的伤害减半。"
+            }
+          ],
+          "client_skill_id": "218807",
+          "hit_count": 1,
+          "cooldown": 12.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "噬魂秘法",
+        "type": "passive",
+        "description": "每次击杀敌人后将其魂魄吸入法杖水晶，最多可收集12个魂魄，每个收集的魂魄提升3%攻击力。普攻范围内至少有2个敌人时，消耗1个魂魄并使普攻目标数+1。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "218805",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "旧日誓约",
+        "type": "passive",
+        "description": "英雄图鉴激活盲眼国王西拉斯后，【骨盾】每秒额外回复相当于施加者10%攻击的生命值。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "218890",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "旧日誓约",
+        "type": "bond",
+        "description": "英雄图鉴激活盲眼国王西拉斯后，骨盾每秒额外回复相当于施加者10%攻击的生命值。 关联效果：骨盾：提高10%物理减伤，每秒对附近敌人造成施加者10%攻击力的范围魔法伤害，对空中单位造成的伤害减半。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321882,
+              "name": "骨盾",
+              "description": "提高10%物理减伤，每秒对附近敌人造成施加者10%攻击力的范围魔法伤害，对空中单位造成的伤害减半。"
+            }
+          ],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普攻对目标附加亡者之吻。"
+      },
+      {
+        "level": 2,
+        "description": "附加亡者之吻时也会附加魔抗降低。"
+      },
+      {
+        "level": 3,
+        "description": "攻击+300"
+      },
+      {
+        "level": 4,
+        "description": "死亡之握每击杀一个拥有亡者之吻的敌人，对其周围的所有其他敌人造成120%的魔法伤害。"
+      },
+      {
+        "level": 5,
+        "description": "费用-2"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "诅咒神教"
+      ],
+      "tags": [
+        "可对空",
+        "持续伤害",
+        "群体魔法攻击"
+      ],
+      "cost": 20,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2188
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "死亡之握",
+      "kind": "ultimate",
+      "coefficient": 9.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "骸骨之盾",
+      "kind": "skill",
+      "coefficient": 0.2,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 12.0,
+      "initial_cooldown": 12.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：噬魂秘法、旧日誓约、旧日誓约",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：死亡之握、骸骨之盾",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/vierna?lang=zh",
+      "updated_at": "2026-12-23T11:35:59.248Z"
+    }
+  ]
+}

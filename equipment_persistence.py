@@ -35,6 +35,10 @@ def _field_value(field: object) -> float | None:
 def is_upgrade_of(previous: dict, current: dict, *, compare_set: bool = True) -> bool:
     if previous.get("profile") != current.get("profile"):
         return False
+    old_level = _field_value(previous.get("enhancement_level"))
+    new_level = _field_value(current.get("enhancement_level"))
+    if old_level is not None and new_level is not None and new_level < old_level:
+        return False
     keys = ("slot", "set_name") if compare_set else ("slot",)
     for key in keys:
         previous_value = normalize_set_name(previous.get(key)) if key == "set_name" else normalize_attribute(_text(previous.get(key)))
@@ -58,6 +62,8 @@ def is_upgrade_of(previous: dict, current: dict, *, compare_set: bool = True) ->
             return False
         old_value = _field_value(old)
         new_value = _field_value(new)
+        if old_value is None and new_value is None:
+            continue
         if old_value is None or new_value is None:
             return False
         if new_value != old_value and not (old_value == -1 and new_value != -1):

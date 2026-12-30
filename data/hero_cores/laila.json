@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "LAILA",
+    "name": "莱拉",
+    "title": "星穹先知",
+    "faction": "秘法会 / 炼狱爆破",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "莱拉主要通过召唤出的魔法裂隙来进行普攻、终结技和集火攻击的模仿攻击。在由索尔卡登斯或双生魔的炼狱集火阵容中，莱拉面对巨龙遗迹等单体BOSS时，可通过高攻击、高增伤与召唤模仿攻击，打出极高的单体爆发伤害。莱拉普攻附加的魔抗减益效果还能大幅提升炼狱集火阵容的整体输出上限。",
+    "base_stats": {
+      "atk": 4683.0,
+      "hp": 10822.0,
+      "def": 768.0,
+      "mres": 2357.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "莱拉主要通过召唤出的魔法裂隙来进行普攻、终结技和集火攻击的模仿攻击。在由索尔卡登斯或双生魔的炼狱集火阵容中，莱拉面对巨龙遗迹等单体BOSS时，可通过高攻击、高增伤与召唤模仿攻击，打出极高的单体爆发伤害。莱拉普攻附加的魔抗减益效果还能大幅提升炼狱集火阵容的整体输出上限。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10822.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4683.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 768.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2357.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230801",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "碎星陨落",
+        "type": "ultimate",
+        "description": "召唤陨石攻击范围内1个敌人，造成700%的伤害，并对敌人附加灼烧。 关联效果：灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存",
+        "coefficient": 7.0,
+        "target_cap": 1,
+        "duration": 3.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            }
+          ],
+          "client_skill_id": "230803",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "裂隙之力",
+        "type": "passive",
+        "description": "终结技开启时，自身在15秒内攻击提升35%。碎星陨落的陨石命中时，驱散目标1个有益状态。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230805",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "秘法汇聚",
+        "type": "passive",
+        "description": "自身和魔法裂隙对同一个敌人每造成15次伤害后使自身伤害提升15%，最多叠加3层。攻击不同敌人后加成降低1层。 关联效果：魔法裂隙：召唤者发动攻击时，魔法裂隙会对范围内1个敌人模仿一次相同的攻击。可以被模仿的攻击包括普攻、终结技和双生魔或派洛斯激活领主技时自身发射的集火攻击，模仿的普攻和集火攻击只造成一半伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323080,
+              "name": "魔法裂隙",
+              "description": "召唤者发动攻击时，魔法裂隙会对范围内1个敌人模仿一次相同的攻击。可以被模仿的攻击包括普攻、终结技和双生魔或派洛斯激活领主技时自身发射的集火攻击，模仿的普攻和集火攻击只造成一半伤害。"
+            }
+          ],
+          "client_skill_id": "230807",
+          "hit_count": 15
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "自身发动普攻时40%概率在自己身边产生一个魔法裂隙，最多存在2个自己产生的魔法裂隙。"
+      },
+      {
+        "level": 2,
+        "description": "自身发动普攻时40%概率在自己身边产生一个魔法裂隙，最多存在2个自己产生的魔法裂隙。普攻对敌人附加魔抗降低。"
+      },
+      {
+        "level": 3,
+        "description": "施放碎星陨落时，所有魔法裂隙的持续时间额外+8秒，每个魔法裂隙模仿的终结技可以对目标附加额外1种灼烧。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "秘法汇聚叠满后，莱拉终结技对护盾目标造成的伤害提升100%，且魔法裂隙模仿的普攻造成的伤害提升至自身普攻伤害的100%，且碎星陨落的陨石命中时附加眩晕。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会",
+        "炼狱爆破"
+      ],
+      "tags": [
+        "可对空",
+        "进攻驱散",
+        "队友增益",
+        "单体魔法攻击"
+      ],
+      "cost": 19,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2308
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "碎星陨落",
+      "kind": "ultimate",
+      "coefficient": 7.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 3.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：裂隙之力、秘法汇聚",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：碎星陨落",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/lyra?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.875Z"
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "TRUSK",
+    "name": "托尔斯克",
+    "title": "坚刺之堡",
+    "faction": "秘法会",
+    "role": "守护者",
+    "damage_type": "magic",
+    "mechanic_summary": "托尔斯克是一位可以造成群体魔法伤害，阻挡数高，为周围友方角色提供防御加成并吸引远程攻击的守护者角色。",
+    "base_stats": {
+      "atk": 3024.0,
+      "hp": 29033.0,
+      "def": 3932.0,
+      "mres": 921.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 1000.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "托尔斯克是一位可以造成群体魔法伤害，阻挡数高，为周围友方角色提供防御加成并吸引远程攻击的守护者角色。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 29033.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3024.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3932.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 921.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 9.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "对范围内1名敌人造成120%魔法伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "216301",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "雷鬃风暴",
+        "type": "ultimate",
+        "description": "对周围一圈范围内最多3名友方单位附加防御提升。自身持续引导，每2秒对范围内最多5名敌人造成180%的范围伤害，且每次受到敌人直接伤害会进行反击，造成1次300%的伤害。 关联效果：防御提升：防御增加30%，同类效果取最高",
+        "coefficient": 1.8,
+        "target_cap": 3,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100113,
+              "name": "防御提升",
+              "description": "防御增加30%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "216302",
+          "hit_count": 11,
+          "hit_interval": 2.0,
+          "rage_cost": 1000.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "尖刺囚徒",
+        "type": "passive",
+        "description": "终结技开启时，同时将周围一圈范围内1名自身未阻挡的目标拉拽至自身位置，终结技持续期间自身额外增加15%防御和1点阻挡值且会被远程敌人优先锁定为目标。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "216305",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "雷鳞",
+        "type": "passive",
+        "description": "每次释放终结技，自身永久增加15%防御，最多增加4次。达到4次时，阻挡值增加1点。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "216307",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "造成所有伤害基于防御。普通攻击有15%概率触发翻滚，对攻击范围内最多3名敌人造成120%的范围伤害同时附加击飞效果。"
+      },
+      {
+        "level": 2,
+        "description": "造成所有伤害基于防御。普通攻击有15%概率触发翻滚，对攻击范围内最多3名敌人造成140%的范围伤害同时附加击飞效果。"
+      },
+      {
+        "level": 3,
+        "description": "造成所有伤害基于防御。普通攻击有15%概率触发翻滚，对攻击范围内最多3名敌人造成140%的范围伤害同时附加击飞效果。自身生命在50%以下时，每受到4次伤害会回复自身最大生命5%生命。"
+      },
+      {
+        "level": 4,
+        "description": "生命低于50%时受到所有伤害降低30%，持续5秒，每40秒最多触发1次"
+      },
+      {
+        "level": 5,
+        "description": "防御+200"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会"
+      ],
+      "tags": [
+        "队友保护",
+        "高阻挡"
+      ],
+      "cost": 19,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2163
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "雷鬃风暴",
+      "kind": "ultimate",
+      "coefficient": 1.8,
+      "hit_count": 11,
+      "target_cap": 3,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": true,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "hit_interval": 2.0,
+      "resource": {
+        "name": "rage",
+        "cost": 1000.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 1000"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：尖刺囚徒、雷鳞",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：雷鬃风暴",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/trusk?lang=zh",
+      "updated_at": "2026-08-23T23:09:06.622Z"
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "BEELZEBUB",
+    "name": "别西卜",
+    "title": "腐蝇领主",
+    "faction": "诅咒神教",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "别西卜是一位兼具控制与队友增益的辅助角色，专为召唤流战术量身打造。她不仅能通过终结技召唤蝇群进行范围魔法输出，还能为友方提供激励效果，强化队伍的整体战斗力。别西卜的减速和牵引能力使她在控制召唤单位时表现出色，是召唤流阵容中不可或缺的力量倍增器。",
+    "base_stats": {
+      "atk": 2307.0,
+      "hp": 9284.0,
+      "def": 597.0,
+      "mres": 2820.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "别西卜是一位兼具控制与队友增益的辅助角色，专为召唤流战术量身打造。她不仅能通过终结技召唤蝇群进行范围魔法输出，还能为友方提供激励效果，强化队伍的整体战斗力。别西卜的减速和牵引能力使她在控制召唤单位时表现出色，是召唤流阵容中不可或缺的力量倍增器。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 9284.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2307.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 597.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2820.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 10,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "范围魔法攻击",
+        "type": "basic",
+        "description": "攻击5个敌方目标造成100%的范围伤害。普通攻击每施放5次，额外回复20点怒气。",
+        "coefficient": 1.0,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "224201",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "腐败飞蝇",
+        "type": "ultimate",
+        "description": "终结技持续期间对技能范围内诅咒阵营的友方附加受到范围伤害降低，并召唤蝇群。其中蝇群会释放引力漩涡，将周围最多10个敌人以2力度向中心牵引，并附加减速，持续5秒。 关联效果：受到范围伤害降低：受到范围伤害降低30%，同类效果取最高；蝇群：继承英雄100%属性，在英雄普攻范围内游走，普攻对5名敌人造成100%伤害。；减速：移动速度降低75%，同类效果取最高",
+        "coefficient": 1.0,
+        "target_cap": 10,
+        "duration": 22.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100143,
+              "name": "受到范围伤害降低",
+              "description": "受到范围伤害降低30%，同类效果取最高"
+            },
+            {
+              "id": 322420,
+              "name": "蝇群",
+              "description": "继承英雄100%属性，在英雄普攻范围内游走，普攻对5名敌人造成100%伤害。"
+            },
+            {
+              "id": 200035,
+              "name": "减速",
+              "description": "移动速度降低75%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "224203",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "死亡扩散",
+        "type": "skill",
+        "description": "终结技期间，英雄和蝇群每3秒释放1次死亡扩散，对至多10个目标造成150%的范围魔法伤害，并对目标附加魔法易伤。 关联效果：蝇群：继承英雄100%属性，在英雄普攻范围内游走，普攻对5名敌人造成100%伤害。；魔法易伤：受到魔法伤害增加10%，同类效果取最高",
+        "coefficient": 1.5,
+        "target_cap": 10,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322420,
+              "name": "蝇群",
+              "description": "继承英雄100%属性，在英雄普攻范围内游走，普攻对5名敌人造成100%伤害。"
+            },
+            {
+              "id": 200059,
+              "name": "魔法易伤",
+              "description": "受到魔法伤害增加10%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "224205",
+          "hit_count": 1,
+          "cooldown": 3.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_4",
+        "name": "黑暗威能",
+        "type": "passive",
+        "description": "终结技期间，自身技能范围的友方获得50%的激励。蝇群周围的友方召唤物获得30%的攻击间隔缩短效果。 关联效果：激励：增加施加者攻击一定比例的攻击力，施加者无法受到激励效果影响，且激励效果只能存在1个；蝇群：继承英雄100%属性，在英雄普攻范围内游走，普攻对5名敌人造成100%伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310005,
+              "name": "激励",
+              "description": "增加施加者攻击一定比例的攻击力，施加者无法受到激励效果影响，且激励效果只能存在1个"
+            },
+            {
+              "id": 322420,
+              "name": "蝇群",
+              "description": "继承英雄100%属性，在英雄普攻范围内游走，普攻对5名敌人造成100%伤害。"
+            }
+          ],
+          "client_skill_id": "224206",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "自身和蝇群造成伤害会对目标附加减速"
+      },
+      {
+        "level": 2,
+        "description": "自身和蝇群造成伤害会对目标附加减速。自身处在诅咒阵营小队时，自身普攻和释放死亡扩散时会以自身攻击力的50%回复攻击范围内1名诅咒阵营友方生命。"
+      },
+      {
+        "level": 3,
+        "description": "死亡扩散对目标附加的魔法易伤提高至20%"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "普攻造成伤害回复自身2%怒气"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "诅咒神教"
+      ],
+      "tags": [
+        "可对空",
+        "召唤",
+        "队友增益"
+      ],
+      "cost": 10,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 5,
+      "source_hero_id": 2242
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "范围魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "腐败飞蝇",
+      "kind": "ultimate",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": 10,
+      "duration": 22.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "死亡扩散",
+      "kind": "skill",
+      "coefficient": 1.5,
+      "hit_count": 1,
+      "target_cap": 10,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 3.0,
+      "initial_cooldown": 3.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：黑暗威能",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：腐败飞蝇、死亡扩散",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/beelzebub?lang=zh",
+      "updated_at": "2026-12-23T11:36:00.356Z"
+    }
+  ]
+}

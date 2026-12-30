@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import shutil
 import subprocess
@@ -61,14 +62,20 @@ def _run(command: Sequence[str], *, timeout: float = 30) -> subprocess.Completed
 
 
 def list_targets(hdc: str) -> list[str]:
-    result = _run((hdc, "list", "targets"))
+    result = _run((hdc, "list", "targets", "-v"))
     if result.returncode != 0:
         raise CaptureError(result.stderr.strip() or "HDC failed to list targets")
-    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    targets = []
+    for line in result.stdout.splitlines():
+        fields = line.split()
+        if len(fields) >= 3 and fields[1].upper() in {"USB", "TCP"} and fields[2].lower() == "connected":
+            targets.append(fields[0])
+    return targets
 
 
-def choose_target(hdc: str, serial: str | None = None) -> str:
-    targets = list_targets(hdc)
+def choose_target(hdc: str, serial: str | None = None, *, targets: list[str] | None = None) -> str:
+    if targets is None:
+        targets = list_targets(hdc)
     if serial:
         if serial not in targets:
             raise CaptureError(f"Target {serial!r} is not connected. Available: {', '.join(targets) or 'none'}")
@@ -78,22 +85,82 @@ def choose_target(hdc: str, serial: str | None = None) -> str:
     return targets[0]
 
 
-def capture_once(hdc: str, serial: str, output_dir: Path) -> Path:
+def capture_once(
+    hdc: str,
+    serial: str,
+    output_dir: Path,
+    *,
+    attempts: int = 4,
+    retry_delay: float = 0.6,
+    remote_path: str | None = None,
+    cleanup: bool = True,
+) -> Path:
     """Capture one device frame without changing desktop focus or input state."""
+    if attempts < 1:
+        raise ValueError("attempts must be at least 1")
+    if retry_delay < 0:
+        raise ValueError("retry_delay must be non-negative")
     output_dir.mkdir(parents=True, exist_ok=True)
     token = uuid.uuid4().hex
-    remote = f"/data/local/tmp/eaia_{token}.jpeg"
-    output = output_dir / f"screen_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')[:-3]}.jpeg"
+    remote = remote_path or f"/data/local/tmp/eaia_{token}.jpeg"
+    output = output_dir / f"screen_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}_{token[:8]}.jpeg"
+    last_error: Exception | None = None
     try:
-        snapshot = _run((hdc, "-t", serial, "shell", "snapshot_display", "-f", remote))
-        if snapshot.returncode != 0:
-            raise CaptureError(snapshot.stderr.strip() or snapshot.stdout.strip() or "HDC screenshot failed")
-        receive = _run((hdc, "-t", serial, "file", "recv", remote, str(output)))
-        if receive.returncode != 0 or not output.is_file() or output.stat().st_size == 0:
-            raise CaptureError(receive.stderr.strip() or receive.stdout.strip() or "HDC screenshot transfer failed")
-        return output
+        for attempt in range(1, attempts + 1):
+            try:
+                snapshot = _run((hdc, "-t", serial, "shell", "snapshot_display", "-f", remote))
+                if snapshot.returncode != 0:
+                    raise CaptureError(snapshot.stderr.strip() or snapshot.stdout.strip() or "HDC screenshot failed")
+                receive = _run((hdc, "-t", serial, "file", "recv", remote, str(output)))
+                if receive.returncode != 0 or not output.is_file() or output.stat().st_size == 0:
+                    raise CaptureError(
+                        receive.stderr.strip() or receive.stdout.strip() or "HDC screenshot transfer failed"
+                    )
+                return output
+            except (CaptureError, OSError, subprocess.SubprocessError) as error:
+                last_error = error
+                if output.exists():
+                    output.unlink(missing_ok=True)
+                if attempt < attempts:
+                    time.sleep(retry_delay)
+        assert last_error is not None
+        raise last_error
     finally:
-        _run((hdc, "-t", serial, "shell", "rm", remote), timeout=10)
+        if cleanup:
+            try:
+                _run((hdc, "-t", serial, "shell", "rm", remote), timeout=10)
+            except (OSError, subprocess.SubprocessError):
+                pass
+
+
+class ReusableCapture:
+    """Capture many frames through one stable remote file and clean up once."""
+
+    def __init__(self, hdc: str, serial: str, output_dir: Path):
+        self.hdc = hdc
+        self.serial = serial
+        self.output_dir = Path(output_dir)
+        digest = hashlib.sha1(f"{hdc}|{serial}".encode("utf-8")).hexdigest()[:12]
+        self.remote_path = f"/data/local/tmp/eaia_scan_{digest}.jpeg"
+        self.closed = False
+
+    def __call__(self) -> Path:
+        return capture_once(
+            self.hdc,
+            self.serial,
+            self.output_dir,
+            remote_path=self.remote_path,
+            cleanup=False,
+        )
+
+    def close(self) -> None:
+        if self.closed:
+            return
+        self.closed = True
+        try:
+            _run((self.hdc, "-t", self.serial, "shell", "rm", self.remote_path), timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            pass
 
 
 def capture_loop(hdc: str, serial: str, output_dir: Path, interval: float, count: int | None) -> list[Path]:

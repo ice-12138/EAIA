@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "VEYRATHIA",
+    "name": "薇拉希娅",
+    "title": "黑夜翼主",
+    "faction": "噩梦议会",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "薇拉希娅，曾为凡人佣兵队长，遭雇主舍弃后与至影之主缔约。她在与仲裁者的战斗中走向终末，至影之主履行契约将她复活为黑夜翼主。她游荡战场，汇聚战场上的幽影，其军团永不停止扩张。",
+    "base_stats": {
+      "atk": 3777.0,
+      "hp": 13626.0,
+      "def": 2407.0,
+      "mres": 604.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.4
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "薇拉希娅，曾为凡人佣兵队长，遭雇主舍弃后与至影之主缔约。她在与仲裁者的战斗中走向终末，至影之主履行契约将她复活为黑夜翼主。她游荡战场，汇聚战场上的幽影，其军团永不停止扩张。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 13626.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3777.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2407.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 604.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.4,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 8.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 17,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "对范围内1名敌人造成120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "235801",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "龙焰觉醒",
+        "type": "ultimate",
+        "description": "进入强化状态：伤害提升50%，普通攻击范围扩大且改为对攻击范围内最多5个目标造成1次550%的范围伤害，并附加减速及防御降低。强化状态持续20秒。 关联效果：减速：移动速度降低50%，同类效果取最高；防御降低：防御降低20%，同类效果取最高",
+        "coefficient": 5.5,
+        "target_cap": 5,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200034,
+              "name": "减速",
+              "description": "移动速度降低50%，同类效果取最高"
+            },
+            {
+              "id": 200051,
+              "name": "防御降低",
+              "description": "防御降低20%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "235803",
+          "hit_count": 1,
+          "rage_cost": 800.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "灾炎余烬",
+        "type": "passive",
+        "description": "终结技期间，每次普通攻击会对攻击范围内随机敌人造成3次140%的伤害。",
+        "coefficient": 1.4,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "235805",
+          "hit_count": 3
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "噩梦之力Ⅱ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升10%。\n每名阵营小队成员上阵时，依次增加所有场上阵营小队成员5%、10%、20%、35%的攻速（最高35%），但阵营小队成员受到的治疗效果降低20%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "235865",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普通攻击时，有25%概率对目标敌人投掷一根龙炎枪。"
+      },
+      {
+        "level": 2,
+        "description": "普通攻击时，有25%概率对目标敌人投掷一根龙炎枪。当攻击范围内只有1名敌人时，普通攻击、龙炎枪及终结技攻击造成的的伤害倍率提升100%。"
+      },
+      {
+        "level": 3,
+        "description": "当攻击范围内只有1名敌人时，普通攻击、龙炎枪及终结技攻击的伤害倍率提升25%。"
+      },
+      {
+        "level": 4,
+        "description": "暴击伤害+15%"
+      },
+      {
+        "level": 5,
+        "description": "龙炎枪及终结技攻击造成击杀时，回复自身2.5%怒气。"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "噩梦议会"
+      ],
+      "tags": [],
+      "cost": 17,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2358
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 8.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "龙焰觉醒",
+      "kind": "ultimate",
+      "coefficient": 5.5,
+      "hit_count": 1,
+      "target_cap": 5,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：灾炎余烬、噩梦之力Ⅱ",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：龙焰觉醒",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/veyrathia?lang=zh",
+      "updated_at": "2026-12-23T11:36:02.472Z"
+    }
+  ]
+}

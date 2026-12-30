@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "GRETCHEN",
+    "name": "葛蕾琴",
+    "title": "罪业审判官",
+    "faction": "混沌征服者 / 炼狱爆破",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "葛蕾琴是可以提升团队爆发输出能力的对单输出战士，拥有较远攻击距离、伤害降低、进攻驱散效果。能为自身与队友提供怒气恢复及暴伤提升增益。在巨龙遗迹深渊I这类团队频繁受伤的环境中，或配合混沌阵营的生命扣除机制的队友组队时，会有更好的输出表现。",
+    "base_stats": {
+      "atk": 5195.0,
+      "hp": 17251.0,
+      "def": 2906.0,
+      "mres": 751.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "葛蕾琴是可以提升团队爆发输出能力的对单输出战士，拥有较远攻击距离、伤害降低、进攻驱散效果。能为自身与队友提供怒气恢复及暴伤提升增益。在巨龙遗迹深渊I这类团队频繁受伤的环境中，或配合混沌阵营的生命扣除机制的队友组队时，会有更好的输出表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 17251.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5195.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2906.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 751.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 8.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230601",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "殉道仪礼",
+        "type": "ultimate",
+        "description": "攻击提升50%，生命高于30%时每秒受到当前生命值10%的生命扣除，期间免疫减益状态。普攻改为造成二连击并附加灼烧，若攻击不同目标则使自身攻击间隔降低20%，持续5秒。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。；灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存",
+        "coefficient": 0.2,
+        "target_cap": 1,
+        "duration": 25.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            },
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            }
+          ],
+          "client_skill_id": "230603",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "破律真视",
+        "type": "passive",
+        "description": "终结技期间对自己和焦痕战旗范围内最近的3名己方非医师守护者英雄附加效果：怒气恢复。若开启技能时焦痕战旗能量叠满，额外附加效果：暴伤提升。 关联效果：焦痕战旗：被插下时，每当终结技范围内的己方英雄受到4次伤害，都会给战旗附加1层能量，最多5层。英雄施放终结技时吸收战旗的所有能量，每吸收1层能量就对普攻范围内随机敌人造成1次180%的伤害并驱散一个增益状态。；怒气恢复：每秒怒气恢复1.5%，同类效果取最高；暴伤提升：暴击伤害增加60%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323060,
+              "name": "焦痕战旗",
+              "description": "被插下时，每当终结技范围内的己方英雄受到4次伤害，都会给战旗附加1层能量，最多5层。英雄施放终结技时吸收战旗的所有能量，每吸收1层能量就对普攻范围内随机敌人造成1次180%的伤害并驱散一个增益状态。"
+            },
+            {
+              "id": 100256,
+              "name": "怒气恢复",
+              "description": "每秒怒气恢复1.5%，同类效果取最高"
+            },
+            {
+              "id": 100135,
+              "name": "暴伤提升",
+              "description": "暴击伤害增加60%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "230605",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "余烬不息",
+        "type": "passive",
+        "description": "对携带灼烧的敌人造成伤害提升20%。每拥有1层焦痕战旗能量就使普攻的最终伤害提升10%。终结技期间，此效果的焦痕战旗能量层数按开启技能时的层数计算。 关联效果：焦痕战旗：被插下时，每当终结技范围内的己方英雄受到4次伤害，都会给战旗附加1层能量，最多5层。英雄施放终结技时吸收战旗的所有能量，每吸收1层能量就对普攻范围内随机敌人造成1次180%的伤害并驱散一个增益状态。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323060,
+              "name": "焦痕战旗",
+              "description": "被插下时，每当终结技范围内的己方英雄受到4次伤害，都会给战旗附加1层能量，最多5层。英雄施放终结技时吸收战旗的所有能量，每吸收1层能量就对普攻范围内随机敌人造成1次180%的伤害并驱散一个增益状态。"
+            }
+          ],
+          "client_skill_id": "230607",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230698",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "上阵时插下焦痕战旗，终结技施放时拔起焦痕战旗，结束时再次插下。"
+      },
+      {
+        "level": 2,
+        "description": "上阵时插下焦痕战旗，终结技施放时拔起焦痕战旗，结束时再次插下。持续对终结技范围内1个敌人附加伤害降低。"
+      },
+      {
+        "level": 3,
+        "description": "如果拥有满层焦痕战旗能量，开启终结技时自身额外提升30%穿透，持续到下一次开启终结技，且下一次插下焦痕战旗时立即获得2层能量。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "终结技期间每次普攻后额外降低攻击间隔6%，最多降低30%，持续到终结技结束。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者",
+        "炼狱爆破"
+      ],
+      "tags": [
+        "无视防御",
+        "进攻驱散",
+        "队友增益",
+        "单体物理攻击"
+      ],
+      "cost": 18,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2306
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 8.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "殉道仪礼",
+      "kind": "ultimate",
+      "coefficient": 0.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 25.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：破律真视、余烬不息、伤害提升：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：殉道仪礼",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/gretchen?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.868Z"
+    }
+  ]
+}

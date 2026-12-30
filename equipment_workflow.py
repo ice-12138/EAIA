@@ -60,10 +60,26 @@ class HdcController:
         self.hdc = hdc
         self.serial = serial
 
-    def _input(self, *args: str) -> None:
-        result = _run((self.hdc, "-t", self.serial, "shell", "uitest", "uiInput", *args), timeout=15)
-        if result.returncode != 0:
-            raise WorkflowError(result.stderr.strip() or result.stdout.strip() or "HDC input failed")
+    def _input(self, *args: str, attempts: int = 4, retry_delay: float = 0.35) -> None:
+        if attempts < 1:
+            raise ValueError("attempts must be at least 1")
+        if retry_delay < 0:
+            raise ValueError("retry_delay must be non-negative")
+        last_error: WorkflowError | None = None
+        for attempt in range(1, attempts + 1):
+            try:
+                result = _run((self.hdc, "-t", self.serial, "shell", "uitest", "uiInput", *args), timeout=15)
+                if result.returncode == 0:
+                    return
+                last_error = WorkflowError(
+                    result.stderr.strip() or result.stdout.strip() or "HDC input failed"
+                )
+            except (OSError, subprocess.SubprocessError) as error:
+                last_error = WorkflowError(str(error) or "HDC input failed")
+            if attempt < attempts:
+                time.sleep(retry_delay)
+        assert last_error is not None
+        raise last_error
 
     def click(self, x: int, y: int) -> None:
         self._input("click", str(x), str(y))
@@ -113,19 +129,35 @@ class TesseractOcr:
 class PaddleOcrV5Mobile:
     """PP-OCRv5 Mobile adapter for PaddleOCR 3.x."""
 
-    def __init__(self, cache_dir: Path = Path(".paddle_home"), languages: str = "ch"):
+    def __init__(
+        self,
+        cache_dir: Path = Path(".paddle_home"),
+        languages: str = "ch",
+        *,
+        recycle_every_calls: int = 0,
+    ):
+        if recycle_every_calls < 0:
+            raise ValueError("recycle_every_calls must be non-negative")
         cache_dir = cache_dir.resolve()
         cache_dir.mkdir(parents=True, exist_ok=True)
         # Paddle's legacy dataset cache follows USERPROFILE on Windows.
         os.environ["USERPROFILE"] = str(cache_dir)
         os.environ["HOME"] = str(cache_dir)
+        self.languages = languages
+        self.recycle_every_calls = int(recycle_every_calls)
+        self._predict_calls = 0
+        self.reset_count = 0
+        self.pipeline = None
+        self._initialize_pipeline()
+
+    def _initialize_pipeline(self) -> None:
         try:
             from paddleocr import PaddleOCR
         except ImportError as exc:
             raise WorkflowError("PaddleOCR is not installed in the EAIA environment.") from exc
         try:
             self.pipeline = PaddleOCR(
-                lang=languages,
+                lang=self.languages,
                 ocr_version="PP-OCRv5",
                 text_detection_model_name="PP-OCRv5_mobile_det",
                 text_recognition_model_name="PP-OCRv5_mobile_rec",
@@ -139,6 +171,20 @@ class PaddleOcrV5Mobile:
             )
         except Exception as exc:
             raise WorkflowError(f"Unable to initialize PP-OCRv5 Mobile: {exc}") from exc
+
+    def _reset_pipeline(self) -> None:
+        import gc
+
+        old_pipeline = self.pipeline
+        self.pipeline = None
+        try:
+            self._initialize_pipeline()
+        except Exception:
+            self.pipeline = old_pipeline
+            raise
+        old_pipeline = None
+        self.reset_count = getattr(self, "reset_count", 0) + 1
+        gc.collect()
 
     @staticmethod
     def _result_data(result: object) -> dict:
@@ -155,22 +201,65 @@ class PaddleOcrV5Mobile:
         return self.recognize_many([image_path])[0]
 
     def recognize_many(self, image_paths: Sequence[Path]) -> list[OcrResult]:
+        return self._predict([str(path) for path in image_paths])
+
+    def recognize_images(self, images: Sequence[Image.Image]) -> list[OcrResult]:
+        import numpy as np
+
+        return self._predict([np.asarray(image.convert("RGB"))[:, :, ::-1].copy() for image in images])
+
+    def _maybe_recycle_pipeline(self) -> None:
+        recycle_every = int(getattr(self, "recycle_every_calls", 0) or 0)
+        if recycle_every <= 0:
+            return
+        calls = int(getattr(self, "_predict_calls", 0))
+        if calls < recycle_every:
+            return
         try:
-            predictions = self.pipeline.predict([str(path) for path in image_paths])
-            results: list[OcrResult] = []
-            for prediction in predictions:
-                data = self._result_data(prediction)
-                texts = [str(value) for value in data.get("rec_texts", [])]
-                scores = [float(value) for value in data.get("rec_scores", [])]
-                confidence = sum(scores) / len(scores) if scores else None
-                results.append(OcrResult("\n".join(texts), confidence))
-            if len(results) != len(image_paths):
-                raise WorkflowError(
-                    f"PaddleOCR returned {len(results)} results for {len(image_paths)} images"
-                )
-            return results
-        except Exception as exc:
-            raise WorkflowError(f"PP-OCRv5 Mobile inference failed: {exc}") from exc
+            self._reset_pipeline()
+        except Exception:
+            self._predict_calls = 0
+            return
+        self._predict_calls = 0
+
+    def _predict(self, inputs: Sequence) -> list[OcrResult]:
+        if not inputs:
+            return []
+        self._maybe_recycle_pipeline()
+        last_error: Exception | None = None
+        for attempt in range(2):
+            try:
+                predictions = self.pipeline.predict(list(inputs))
+                results: list[OcrResult] = []
+                for prediction in predictions:
+                    data = self._result_data(prediction)
+                    if isinstance(data.get("res"), dict):
+                        data = data["res"]
+                    texts = [str(value) for value in data.get("rec_texts", [])]
+                    scores = [float(value) for value in data.get("rec_scores", [])]
+                    confidence = sum(scores) / len(scores) if scores else None
+                    results.append(OcrResult("\n".join(texts), confidence))
+                if len(results) != len(inputs):
+                    raise WorkflowError(
+                        f"PaddleOCR returned {len(results)} results for {len(inputs)} images"
+                    )
+                self._predict_calls = int(getattr(self, "_predict_calls", 0)) + 1
+                return results
+            except Exception as exc:
+                last_error = exc
+                if attempt == 0:
+                    try:
+                        self._reset_pipeline()
+                    except Exception as reset_error:
+                        # Keep the previous pipeline available for one final
+                        # attempt. A transient native reset failure should not
+                        # discard a pipeline that can still serve this request.
+                        last_error = WorkflowError(
+                            f"{exc}; reinitialization failed: {reset_error}"
+                        )
+                    else:
+                        self._predict_calls = 0
+        raise WorkflowError(f"PP-OCRv5 Mobile inference failed after retry: {last_error}") from last_error
 
 
 class EquipmentWorkflow:
@@ -261,7 +350,6 @@ class EquipmentWorkflow:
     def recognize_captured_item(self, captured: dict) -> dict:
         """Run OCR and persistence for a screenshot captured by the producer."""
         final_path = captured["final_path"]
-        final_image = Image.open(final_path).convert("RGB")
         row = captured["row"]
         column = captured["column"]
         stem = captured["stem"]
@@ -269,6 +357,8 @@ class EquipmentWorkflow:
         crop_path = None
         result = OcrResult("")
         if self.enable_coarse_ocr:
+            with Image.open(final_path) as image:
+                final_image = image.convert("RGB")
             crop_path = self._save_ocr_crop(final_image, stem)
             result = self.ocr.recognize(crop_path)
         if baseline_result is not None and self._normalize_text(baseline_result.text) == self._normalize_text(result.text):
@@ -288,9 +378,14 @@ class EquipmentWorkflow:
             record["fine_detail"] = self.fine_recognizer.recognize(final_path, stem)
             if self.persistence is not None:
                 self.persistence(record["fine_detail"], final_path)
+        if not getattr(self, "defer_result_log", False):
+            self.write_result_log(record)
+        return record
+
+    def write_result_log(self, record: dict) -> None:
+        self.output_dir.mkdir(parents=True, exist_ok=True)
         with (self.output_dir / "ocr_results.jsonl").open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(record, ensure_ascii=False) + "\n")
-        return record
 
     def process_item(self, row: int, column: int, x: int, y: int, allow_unchanged: bool = False) -> dict:
         captured = self.capture_item(row, column, x, y, allow_unchanged)
@@ -354,18 +449,38 @@ class EquipmentScanner:
         self.progress_callback = progress_callback
         self._progress_completed = 0
 
+    def close(self) -> None:
+        """Release any per-scan capture resource held by the scanner."""
+        session = getattr(self, "capture_session", None)
+        closer = getattr(session, "close", None)
+        if callable(closer):
+            closer()
+
     def _report_progress(self, **values: object) -> None:
         if self.progress_callback is not None:
             self.progress_callback({"equipment_count": self.equipment_count, **values})
 
-    def _report_record(self, record: dict) -> None:
+    def _commit_record(
+        self,
+        record: dict,
+        record_callback: Callable[[dict, dict | None], None] | None = None,
+        persisted_result: dict | None = None,
+    ) -> None:
         self._progress_completed += 1
+        if record_callback is not None:
+            # Commit the resumable cursor before progress callbacks run. A
+            # progress callback may cancel the scan; advancing the checkpoint
+            # first prevents the just-persisted item from being scanned twice.
+            record_callback(record, persisted_result)
         self._report_progress(
             status="scanning",
             completed=self._progress_completed,
             row=record.get("row"),
             column=record.get("column"),
         )
+
+    def _report_record(self, record: dict) -> None:
+        self._commit_record(record)
 
     @staticmethod
     def _parse_equipment_count(text: str) -> int:
@@ -489,17 +604,17 @@ class EquipmentScanner:
         half_width = self.grid.slot_width // 2
         half_height = self.grid.slot_height // 2
         top = y - half_height
-        left = x - half_width
-        gold_pixels = 0
-        for yy in range(top, min(top + 8, image.height)):
-            for xx in range(left, min(left + self.grid.slot_width, image.width)):
+        left = max(0, x - half_width + 22)
+        right = min(image.width, x + half_width - 35)
+        for yy in range(max(0, top - 14), min(top + 5, image.height)):
+            gold_pixels = 0
+            for xx in range(left, right):
                 red, green, blue = image.getpixel((xx, yy))
-                if red > 160 and green > 120 and blue < 130:
+                if red > 205 and green > 165 and red >= green and red - blue > 28:
                     gold_pixels += 1
-        # A few golden pixels can be part of the equipment artwork itself.
-        # The selected-state strip spans most of the tile width, so require a
-        # substantially larger contiguous-area signal before reusing a frame.
-        return gold_pixels >= 200
+            if right > left and gold_pixels >= (right - left) * 0.7:
+                return True
+        return False
 
     def _normalize_occupied_rows(
         self, occupied_by_row: dict[int, list[int]]
@@ -529,7 +644,13 @@ class EquipmentScanner:
                 occupied_by_row[row] = all_columns.copy()
         return occupied_by_row
 
-    def _process_rows(self, logical_start: int, screen_rows: Sequence[int], initial_column: int = 1) -> tuple[list[dict], bool]:
+    def _process_rows(
+        self,
+        logical_start: int,
+        screen_rows: Sequence[int],
+        initial_column: int = 1,
+        record_callback: Callable[[dict, dict | None], None] | None = None,
+    ) -> tuple[list[dict], bool]:
         records = []
         reached_empty_row = False
         calibration: dict = {}
@@ -582,7 +703,7 @@ class EquipmentScanner:
                             logical_row, column, x, y, allow_unchanged=allow_unchanged,
                         )
                         records.append(record)
-                        self._report_record(record)
+                        self._commit_record(record, record_callback)
                         continue
                     captured = self.workflow.capture_item(
                         logical_row, column, x, y, allow_unchanged=allow_unchanged,
@@ -592,12 +713,12 @@ class EquipmentScanner:
                     if len(pending) >= 3:
                         record = pending.pop(0).result()
                         records.append(record)
-                        self._report_record(record)
+                        self._commit_record(record, record_callback)
         finally:
             for future in pending:
                 record = future.result()
                 records.append(record)
-                self._report_record(record)
+                self._commit_record(record, record_callback)
             if executor is not None:
                 executor.shutdown(wait=True)
         return records, reached_empty_row
@@ -643,6 +764,7 @@ class EquipmentScanner:
         else:
             raise ValueError("end row and column are required; enter the last equipment position")
         self.equipment_count = equipment_count
+        self._progress_completed = 0
         if resume_row == 1 and resume_column == 0:
             screen_start, logical_start, first_column, skipped = 0, 1, 1, 0
         else:
@@ -664,10 +786,13 @@ class EquipmentScanner:
                 self.swipe(self.grid.swipe_start, self.grid.swipe_end, self.grid.swipe_velocity)
                 # The equipment count, rather than a background-sensitive
                 # bottom-of-list heuristic, determines the exact swipe count.
-                self._list_changed_after_swipe(before)
+                if not self._list_changed_after_swipe(before):
+                    raise WorkflowError(f"Equipment grid did not move after swiping at row {logical_start}")
                 logical_start += self.grid.visible_rows - self.grid.overlap_rows
                 new_records, _ = self._process_rows(logical_start, range(self.grid.overlap_rows, self.grid.visible_rows))
                 records.extend(new_records)
+            if len(records) != remaining_count:
+                raise WorkflowError(f"Scanned {len(records)} of {remaining_count} requested equipment positions")
             return records
         if reached_empty_row:
             return records
@@ -683,6 +808,230 @@ class EquipmentScanner:
             records.extend(new_records)
             if reached_empty_row:
                 break
+        return records
+
+
+    def _checkpoint_grid_signature(self, image: Image.Image) -> list[int]:
+        return _small_gray(self._grid_snapshot(image), (32, 16))
+
+    @staticmethod
+    def _checkpoint_signature_difference(first: Sequence[int], second: Sequence[int]) -> float:
+        if not first or not second or len(first) != len(second):
+            return float("inf")
+        return sum(abs(a - b) for a, b in zip(first, second)) / len(first)
+
+    def _selected_screen_row_for_column(self, image: Image.Image, column: int) -> int | None:
+        """Locate the gold selection frame for a column, tolerating small scroll offsets."""
+        if column < 1 or column > self.grid.columns:
+            return None
+        x = self.grid.x_centers[column - 1]
+        half_width = self.grid.slot_width // 2
+        half_height = self.grid.slot_height // 2
+        left = max(0, x - half_width + 22)
+        right = min(image.width, x + half_width - 35)
+        width = right - left
+        if width <= 0:
+            return None
+        best_score = 0
+        best_row = None
+        for row, y in enumerate(self.grid.y_centers):
+            expected_top = y - half_height
+            local_best = 0
+            for yy in range(max(0, expected_top - 22), min(image.height, expected_top + 23)):
+                gold_pixels = 0
+                for xx in range(left, right):
+                    red, green, blue = image.getpixel((xx, yy))
+                    if red > 205 and green > 165 and red >= green and red - blue > 28:
+                        gold_pixels += 1
+                local_best = max(local_best, gold_pixels)
+            if local_best >= width * 0.7 and local_best > best_score:
+                best_score = local_best
+                best_row = row
+        return best_row
+
+    def _resolve_pending_checkpoint_scroll(self, checkpoint) -> None:
+        """Determine whether an interrupted swipe already advanced the list."""
+        if not checkpoint.swipe_pending:
+            return
+        current_path = self.workflow.capture()
+        with Image.open(current_path) as source:
+            image = source.convert("RGB")
+        moved = None
+        detected = None
+        previous_selected_row = checkpoint.last_selected_screen_row
+        if checkpoint.last_selected_column is not None and checkpoint.last_selected_screen_row is not None:
+            detected = self._selected_screen_row_for_column(image, int(checkpoint.last_selected_column))
+            if detected == int(checkpoint.last_selected_screen_row) - 1:
+                moved = True
+            elif detected == int(checkpoint.last_selected_screen_row):
+                moved = False
+            elif detected is not None:
+                raise WorkflowError(
+                    f"Unexpected inventory scroll: selected row moved from "
+                    f"{checkpoint.last_selected_screen_row} to {detected}"
+                )
+        if moved is None:
+            if checkpoint.grid_signature:
+                current_signature = self._checkpoint_grid_signature(image)
+                moved = self._checkpoint_signature_difference(
+                    checkpoint.grid_signature, current_signature
+                ) >= 3.0
+            else:
+                moved = False
+        if moved:
+            checkpoint.screen_top_row += 1
+            if detected is not None:
+                checkpoint.last_selected_screen_row = detected
+            elif previous_selected_row is not None and int(previous_selected_row) > 0:
+                checkpoint.last_selected_screen_row = int(previous_selected_row) - 1
+            else:
+                checkpoint.last_selected_screen_row = None
+        checkpoint.swipe_pending = False
+        checkpoint.grid_signature = None
+        checkpoint.save()
+
+    def _verify_checkpoint_view_alignment(self, checkpoint) -> None:
+        """Refuse to resume if the phone's inventory was moved between runs."""
+        if (
+            checkpoint.swipe_pending
+            or checkpoint.last_selected_column is None
+            or checkpoint.last_selected_screen_row is None
+        ):
+            return
+        current_path = self.workflow.capture()
+        with Image.open(current_path) as source:
+            image = source.convert("RGB")
+        detected = self._selected_screen_row_for_column(
+            image, int(checkpoint.last_selected_column)
+        )
+        expected_rows = {int(checkpoint.last_selected_screen_row)}
+        if checkpoint.next_row is not None and checkpoint.next_column is not None:
+            # A failed click may leave the newly selected item highlighted even
+            # though its OCR/persistence never completed, so either the last
+            # committed row or the pending cursor row is a valid selection.
+            pending_screen_row = int(checkpoint.next_row) - int(checkpoint.screen_top_row)
+            if 0 <= pending_screen_row < self.grid.visible_rows:
+                expected_rows.add(pending_screen_row)
+        if detected is not None and detected not in expected_rows:
+            raise WorkflowError(
+                f"Phone inventory view moved while the scan was paused: selected row "
+                f"{detected}, expected one of {sorted(expected_rows)}"
+            )
+
+    def _checkpoint_scroll(self, checkpoint) -> None:
+        before_path = self.workflow.capture()
+        with Image.open(before_path) as source:
+            before = source.convert("RGB")
+        checkpoint.mark_scroll_pending(self._checkpoint_grid_signature(before))
+        self.swipe(self.grid.swipe_start, self.grid.swipe_end, self.grid.swipe_velocity)
+        if not self._list_changed_after_swipe(before):
+            # Keep swipe_pending set. A retry can inspect the selection frame to
+            # discover whether the swipe actually completed after the capture.
+            raise WorkflowError(
+                f"Equipment grid did not move after swiping at row {checkpoint.next_row}"
+            )
+        checkpoint.finish_scroll()
+
+    def scan_with_checkpoint(self, checkpoint) -> list[dict]:
+        """Scan from a durable checkpoint, committing cursor state after every item."""
+        if int(checkpoint.columns) != self.grid.columns:
+            raise ValueError(
+                f"checkpoint column count {checkpoint.columns} does not match grid {self.grid.columns}"
+            )
+        if int(checkpoint.visible_rows) != self.grid.visible_rows:
+            raise ValueError(
+                f"checkpoint visible row count {checkpoint.visible_rows} does not match grid "
+                f"{self.grid.visible_rows}"
+            )
+        checkpoint.validate()
+        total_count = (checkpoint.end_row - 1) * self.grid.columns + checkpoint.end_column
+        self.equipment_count = total_count
+        self._progress_completed = int(checkpoint.completed)
+        if checkpoint.is_complete:
+            return []
+        self._report_progress(
+            status="scanning",
+            completed=self._progress_completed,
+            row=None,
+            column=None,
+            remaining_count=max(0, checkpoint.session_total - self._progress_completed),
+        )
+        self._resolve_pending_checkpoint_scroll(checkpoint)
+        self._verify_checkpoint_view_alignment(checkpoint)
+        records: list[dict] = []
+
+        def on_record(record: dict, persisted_result: dict | None) -> None:
+            row = int(record["row"])
+            column = int(record["column"])
+            expected = (checkpoint.next_row, checkpoint.next_column)
+            if expected != (row, column):
+                raise WorkflowError(
+                    f"Checkpoint cursor mismatch: expected row={expected[0]}, "
+                    f"column={expected[1]}, got row={row}, column={column}"
+                )
+            row_last_column = checkpoint.end_column if row == checkpoint.end_row else self.grid.columns
+            if column < row_last_column:
+                next_row, next_column = row, column + 1
+            elif row < checkpoint.end_row:
+                next_row, next_column = row + 1, 1
+            else:
+                next_row, next_column = None, None
+            status = "completed" if next_row is None else "running"
+            fine_detail = record.get("fine_detail")
+            persisted_item_id = (
+                persisted_result.get("item_id")
+                if isinstance(persisted_result, dict)
+                else (fine_detail or {}).get("item_id") if isinstance(fine_detail, dict) else None
+            )
+            checkpoint.commit_record(
+                next_row=next_row,
+                next_column=next_column,
+                completed=int(self._progress_completed),
+                item_id=persisted_item_id,
+                last_selected_screen_row=row - int(checkpoint.screen_top_row),
+                last_selected_column=column,
+                status=status,
+            )
+
+        while not checkpoint.is_complete:
+            next_row = int(checkpoint.next_row)
+            next_column = int(checkpoint.next_column)
+            visible_start = int(checkpoint.screen_top_row)
+            visible_end = visible_start + self.grid.visible_rows - 1
+            if next_row < visible_start:
+                raise WorkflowError(
+                    f"Checkpoint row {next_row} is above the visible inventory window "
+                    f"({visible_start}-{visible_end}); the phone view was moved"
+                )
+            if next_row > visible_end:
+                self._checkpoint_scroll(checkpoint)
+                continue
+
+            screen_row = next_row - visible_start
+            last_visible_row = min(self.grid.visible_rows - 1, checkpoint.end_row - visible_start)
+            if screen_row > last_visible_row:
+                raise WorkflowError(f"Checkpoint row {next_row} is outside the visible inventory window")
+            row_last_column = checkpoint.end_column if next_row == checkpoint.end_row else self.grid.columns
+            if next_column < 1 or next_column > row_last_column:
+                raise WorkflowError(
+                    f"Checkpoint column {next_column} is invalid for row {next_row} (last {row_last_column})"
+                )
+            screen_rows = range(screen_row, last_visible_row + 1)
+            new_records, _ = self._process_rows(
+                visible_start,
+                screen_rows,
+                next_column,
+                record_callback=on_record,
+            )
+            if not new_records:
+                raise WorkflowError(
+                    f"Checkpoint scan produced no records at row={next_row}, column={next_column}"
+                )
+            records.extend(new_records)
+
+        if checkpoint.status != "completed":
+            checkpoint.status = "completed"
+            checkpoint.save()
         return records
 
 

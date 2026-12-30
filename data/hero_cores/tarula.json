@@ -1,0 +1,387 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "TARULA",
+    "name": "塔露拉",
+    "title": "碧蓝仙灵",
+    "faction": "贯星之箭",
+    "role": "医师",
+    "damage_type": "magic",
+    "mechanic_summary": "塔露拉是泛用性较强的医师，主要依靠向友方英雄发射蝴蝶进行持续治疗。蝴蝶还可以使友方英雄获得物理减伤与魔法减伤，并持续恢复怒气。得益于塔露拉的终结技开启与结束时驱散友方英雄负面效果的能力，在泰坦废墟中面对塞姆拉的剧毒吐息时有着表现优异。",
+    "base_stats": {
+      "atk": 4649.0,
+      "hp": 11095.0,
+      "def": 819.0,
+      "mres": 2289.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "healing",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 800.0,
+      "auto_per_second": 15.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "塔露拉是泛用性较强的医师，主要依靠向友方英雄发射蝴蝶进行持续治疗。蝴蝶还可以使友方英雄获得物理减伤与魔法减伤，并持续恢复怒气。得益于塔露拉的终结技开启与结束时驱散友方英雄负面效果的能力，在泰坦废墟中面对塞姆拉的剧毒吐息时有着表现优异。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11095.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4649.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 819.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2289.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 15.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "单体治疗",
+        "type": "basic",
+        "description": "对范围内的1个友方单位发射1只蝴蝶。英雄未携带蝴蝶簇拥时改为持续强化一个携带蝴蝶环绕的友方，使蝴蝶环绕的治疗倍率提高50%，同时每2秒对自身施加1次基于攻击的治疗。 关联效果：蝴蝶簇拥：每2秒根据携带者最大生命值和施加者攻击力恢复生命，恢复量和层数成正比。每层提高10%的伤害减免。不可被驱散。；蝴蝶环绕：每2秒根据携带者最大生命值和施加者攻击力恢复生命，持续至少8秒。塔露拉终结技持续期间，触发间隔降低至1秒。8秒后若携带者生命为100%，蝴蝶飞到周围1圈内的其他不满血的友方或施加者身边。携带者无法获得更多蝴蝶。不可被驱散。；基于攻击的治疗：根据目标最大生命值和自身攻击恢复生命",
+        "coefficient": 0.1,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322881,
+              "name": "蝴蝶簇拥",
+              "description": "每2秒根据携带者最大生命值和施加者攻击力恢复生命，恢复量和层数成正比。每层提高10%的伤害减免。不可被驱散。"
+            },
+            {
+              "id": 322880,
+              "name": "蝴蝶环绕",
+              "description": "每2秒根据携带者最大生命值和施加者攻击力恢复生命，持续至少8秒。塔露拉终结技持续期间，触发间隔降低至1秒。8秒后若携带者生命为100%，蝴蝶飞到周围1圈内的其他不满血的友方或施加者身边。携带者无法获得更多蝴蝶。不可被驱散。"
+            },
+            {
+              "id": 310001,
+              "name": "基于攻击的治疗",
+              "description": "根据目标最大生命值和自身攻击恢复生命"
+            }
+          ],
+          "client_skill_id": "228801",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "仙灵之仪",
+        "type": "ultimate",
+        "description": "引导一个仪式，立即持续对范围内最多3个友方发射蝴蝶，仪式期间所有蝴蝶环绕的治疗、回怒、驱散和减伤效果改为对携带蝴蝶环绕的单位周围一圈的所有友方生效且期间蝴蝶不会离开所在的友方。 关联效果：蝴蝶环绕：每2秒根据携带者最大生命值和施加者攻击力恢复生命，持续至少8秒。塔露拉终结技持续期间，触发间隔降低至1秒。8秒后若携带者生命为100%，蝴蝶飞到周围1圈内的其他不满血的友方或施加者身边。携带者无法获得更多蝴蝶。不可被驱散。",
+        "coefficient": null,
+        "target_cap": 3,
+        "duration": 15.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322880,
+              "name": "蝴蝶环绕",
+              "description": "每2秒根据携带者最大生命值和施加者攻击力恢复生命，持续至少8秒。塔露拉终结技持续期间，触发间隔降低至1秒。8秒后若携带者生命为100%，蝴蝶飞到周围1圈内的其他不满血的友方或施加者身边。携带者无法获得更多蝴蝶。不可被驱散。"
+            }
+          ],
+          "client_skill_id": "228803",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "轻柔蝶翼",
+        "type": "passive",
+        "description": "蝴蝶环绕和蝴蝶簇拥每2秒有100%概率驱散携带者1个有害状态。 关联效果：蝴蝶环绕：每2秒根据携带者最大生命值和施加者攻击力恢复生命，持续至少8秒。塔露拉终结技持续期间，触发间隔降低至1秒。8秒后若携带者生命为100%，蝴蝶飞到周围1圈内的其他不满血的友方或施加者身边。携带者无法获得更多蝴蝶。不可被驱散。；蝴蝶簇拥：每2秒根据携带者最大生命值和施加者攻击力恢复生命，恢复量和层数成正比。每层提高10%的伤害减免。不可被驱散。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322880,
+              "name": "蝴蝶环绕",
+              "description": "每2秒根据携带者最大生命值和施加者攻击力恢复生命，持续至少8秒。塔露拉终结技持续期间，触发间隔降低至1秒。8秒后若携带者生命为100%，蝴蝶飞到周围1圈内的其他不满血的友方或施加者身边。携带者无法获得更多蝴蝶。不可被驱散。"
+            },
+            {
+              "id": 322881,
+              "name": "蝴蝶簇拥",
+              "description": "每2秒根据携带者最大生命值和施加者攻击力恢复生命，恢复量和层数成正比。每层提高10%的伤害减免。不可被驱散。"
+            }
+          ],
+          "client_skill_id": "228805",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "森林祝福",
+        "type": "passive",
+        "description": "蝴蝶环绕也会使携带者获得物理减伤和魔法减伤，并且附加怒气恢复。 关联效果：蝴蝶环绕：每2秒根据携带者最大生命值和施加者攻击力恢复生命，持续至少8秒。塔露拉终结技持续期间，触发间隔降低至1秒。8秒后若携带者生命为100%，蝴蝶飞到周围1圈内的其他不满血的友方或施加者身边。携带者无法获得更多蝴蝶。不可被驱散。；物理减伤：物理减伤增加30%，同类效果取最高；魔法减伤：魔法减伤增加30%，同类效果取最高；怒气恢复：每秒怒气恢复1%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322880,
+              "name": "蝴蝶环绕",
+              "description": "每2秒根据携带者最大生命值和施加者攻击力恢复生命，持续至少8秒。塔露拉终结技持续期间，触发间隔降低至1秒。8秒后若携带者生命为100%，蝴蝶飞到周围1圈内的其他不满血的友方或施加者身边。携带者无法获得更多蝴蝶。不可被驱散。"
+            },
+            {
+              "id": 100119,
+              "name": "物理减伤",
+              "description": "物理减伤增加30%，同类效果取最高"
+            },
+            {
+              "id": 100122,
+              "name": "魔法减伤",
+              "description": "魔法减伤增加30%，同类效果取最高"
+            },
+            {
+              "id": 100091,
+              "name": "怒气恢复",
+              "description": "每秒怒气恢复1%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "228807",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "上阵时身边出现3只蝴蝶，每只身边的蝴蝶对自身附加1层蝴蝶簇拥状态，当蝴蝶飞到友方身上时对其附加蝴蝶环绕状态。"
+      },
+      {
+        "level": 2,
+        "description": "上阵时身边出现3只蝴蝶，每只身边的蝴蝶对自身附加1层蝴蝶簇拥状态，当蝴蝶飞到友方身上时对其附加蝴蝶环绕状态。额外攻速的50%转化为治疗效果。"
+      },
+      {
+        "level": 3,
+        "description": "蝴蝶接触友方时回复目标15%的生命。"
+      },
+      {
+        "level": 4,
+        "description": "治疗效果+8"
+      },
+      {
+        "level": 5,
+        "description": "森林祝福提供的每秒回怒额外增加1%。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "贯星之箭"
+      ],
+      "tags": [
+        "队友保护",
+        "队友增益",
+        "防御驱散",
+        "群体治疗"
+      ],
+      "cost": 18,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2288
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "单体治疗",
+      "kind": "basic",
+      "coefficient": 0.1,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "仙灵之仪",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 3,
+      "duration": 15.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": true,
+      "tags": [
+        "ultimate",
+        "physical",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：轻柔蝶翼、森林祝福",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/talula?lang=zh",
+      "updated_at": "2026-12-23T11:36:01.208Z"
+    }
+  ]
+}

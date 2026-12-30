@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "JORGE",
+    "name": "乔治",
+    "title": "不朽佣兵",
+    "faction": "混沌征服者 / 秘咒教团",
+    "role": "守护者",
+    "damage_type": "magic",
+    "mechanic_summary": "无法得到安息的不朽佣兵一直在寻找自己被剥夺永远安息的权利的原因。一路游历中，他始终小心避开人群，以免自己身上的异变影响他人。",
+    "base_stats": {
+      "atk": 2075.0,
+      "hp": 19105.0,
+      "def": 2710.0,
+      "mres": 619.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.4
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 600.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "无法得到安息的不朽佣兵一直在寻找自己被剥夺永远安息的权利的原因。一路游历中，他始终小心避开人群，以免自己身上的异变影响他人。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 19105.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2075.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2710.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 619.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.4,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 9.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 13,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击1名敌人造成110%的魔法伤害。",
+        "coefficient": 1.1,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "213701",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "暗蚀之触",
+        "type": "skill",
+        "description": "自动激活，激活时自身防御增加40%，同时对自身阻挡的所有目标附加【瘟疫】，且使攻击范围内的所有目标身上的【瘟疫】伤害增加到30%，持续8秒 满级升级：瘟疫伤害+5%；瘟疫伤害+5%；持续时间+4秒；技能消耗-100",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 12.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "213702",
+          "hit_count": 1,
+          "cooldown": 500.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "腐骨之触",
+        "type": "ultimate",
+        "description": "自动激活，激活时自身防御增加40%，同时对自身阻挡的所有目标附加瘟疫，且使攻击范围内的所有目标身上的瘟疫伤害增加到40%，持续12秒 关联效果：瘟疫：每秒对携带者及其周围最多10个敌方单位造成20%范围魔法伤害，不可被驱散。",
+        "coefficient": 0.2,
+        "target_cap": null,
+        "duration": 12.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321370,
+              "name": "瘟疫",
+              "description": "每秒对携带者及其周围最多10个敌方单位造成20%范围魔法伤害，不可被驱散。"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "疫病扩散",
+        "type": "passive",
+        "description": "终结技激活时，瘟疫对其他目标造成3次伤害后，瘟疫会传染给目标，最多传染3个目标。单个目标瘟疫效果无法重复获得，且传染后的瘟疫不会再度传染。 关联效果：瘟疫：每秒对携带者及其周围最多10个敌方单位造成20%范围魔法伤害，不可被驱散。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321370,
+              "name": "瘟疫",
+              "description": "每秒对携带者及其周围最多10个敌方单位造成20%范围魔法伤害，不可被驱散。"
+            }
+          ],
+          "client_skill_id": "213704",
+          "hit_count": 3
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "213798",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "基于防御属性计算伤害。受到地面单位伤害时有30%概率给伤害者施加5秒的瘟疫。"
+      },
+      {
+        "level": 2,
+        "description": "基于防御属性计算伤害。受到地面单位伤害时有30%概率给伤害者施加5秒的瘟疫。自身当前生命比例越低，触发概率越高，最高60%。"
+      },
+      {
+        "level": 3,
+        "description": "被附加瘟疫的目标，会被额外附加伤害降低"
+      },
+      {
+        "level": 4,
+        "description": "防御+100"
+      },
+      {
+        "level": 5,
+        "description": "终结技激活时，自身阻挡值增加1"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "混沌征服者",
+        "秘咒教团"
+      ],
+      "tags": [],
+      "cost": 13,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 6,
+      "source_hero_id": 2137
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.1,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "腐骨之触",
+      "kind": "ultimate",
+      "coefficient": 0.2,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 12.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "暗蚀之触",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 12.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 500.0,
+      "initial_cooldown": 500.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：疫病扩散、伤害提升：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：暗蚀之触、腐骨之触",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/jorge?lang=zh",
+      "updated_at": "2026-08-23T23:09:06.622Z"
+    }
+  ]
+}

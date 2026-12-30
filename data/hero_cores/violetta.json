@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "VIOLETTA",
+    "name": "薇奥蕾塔",
+    "title": "紫焰魔煞",
+    "faction": "炼狱爆破",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "薇奥蕾塔是炼狱阵容的超强灼烧DOT手。可以大量增加敌人身上的灼烧数量，增强所有队友的灼烧伤害，并为队友带来大量增伤。此外，薇奥蕾塔还可使灼烧效果进行传染。在巨龙遗迹深渊I环境中，能为炼狱灼烧队伍的输出带来巨大提升。",
+    "base_stats": {
+      "atk": 4633.0,
+      "hp": 10720.0,
+      "def": 768.0,
+      "mres": 2357.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 300.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "薇奥蕾塔是炼狱阵容的超强灼烧DOT手。可以大量增加敌人身上的灼烧数量，增强所有队友的灼烧伤害，并为队友带来大量增伤。此外，薇奥蕾塔还可使灼烧效果进行传染。在巨龙遗迹深渊I环境中，能为炼狱灼烧队伍的输出带来巨大提升。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10720.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4633.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 768.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2357.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "对范围内1名敌人造成120%魔法伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "229901",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "公开处刑",
+        "type": "ultimate",
+        "description": "对范围内生命值最高的1名敌人，造成5次250%魔法伤害，并施加减速，持续5秒。若敌人身上具有焚魂，则刷新焚魂的持续时间，且不额外施加罪焰。同时恢复自身30%最大生命值的生命。若处于领主小队，则所有同阵营成员也可获得恢复效果。 关联效果：减速：移动速度降低75%，同类效果取最高；焚魂：获得时，根据携带者身上的灼烧，给予同等数量的灼烧，最多给予10个灼烧。携带者获得魔抗降低30%，并在持续时间内持续刷新身上的灼烧。此效果10秒内无法被重复施加。；罪焰：携带者获得魔抗降低30%。持续时间结束前，若携带者拥有4个灼烧，将转变为持续10秒的焚魂。",
+        "coefficient": 2.5,
+        "target_cap": null,
+        "duration": 4.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200035,
+              "name": "减速",
+              "description": "移动速度降低75%，同类效果取最高"
+            },
+            {
+              "id": 322992,
+              "name": "焚魂",
+              "description": "获得时，根据携带者身上的灼烧，给予同等数量的灼烧，最多给予10个灼烧。携带者获得魔抗降低30%，并在持续时间内持续刷新身上的灼烧。此效果10秒内无法被重复施加。"
+            },
+            {
+              "id": 322991,
+              "name": "罪焰",
+              "description": "携带者获得魔抗降低30%。持续时间结束前，若携带者拥有4个灼烧，将转变为持续10秒的焚魂。"
+            }
+          ],
+          "client_skill_id": "229903",
+          "hit_count": 5,
+          "rage_cost": 700.0,
+          "initial_rage": 300.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "余烬殉爆",
+        "type": "passive",
+        "description": "焚魂施加时，对携带者造成125%魔法伤害并将所有灼烧传染至携带者周围1格范围内最多2名敌人。焚魂刷新时，仅造成等量魔法伤害。 关联效果：焚魂：获得时，根据携带者身上的灼烧，给予同等数量的灼烧，最多给予10个灼烧。携带者获得魔抗降低30%，并在持续时间内持续刷新身上的灼烧。此效果10秒内无法被重复施加。；灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存",
+        "coefficient": 1.25,
+        "target_cap": 2,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322992,
+              "name": "焚魂",
+              "description": "获得时，根据携带者身上的灼烧，给予同等数量的灼烧，最多给予10个灼烧。携带者获得魔抗降低30%，并在持续时间内持续刷新身上的灼烧。此效果10秒内无法被重复施加。"
+            },
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            }
+          ],
+          "client_skill_id": "229905",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "强势威压",
+        "type": "passive",
+        "description": "每层增伤+1% 满级升级：持续时间+1秒；持续时间+1秒",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "229907",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "嗜虐暴政",
+        "type": "passive",
+        "description": "友方英雄对带有罪焰或焚魂的敌人施加灼烧时，敌人身上每有1个灼烧，则该友方获得3%伤害增加，持续7秒，最多叠加5层。 关联效果：罪焰：携带者获得魔抗降低30%。持续时间结束前，若携带者拥有4个灼烧，将转变为持续10秒的焚魂。；焚魂：获得时，根据携带者身上的灼烧，给予同等数量的灼烧，最多给予10个灼烧。携带者获得魔抗降低30%，并在持续时间内持续刷新身上的灼烧。此效果10秒内无法被重复施加。；灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存",
+        "coefficient": 0.03,
+        "target_cap": 1,
+        "duration": 7.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322991,
+              "name": "罪焰",
+              "description": "携带者获得魔抗降低30%。持续时间结束前，若携带者拥有4个灼烧，将转变为持续10秒的焚魂。"
+            },
+            {
+              "id": 322992,
+              "name": "焚魂",
+              "description": "获得时，根据携带者身上的灼烧，给予同等数量的灼烧，最多给予10个灼烧。携带者获得魔抗降低30%，并在持续时间内持续刷新身上的灼烧。此效果10秒内无法被重复施加。"
+            },
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            }
+          ],
+          "client_skill_id": "w4",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "造成伤害时，有50%概率对敌人施加灼烧及罪焰，持续5秒。满足条件时，罪焰可转化为焚魂，持续10秒。"
+      },
+      {
+        "level": 2,
+        "description": "造成伤害时，有50%概率对敌人施加灼烧及罪焰，持续5秒。满足条件时，罪焰可转化为焚魂，持续10秒。终结技攻击必定施加罪焰及灼烧。"
+      },
+      {
+        "level": 3,
+        "description": "焚魂的持续时间延长6秒，且罪焰的灼烧转化条件降低至3个。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "终结技额外造成1次伤害，且目标身上，每有1个灼烧，提升5%伤害，最高提升至25%。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "炼狱爆破"
+      ],
+      "tags": [
+        "可对空",
+        "队友增益",
+        "持续伤害",
+        "单体魔法攻击"
+      ],
+      "cost": 19,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2299
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "公开处刑",
+      "kind": "ultimate",
+      "coefficient": 2.5,
+      "hit_count": 5,
+      "target_cap": null,
+      "duration": 4.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：余烬殉爆、强势威压、嗜虐暴政",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/violetta-vane?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.814Z"
+    }
+  ]
+}

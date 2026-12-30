@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "KASSANDRA",
+    "name": "卡珊德拉",
+    "title": "驯鹰人",
+    "faction": "至高仲裁者 / 守望者小队",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "卡珊德拉是一名攻防一体的单体输出核心，能在瞬间打出高额爆发输出。在输出方面，卡珊德拉可通过击杀敌人获得高额增益，还能通过释放终结技永久强化自身，且会基于怒气回复效率提升自身伤害。在生存方面，卡珊德拉拥有无敌机制，可周期性驱散自身及队友的负面效果，自身也会回复血量，有较强生存能力。在首领之书-仲裁法庭、巨龙遗迹深渊Ⅰ、公会战中都有着极为强力的表现。",
+    "base_stats": {
+      "atk": 6565.0,
+      "hp": 29392.0,
+      "def": 2187.0,
+      "mres": 477.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 1000.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "卡珊德拉是一名攻防一体的单体输出核心，能在瞬间打出高额爆发输出。在输出方面，卡珊德拉可通过击杀敌人获得高额增益，还能通过释放终结技永久强化自身，且会基于怒气回复效率提升自身伤害。在生存方面，卡珊德拉拥有无敌机制，可周期性驱散自身及队友的负面效果，自身也会回复血量，有较强生存能力。在首领之书-仲裁法庭、巨龙遗迹深渊Ⅰ、公会战中都有着极为强力的表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 29392.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 6565.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2187.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 477.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "对1名敌人造成1次120%的物理伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "235501",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "列奥尼达斯之狂袭",
+        "type": "ultimate",
+        "description": "至少拥有5点斯巴达之心时可以释放，释放时消耗全部斯巴达之心。终结技持续期间免疫眩晕。\n消耗5点斯巴达之心：立刻对范围内最多3名敌人施加伊卡洛斯之眼。随后对范围内最大生命值最低的敌人进行最多5次攻击，每次造成200%的物理伤害。最后一击造成400%的无视目标防御力的物理伤害。\n消耗10点斯巴达之心：终结技的伤害倍率翻倍且额外进行1次攻击。 关联效果：斯巴达之心：获得时，回复自身10%最大生命值的血量，最多叠加10层。释放终结技时，消耗全部层数。；伊卡洛斯之眼：携带者在持续期间隐身效果无效，并且死亡时卡珊德拉获得1层斯巴达之心。",
+        "coefficient": 2.0,
+        "target_cap": 3,
+        "duration": 2.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323552,
+              "name": "斯巴达之心",
+              "description": "获得时，回复自身10%最大生命值的血量，最多叠加10层。释放终结技时，消耗全部层数。"
+            },
+            {
+              "id": 323551,
+              "name": "伊卡洛斯之眼",
+              "description": "携带者在持续期间隐身效果无效，并且死亡时卡珊德拉获得1层斯巴达之心。"
+            }
+          ],
+          "client_skill_id": "235503",
+          "hit_count": 5
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "先祖追猎",
+        "type": "passive",
+        "description": "终结技范围内，敌人被附加或刷新伊卡洛斯之眼时，对其造成250%的物理伤害，附加2秒眩晕及持续5秒的物理易伤。自身获得1层斯巴达之心。每10秒可触发1次。 关联效果：伊卡洛斯之眼：携带者在持续期间隐身效果无效，并且死亡时卡珊德拉获得1层斯巴达之心。；眩晕：处于眩晕状态，无法行动；物理易伤：受到物理伤害增加30%，同类效果取最高；斯巴达之心：获得时，回复自身10%最大生命值的血量，最多叠加10层。释放终结技时，消耗全部层数。",
+        "coefficient": 2.5,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323551,
+              "name": "伊卡洛斯之眼",
+              "description": "携带者在持续期间隐身效果无效，并且死亡时卡珊德拉获得1层斯巴达之心。"
+            },
+            {
+              "id": 200022,
+              "name": "眩晕",
+              "description": "处于眩晕状态，无法行动"
+            },
+            {
+              "id": 200100,
+              "name": "物理易伤",
+              "description": "受到物理伤害增加30%，同类效果取最高"
+            },
+            {
+              "id": 323552,
+              "name": "斯巴达之心",
+              "description": "获得时，回复自身10%最大生命值的血量，最多叠加10层。释放终结技时，消耗全部层数。"
+            }
+          ],
+          "client_skill_id": "235505",
+          "hit_count": 1,
+          "hit_interval": 10.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "不朽奥德赛",
+        "type": "passive",
+        "description": "每次释放终结技，会使自身获得增强。\n第一次释放后：普通攻击转变为2连击，并回复自身5%最大生命值。\n第二次释放后：造成击杀时，使自身单体伤害提升40%，上限2层，持续30秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 30.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "235507",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "235598",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每6次攻击获得1层斯巴达之心。每过10秒，获得1层斯巴达之心，并对自身终结技范围内最多3名敌人施加伊卡洛斯之眼。"
+      },
+      {
+        "level": 2,
+        "description": "每6次攻击获得1层斯巴达之心。每过10秒，获得1层斯巴达之心，并对自身终结技范围内最多3名敌人施加伊卡洛斯之眼。每1%怒气回复效率，提升自身0.5%伤害增加。"
+      },
+      {
+        "level": 3,
+        "description": "$55"
+      },
+      {
+        "level": 4,
+        "description": "终结技额外进行2次攻击且无视目标30%防御。"
+      },
+      {
+        "level": 5,
+        "description": "每次释放终结技后，返还1层斯巴达之心。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "至高仲裁者",
+        "守望者小队"
+      ],
+      "tags": [
+        "强控制",
+        "多段攻击",
+        "无视防御",
+        "单体物理攻击"
+      ],
+      "cost": 19,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2355
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "列奥尼达斯之狂袭",
+      "kind": "ultimate",
+      "coefficient": 2.0,
+      "hit_count": 5,
+      "target_cap": 3,
+      "duration": 2.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 1000.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 1000"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：先祖追猎、不朽奥德赛、伤害提升：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：列奥尼达斯之狂袭",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/kassandra?lang=zh",
+      "updated_at": "2026-12-16T12:52:52.011Z"
+    }
+  ]
+}

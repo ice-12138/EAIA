@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "INIT",
+    "name": "伊尼特",
+    "title": "不朽君王",
+    "faction": "至高仲裁者 / 秘法会",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "伊尼特可以通过为友方英雄附加远古模块，持续造成真实伤害与治疗，并为友方英雄提供伤害增益。在首领之书冥河之主挑战、竞技场单体挑战等持续输出环境中表现极佳。",
+    "base_stats": {
+      "atk": 4513.0,
+      "hp": 10822.0,
+      "def": 768.0,
+      "mres": 2357.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 1000.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "伊尼特可以通过为友方英雄附加远古模块，持续造成真实伤害与治疗，并为友方英雄提供伤害增益。在首领之书冥河之主挑战、竞技场单体挑战等持续输出环境中表现极佳。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10822.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4513.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 768.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2357.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成120%魔法伤害。且对敌人附加伤害降低。 关联效果：伤害降低：伤害降低30%，同类效果取最高",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200048,
+              "name": "伤害降低",
+              "description": "伤害降低30%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "229101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "万物终焉",
+        "type": "ultimate",
+        "description": "终结技开启后，伊尼特开始攻击范围内当前生命值最高的单位，并使场上所有远古模块进入超负荷状态。终结技结束时远古模块可以无视攻击距离对伊尼特正在攻击的目标进行1次强力攻击，造成150%伤害。随后远古模块损毁。 关联效果：远古模块：可自主对1名敌人进行攻击，攻击范围继承友方的普通攻击范围，每秒造成伊尼特25%伤害。；超负荷状态：远古模块自身的持续时间刷新，且攻击间隔缩短50%，伤害提升250%。",
+        "coefficient": 1.5,
+        "target_cap": null,
+        "duration": 8.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322915,
+              "name": "远古模块",
+              "description": "可自主对1名敌人进行攻击，攻击范围继承友方的普通攻击范围，每秒造成伊尼特25%伤害。"
+            },
+            {
+              "id": 322916,
+              "name": "超负荷状态",
+              "description": "远古模块自身的持续时间刷新，且攻击间隔缩短50%，伤害提升250%。"
+            }
+          ],
+          "client_skill_id": "229103",
+          "hit_count": 1,
+          "rage_cost": 1000.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "神之触",
+        "type": "passive",
+        "description": "远古模块攻击时20%概率额外造成1次自身攻击30%的真实伤害，并且以该次伤害的20%治疗所附加的友方。 关联效果：远古模块：可自主对1名敌人进行攻击，攻击范围继承友方的普通攻击范围，每秒造成伊尼特25%伤害。",
+        "coefficient": 0.3,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322915,
+              "name": "远古模块",
+              "description": "可自主对1名敌人进行攻击，攻击范围继承友方的普通攻击范围，每秒造成伊尼特25%伤害。"
+            }
+          ],
+          "client_skill_id": "229105",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "冥王号令",
+        "type": "passive",
+        "description": "伊尼特上阵时为友方附加的远古模块，还会对友方附加伤害提升。后续为友方附加的远古模块，可以对友方附加较低的伤害提升。 关联效果：远古模块：可自主对1名敌人进行攻击，攻击范围继承友方的普通攻击范围，每秒造成伊尼特25%伤害。；伤害提升：伤害增加30%，同类效果取最高；伤害提升：伤害增加15%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322915,
+              "name": "远古模块",
+              "description": "可自主对1名敌人进行攻击，攻击范围继承友方的普通攻击范围，每秒造成伊尼特25%伤害。"
+            },
+            {
+              "id": 100106,
+              "name": "伤害提升",
+              "description": "伤害增加30%，同类效果取最高"
+            },
+            {
+              "id": 100194,
+              "name": "伤害提升",
+              "description": "伤害增加15%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "229107",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "229198",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "上阵时，马上为场上技能范围内至多3名友方英雄附加远古模块协助友方攻击。随后每10秒为1名友方附加远古模块，远古模块持续15秒。"
+      },
+      {
+        "level": 2,
+        "description": "上阵时，马上为场上技能范围内至多3名友方英雄附加远古模块协助友方攻击。随后每8秒为1名友方附加远古模块，远古模块持续20秒。"
+      },
+      {
+        "level": 3,
+        "description": "上阵时，马上为场上技能范围内至多4名友方英雄附加远古模块协助友方攻击。随后每8秒为2名友方附加远古模块，远古模块持续20秒。"
+      },
+      {
+        "level": 4,
+        "description": "上阵时，可附加远古模块的友方数+1"
+      },
+      {
+        "level": 5,
+        "description": "攻击+5%"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "至高仲裁者",
+        "秘法会"
+      ],
+      "tags": [
+        "可对空",
+        "多段攻击",
+        "队友增益",
+        "单体魔法攻击"
+      ],
+      "cost": 19,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2291
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "万物终焉",
+      "kind": "ultimate",
+      "coefficient": 1.5,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 8.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 1000.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 1000"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：神之触、冥王号令、伤害提升：竞技场",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/init?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.663Z"
+    }
+  ]
+}

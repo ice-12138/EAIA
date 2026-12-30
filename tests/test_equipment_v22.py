@@ -15,8 +15,8 @@ class EquipmentV22Tests(unittest.TestCase):
             db.initialize()
             self.assertEqual(db.connection.execute("SELECT COUNT(*) FROM equipment_categories").fetchone()[0], 4)
             self.assertEqual(db.connection.execute("SELECT COUNT(*) FROM equipment_slots").fetchone()[0], 5)
-            self.assertEqual(db.connection.execute("SELECT COUNT(*) FROM sets").fetchone()[0], 48)
-            self.assertEqual(db.connection.execute("SELECT COUNT(*) FROM ocr_aliases").fetchone()[0], 13)
+            self.assertEqual(db.connection.execute("SELECT COUNT(*) FROM sets").fetchone()[0], 54)
+            self.assertEqual(db.connection.execute("SELECT COUNT(*) FROM ocr_aliases").fetchone()[0], 20)
             self.assertEqual(db.connection.execute("SELECT COUNT(*) FROM main_stat_max_values").fetchone()[0], 13)
             self.assertEqual(db.connection.execute("SELECT COUNT(*) FROM special_effect_definitions").fetchone()[0], 18)
             self.assertEqual(

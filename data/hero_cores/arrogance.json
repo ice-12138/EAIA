@@ -1,0 +1,408 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ARROGANCE",
+    "name": "傲慢",
+    "title": "烬行者祖希尔",
+    "faction": "噩梦议会",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "傲慢是一位拥有强力输出的万能型战士，射程远、能对空、还可打出高额范围伤害,能应对大多数副本。",
+    "base_stats": {
+      "atk": 5248.0,
+      "hp": 17509.0,
+      "def": 2786.0,
+      "mres": 751.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.4
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "傲慢是一位拥有强力输出的万能型战士，射程远、能对空、还可打出高额范围伤害,能应对大多数副本。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 17509.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5248.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2786.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 751.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.4,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 8.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "优先用魔刃攻击1格内的1名敌人并造成120%的伤害，其他时候用魔弓进行单体攻击。魔弓可以攻击空中单位。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "213209",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "魔焰化身",
+        "type": "skill",
+        "description": "进入魔焰形态：攻击造成260%的伤害。普攻范围变大，且期间改用魔手里剑攻击。魔手里剑对目标周围的其他敌人造成主目标20%的范围伤害，并对所有伤害过的目标附加【灼烧】。 满级升级：攻击伤害+40%；范围伤害比例+10%；攻击伤害+60%；技能消耗-150",
+        "coefficient": 3.6,
+        "target_cap": null,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "213214",
+          "hit_count": 1,
+          "cooldown": 750.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "魔焰化身",
+        "type": "ultimate",
+        "description": "进入魔焰形态：攻击造成360%的伤害。普攻范围变大，且期间改用魔手里剑攻击。魔手里剑对目标周围的其他敌人造成主目标30%的范围伤害，并对所有伤害过的目标附加灼烧。 关联效果：灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存",
+        "coefficient": 3.6,
+        "target_cap": null,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "凶戮境界",
+        "type": "passive",
+        "description": "魔焰形态中每击杀1个敌人获得1层天赋攻速加成。魔焰形态结束前对周围一圈最多10个敌人造成两次180%的范围伤害。",
+        "coefficient": 1.8,
+        "target_cap": 10,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "213215",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "双重魔舞",
+        "type": "passive",
+        "description": "用魔弓和魔手里剑攻击时25%概率同时攻击2个目标。用魔刃和魔手里剑攻击时25%概率触发二连击。",
+        "coefficient": null,
+        "target_cap": 2,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "213216",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "骄横之爱",
+        "type": "passive",
+        "description": "英雄图鉴激活拉丝特后，终结技魔焰化身期间，攻击力提升15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "213290",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "骄横之爱",
+        "type": "bond",
+        "description": "英雄图鉴激活色欲后，终结技魔焰化身期间，攻击力提升15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "魔弓攻击对目标附加灼烧。普通形态下魔刃攻击30%概率使自身攻速提高30（最多叠加3层），效果持续10秒。"
+      },
+      {
+        "level": 2,
+        "description": "魔弓攻击对目标附加灼烧。普通形态下魔刃攻击30%概率使自身攻速提高40（最多叠加3层），效果持续10秒。"
+      },
+      {
+        "level": 3,
+        "description": "魔焰形态下所有普通攻击回复5%生命。"
+      },
+      {
+        "level": 4,
+        "description": "暴击伤害+15%"
+      },
+      {
+        "level": 5,
+        "description": "对灼烧的目标造成伤害提升20%。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "噩梦议会"
+      ],
+      "tags": [
+        "可对空",
+        "持续伤害",
+        "单体物理攻击"
+      ],
+      "cost": 18,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2132
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 8.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "魔焰化身",
+      "kind": "ultimate",
+      "coefficient": 3.6,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "魔焰化身",
+      "kind": "skill",
+      "coefficient": 3.6,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 750.0,
+      "initial_cooldown": 750.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：凶戮境界、双重魔舞、骄横之爱、骄横之爱",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：魔焰化身、魔焰化身",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/arrogance?lang=zh",
+      "updated_at": "2026-12-23T11:35:58.307Z"
+    }
+  ]
+}

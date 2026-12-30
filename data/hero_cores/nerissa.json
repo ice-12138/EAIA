@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "NERISSA",
+    "name": "奈理莎",
+    "title": "海妖之歌",
+    "faction": "秘法会",
+    "role": "医师",
+    "damage_type": "magic",
+    "mechanic_summary": "奈理莎是一位拥有极强辅助能力与不俗单体输出的医师英雄。可以为友方英雄提供激励、范围减伤、驱散减益、提升受治疗效果等多重辅助作用，开启终结技后，奈理莎自身也会造成多段魔法伤害，对携带护盾的敌人造成伤害额外提升。是一位十分泛用的辅助医师。",
+    "base_stats": {
+      "atk": 4649.0,
+      "hp": 11216.0,
+      "def": 835.0,
+      "mres": 2289.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "healing",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 300.0,
+      "max": 800.0,
+      "auto_per_second": 15.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "奈理莎是一位拥有极强辅助能力与不俗单体输出的医师英雄。可以为友方英雄提供激励、范围减伤、驱散减益、提升受治疗效果等多重辅助作用，开启终结技后，奈理莎自身也会造成多段魔法伤害，对携带护盾的敌人造成伤害额外提升。是一位十分泛用的辅助医师。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11216.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4649.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 835.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2289.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 15.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "单体治疗",
+        "type": "basic",
+        "description": "对范围内1名友方施加100%基于攻击的治疗。 关联效果：基于攻击的治疗：根据目标最大生命值和自身攻击恢复生命",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310001,
+              "name": "基于攻击的治疗",
+              "description": "根据目标最大生命值和自身攻击恢复生命"
+            }
+          ],
+          "client_skill_id": "228501",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "塞壬之歌",
+        "type": "ultimate",
+        "description": "释放终结技会消耗所有深渊回想，并驱散自身普攻范围和安魂赐福周围1圈友方的减益效果。终结技开启后，每次普通攻击改为对范围内生命值最低的敌人造成30次15%的魔法伤害，对携带护盾的敌人造成伤害提升60%，终结技持续12秒。终结技期间不再获得深渊之泪。 关联效果：深渊回想：积攒4点以上才可施放终结技，深渊回想上限12点。超过4点后，每点深渊回想会增加1秒终结技持续时间。；安魂赐福：携带者获得奈理莎20%的激励。携带者受到伤害时，会回复自身5%生命，同时奈理莎会获得1点深渊之泪，该效果2秒内最多触发1次。每次触发该效果，都会提升安魂赐福10%的回复效果，最多提升100%的回复效果。；深渊之泪：每收集4点深渊之泪会形成1点深渊回想。",
+        "coefficient": 0.15,
+        "target_cap": null,
+        "duration": 12.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322851,
+              "name": "深渊回想",
+              "description": "积攒4点以上才可施放终结技，深渊回想上限12点。超过4点后，每点深渊回想会增加1秒终结技持续时间。"
+            },
+            {
+              "id": 322853,
+              "name": "安魂赐福",
+              "description": "携带者获得奈理莎20%的激励。携带者受到伤害时，会回复自身5%生命，同时奈理莎会获得1点深渊之泪，该效果2秒内最多触发1次。每次触发该效果，都会提升安魂赐福10%的回复效果，最多提升100%的回复效果。"
+            },
+            {
+              "id": 322850,
+              "name": "深渊之泪",
+              "description": "每收集4点深渊之泪会形成1点深渊回想。"
+            }
+          ],
+          "client_skill_id": "228503",
+          "hit_count": 30,
+          "rage_cost": 800.0,
+          "initial_rage": 300.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "安魂曲",
+        "type": "passive",
+        "description": "自身普攻范围和安魂赐福携带者的周围1圈的所有友方受到范围伤害降低20%，并且在血量低于100%时，会立即获得50%倍率的治疗，每个目标5秒内最多触发1次。 关联效果：安魂赐福：携带者获得奈理莎20%的激励。携带者受到伤害时，会回复自身5%生命，同时奈理莎会获得1点深渊之泪，该效果2秒内最多触发1次。每次触发该效果，都会提升安魂赐福10%的回复效果，最多提升100%的回复效果。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322856,
+              "name": "安魂赐福",
+              "description": "携带者获得奈理莎20%的激励。携带者受到伤害时，会回复自身5%生命，同时奈理莎会获得1点深渊之泪，该效果2秒内最多触发1次。每次触发该效果，都会提升安魂赐福10%的回复效果，最多提升100%的回复效果。"
+            }
+          ],
+          "client_skill_id": "228505",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "哀伤之潮",
+        "type": "passive",
+        "description": "每4点深渊回想可使自身攻击力提升10%，受到所有伤害降低8%。深渊回想大于等于4点时，自身普攻范围和安魂赐福周围1圈的友方受治疗效果提升，以上所有效果持续到终结技结束后清零。 关联效果：深渊回想：积攒4点以上才可施放终结技，深渊回想上限12点。超过4点后，每点深渊回想会增加1秒终结技持续时间。；安魂赐福：携带者获得奈理莎20%的激励。携带者受到伤害时，会回复自身5%生命，同时奈理莎会获得1点深渊之泪，该效果2秒内最多触发1次。每次触发该效果，都会提升安魂赐福10%的回复效果，最多提升100%的回复效果。；受治疗效果提升：受治疗效果增加20%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322851,
+              "name": "深渊回想",
+              "description": "积攒4点以上才可施放终结技，深渊回想上限12点。超过4点后，每点深渊回想会增加1秒终结技持续时间。"
+            },
+            {
+              "id": 322853,
+              "name": "安魂赐福",
+              "description": "携带者获得奈理莎20%的激励。携带者受到伤害时，会回复自身5%生命，同时奈理莎会获得1点深渊之泪，该效果2秒内最多触发1次。每次触发该效果，都会提升安魂赐福10%的回复效果，最多提升100%的回复效果。"
+            },
+            {
+              "id": 100192,
+              "name": "受治疗效果提升",
+              "description": "受治疗效果增加20%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "228507",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "对范围内1名攻击力最高的友方英雄附加安魂赐福，每次单体治疗会获得1点深渊之泪。"
+      },
+      {
+        "level": 2,
+        "description": "对范围内1名攻击力最高的友方英雄附加安魂赐福，每次单体治疗会获得1点深渊之泪。额外治疗范围内1名友方。"
+      },
+      {
+        "level": 3,
+        "description": "安魂曲受到范围伤害降低效果提升10%。安魂赐福携带者对友方的增益影响范围由周围1圈提升为周围2格。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "友方目标触发安魂曲治疗回复时会额外获得其最大生命值40%的护盾5秒，15秒最多触发1次"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会"
+      ],
+      "tags": [
+        "防御驱散",
+        "队友保护",
+        "队友增益",
+        "单体治疗"
+      ],
+      "cost": 18,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2285
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "单体治疗",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "塞壬之歌",
+      "kind": "ultimate",
+      "coefficient": 0.15,
+      "hit_count": 30,
+      "target_cap": null,
+      "duration": 12.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：安魂曲、哀伤之潮",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：塞壬之歌",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/nerissa?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.634Z"
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "SALAZAR",
+    "name": "萨拉查",
+    "title": "龙裔酋长",
+    "faction": "噩梦议会",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "萨拉查是一名多段单体输出核心。终结技拥有无敌效果，发动多段闪击并免疫一切伤害，实战中能有效规避伤害。攻击还会对敌人造成流血效果，能配合噩梦阵营其他流血英雄应对单体BOSS环境。",
+    "base_stats": {
+      "atk": 6500.0,
+      "hp": 24541.0,
+      "def": 1916.0,
+      "mres": 511.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 900.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "萨拉查是一名多段单体输出核心。终结技拥有无敌效果，发动多段闪击并免疫一切伤害，实战中能有效规避伤害。攻击还会对敌人造成流血效果，能配合噩梦阵营其他流血英雄应对单体BOSS环境。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 24541.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 6500.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 1916.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 511.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 7.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 17,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标，有17%概率对目标造成流血。 关联效果：流血：每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果",
+        "coefficient": 0.01,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200026,
+              "name": "流血",
+              "description": "每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果"
+            }
+          ],
+          "client_skill_id": "200420",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "瞬连斩",
+        "type": "ultimate",
+        "description": "对范围内的所有目标进行随机闪击，每次闪击造成300%的伤害，持续6次，最后一击造成380%的伤害，闪击持续期间免疫一切伤害，对携带流血目标必定暴击。 关联效果：流血：每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果",
+        "coefficient": 3.0,
+        "target_cap": null,
+        "duration": 2.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200026,
+              "name": "流血",
+              "description": "每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果"
+            }
+          ],
+          "client_skill_id": "200417",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "沸血之刃",
+        "type": "passive",
+        "description": "普通攻击变为攻击1个敌方目标，造成2次55%的伤害，第二次攻击对携带流血的目标必定暴击。 关联效果：流血：每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果",
+        "coefficient": 0.55,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200026,
+              "name": "流血",
+              "description": "每秒造成目标最大生命值1%的持续性真伤伤害，并使其受到的物理伤害增加10%，每个单位至多存在1个流血效果"
+            }
+          ],
+          "client_skill_id": "200413",
+          "hit_count": 2
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "龙血祝福",
+        "type": "passive",
+        "description": "造成5次暴击后，回复自身最大生命值8%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "200421",
+          "hit_count": 5
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "烽火永誓",
+        "type": "passive",
+        "description": "英雄图鉴激活真气使者康妮莎后，龙晶祝福触发时暂时提高最大生命值20%，持续5秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "200490",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "血火永誓",
+        "type": "bond",
+        "description": "英雄图鉴激活真气使者康妮莎后，龙血祝福触发时暂时提高最大生命值20%，持续5秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 5.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普通攻击流血概率+10%"
+      },
+      {
+        "level": 2,
+        "description": "攻击+5%"
+      },
+      {
+        "level": 3,
+        "description": "流血时间延长2秒"
+      },
+      {
+        "level": 4,
+        "description": "穿透+8%"
+      },
+      {
+        "level": 5,
+        "description": "沸血之刃第1次攻击对携带流血的目标也必定暴击。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "噩梦议会"
+      ],
+      "tags": [
+        "单体物理攻击",
+        "多段攻击",
+        "持续伤害"
+      ],
+      "cost": 17,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2004
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 0.01,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "瞬连斩",
+      "kind": "ultimate",
+      "coefficient": 3.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 2.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：沸血之刃、龙血祝福、烽火永誓、血火永誓",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/salazar?lang=zh",
+      "updated_at": "2026-12-16T12:52:49.967Z"
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "FAELIN",
+    "name": "法伊霖",
+    "title": "荆林德鲁伊",
+    "faction": "秘法会",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "法伊霖操控毒素清除一切挡在她道路上的敌人。",
+    "base_stats": {
+      "atk": 3229.0,
+      "hp": 8709.0,
+      "def": 619.0,
+      "mres": 2075.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 200.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "法伊霖操控毒素清除一切挡在她道路上的敌人。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 8709.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3229.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 619.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2075.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 21,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击对最多5名敌人造成110%的范围伤害。",
+        "coefficient": 1.1,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "224701",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "暗影风暴",
+        "type": "skill",
+        "description": "短时间内对随机敌人总共造成3次100%的伤害，每次附加1层【中毒】。 满级升级：伤害次数+1；伤害+20%；伤害次数+1；伤害+20%",
+        "coefficient": 1.4,
+        "target_cap": 1,
+        "duration": 3.35,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "224703",
+          "hit_count": 3,
+          "cooldown": 200.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "怨灵风暴",
+        "type": "ultimate",
+        "description": "短时间内对随机敌人总共造成5次140%的伤害，每次附加1层中毒。 关联效果：中毒：每秒造成5%的持续性魔法伤害，至多可叠加10层，不同来源的中毒可共存",
+        "coefficient": 1.4,
+        "target_cap": 1,
+        "duration": 3.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200024,
+              "name": "中毒",
+              "description": "每秒造成5%的持续性魔法伤害，至多可叠加10层，不同来源的中毒可共存"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 5
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "亡魂爆发",
+        "type": "passive",
+        "description": "被自身附加中毒的敌人死亡时对周围最多8个敌人造成1次230%的范围伤害，每3秒最多触发一次。 关联效果：中毒：每秒造成5%的持续性魔法伤害，至多可叠加10层，不同来源的中毒可共存",
+        "coefficient": 2.3,
+        "target_cap": 8,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200024,
+              "name": "中毒",
+              "description": "每秒造成5%的持续性魔法伤害，至多可叠加10层，不同来源的中毒可共存"
+            }
+          ],
+          "client_skill_id": "224705",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "对敌人附加中毒时也会附加魔抗降低。"
+      },
+      {
+        "level": 2,
+        "description": "终结技施放后30%概率立即回复自身50%怒气。"
+      },
+      {
+        "level": 3,
+        "description": "攻击+5%"
+      },
+      {
+        "level": 4,
+        "description": "亡魂爆发的范围伤害会对受影响的敌人附加减速。"
+      },
+      {
+        "level": 5,
+        "description": "自然回怒+1"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "秘法会"
+      ],
+      "tags": [],
+      "cost": 21,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2247
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.1,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "怨灵风暴",
+      "kind": "ultimate",
+      "coefficient": 1.4,
+      "hit_count": 5,
+      "target_cap": 1,
+      "duration": 3.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 200.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "暗影风暴",
+      "kind": "skill",
+      "coefficient": 1.4,
+      "hit_count": 3,
+      "target_cap": 1,
+      "duration": 3.35,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 200.0,
+      "initial_cooldown": 200.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 200"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：亡魂爆发",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：暗影风暴、怨灵风暴",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/faelin?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.248Z"
+    }
+  ]
+}

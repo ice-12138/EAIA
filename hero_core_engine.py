@@ -443,6 +443,7 @@ class HeroCoreSimulator:
         raw_crit = float(base.get("crit_rate", 0.0)) + stats[StatType.CRIT_RATE.value]
         crit_rate, overflow = self.rules.crit(raw_crit)
         base_attack_speed = float(base.get("atk_speed", 0.0))
+        base_attack_interval = float(base["attack_interval"])
         self._static_components = {
             "base_atk": base_atk,
             "atk_flat": atk_flat,
@@ -450,19 +451,37 @@ class HeroCoreSimulator:
             "base_crit_rate": float(base.get("crit_rate", 0.0)),
             "crit_rate_bonus": stats[StatType.CRIT_RATE.value],
         }
+        panel_values = self.rules.apply_global_bonuses(
+            base_atk=base_atk,
+            atk=self.rules.compose_attack(base_atk, atk_flat, atk_pct),
+            base_hp=base_hp,
+            hp=hp,
+            crit_dmg=float(base.get("crit_dmg", 1.5)) + stats[StatType.CRIT_DMG.value],
+            atk_speed=base_attack_speed + stats[StatType.ATK_SPEED.value],
+            rage_regen=float(base.get("rage_regen", 0.0)) + stats[StatType.RAGE_REGEN.value],
+            healing_effect=float(base.get("healing_effect", 0.0)) + stats[StatType.HEALING_EFFECT.value],
+        )
+        effective_attack_interval = self.rules.attack_interval(
+            base_attack_interval,
+            panel_values["atk_speed"],
+            base_attack_speed=base_attack_speed,
+            thresholds=self._hero_attack_speed_thresholds(),
+        )
         panel = {
-            "atk": self.rules.compose_attack(base_atk, atk_flat, atk_pct),
-            "hp": hp,
+            "atk": panel_values["atk"],
+            "hp": panel_values["hp"],
             "defense": defense_panel,
             "crit_rate": crit_rate,
             "crit_overflow": overflow,
-            "crit_dmg": float(base.get("crit_dmg", 1.5)) + stats[StatType.CRIT_DMG.value],
+            "crit_dmg": panel_values["crit_dmg"],
             "atk_speed_base": base_attack_speed,
-            "atk_speed": base_attack_speed + stats[StatType.ATK_SPEED.value],
-            "rage_regen": float(base.get("rage_regen", 0.0)) + stats[StatType.RAGE_REGEN.value],
-            "healing_effect": float(base.get("healing_effect", 0.0)) + stats[StatType.HEALING_EFFECT.value],
+            "atk_speed": panel_values["atk_speed"],
+            "rage_regen": panel_values["rage_regen"],
+            "healing_effect": panel_values["healing_effect"],
             "penetration": max(0.0, stats[EffectType.PENETRATION.value]),
-            "attack_interval": float(base["attack_interval"]),
+            "base_attack_interval": base_attack_interval,
+            "attack_interval": effective_attack_interval,
+            "attack_frequency": 1.0 / effective_attack_interval if effective_attack_interval > 0 else 0.0,
         }
         return panel, tuple(sorted(active_sets)), set_effects, warnings
 
@@ -929,11 +948,19 @@ class HeroCoreSimulator:
             for action in trigger.get("actions", []):
                 self._apply_action(action, event)
 
+    def _hero_attack_speed_thresholds(self):
+        hero = self.core.get("hero") or {}
+        base = hero.get("base_stats") or {}
+        return hero.get("attack_speed_thresholds", base.get("attack_speed_thresholds"))
+
     def _attack_interval(self, multiplier: float = 1.0) -> float:
         modifiers = self._active_combat_modifiers()
         speed = self.panel["atk_speed"] + modifiers.get("atk_speed", 0.0)
         return self.rules.attack_interval(
-            self.panel["attack_interval"], speed, base_attack_speed=self.panel["atk_speed_base"]
+            self.panel["base_attack_interval"],
+            speed,
+            base_attack_speed=self.panel["atk_speed_base"],
+            thresholds=self._hero_attack_speed_thresholds(),
         ) / max(0.01, multiplier)
 
     def _create_summon(self, entity: str) -> None:

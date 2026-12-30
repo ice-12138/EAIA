@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "GREED",
+    "name": "贪婪",
+    "title": "第二魔王",
+    "faction": "噩梦议会 / 秘咒教团",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "魔如其名，这只狼一般的恶魔可一次吞噬多个灵魂，造成群体伤害并减速。",
+    "base_stats": {
+      "atk": 3078.0,
+      "hp": 8818.0,
+      "def": 638.0,
+      "mres": 1916.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 400.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "魔如其名，这只狼一般的恶魔可一次吞噬多个灵魂，造成群体伤害并减速。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 8818.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3078.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 638.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 1916.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 25,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "范围魔法攻击",
+        "type": "basic",
+        "description": "攻击会对范围内最多5个敌方目标造成110%的范围伤害，攻击有50%概率触发，随机使伤害范围扩大或使目标魔抗降低，持续4秒。 关联效果：魔抗降低：魔抗降低15%，同类效果取最高",
+        "coefficient": 1.1,
+        "target_cap": 5,
+        "duration": 4.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200055,
+              "name": "魔抗降低",
+              "description": "魔抗降低15%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "205901",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "暗影领域",
+        "type": "skill",
+        "description": "蓄力施放一枚灵魂球，击中目标后造成200%的范围伤害，之后随机形成1种暗影领域：范围内所有敌方目标减速75%或持续对范围内敌人造成每秒攻击力15%的灼烧伤害，暗影领域持续5秒。 满级升级：伤害+20%，持续时间+1秒，初始怒气+40；伤害+20%，持续时间+1秒，初始怒气+40；技能消耗-100，初始怒气+40；持续时间+1秒，初始怒气+40",
+        "coefficient": 2.4,
+        "target_cap": null,
+        "duration": 5.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "205906",
+          "hit_count": 1,
+          "cooldown": 300.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "恶之炼狱",
+        "type": "ultimate",
+        "description": "蓄力施放一枚灵魂球，击中目标后造成240%的范围伤害，之后随机形成1种恶之炼狱：范围内所有敌方目标附加减速或持续对范围内敌人造成每秒15%的范围伤害，对空中目标造成的伤害减半，恶之炼狱持续8秒。 关联效果：减速：移动速度降低75%，同类效果取最高",
+        "coefficient": 2.4,
+        "target_cap": null,
+        "duration": 8.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200035,
+              "name": "减速",
+              "description": "移动速度降低75%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "灵魂收割",
+        "type": "passive",
+        "description": "贪婪每次击杀敌人，会吸取目标的灵魂，使自己攻击力提高15%，持续20秒，最多叠加3层。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "205919",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普通攻击触发特殊效果的概率提高10%，2种特殊效果必定交替触发"
+      },
+      {
+        "level": 2,
+        "description": "攻击+5%"
+      },
+      {
+        "level": 3,
+        "description": "灵魂收割的叠加上限提高至5层"
+      },
+      {
+        "level": 4,
+        "description": "暴击率+8%"
+      },
+      {
+        "level": 5,
+        "description": "恶之炼狱释放时同时生成2种效果的恶之炼狱"
+      }
+    ],
+    "metadata": {
+      "quality": 4,
+      "faction_list": [
+        "噩梦议会",
+        "秘咒教团"
+      ],
+      "tags": [],
+      "cost": 25,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 12,
+      "source_hero_id": 2059
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "范围魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.1,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "恶之炼狱",
+      "kind": "ultimate",
+      "coefficient": 2.4,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 8.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 400.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "暗影领域",
+      "kind": "skill",
+      "coefficient": 2.4,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 5.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 300.0,
+      "initial_cooldown": 300.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 400"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：灵魂收割",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：暗影领域、恶之炼狱",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/greed?lang=zh",
+      "updated_at": "2026-12-23T11:35:57.607Z"
+    }
+  ]
+}

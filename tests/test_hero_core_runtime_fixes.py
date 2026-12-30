@@ -2,6 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from global_bonuses import ALL_FIELDS
+
 from equipment_models import EffectType, EquipmentItem, EquipmentStat, SetEffect, Slot, StatType
 from equipment_recommendation_profile import effect_potential, item_potential, resolve_recommendation_profile
 from hero_core_engine import HeroCoreSimulator
@@ -119,6 +121,7 @@ class HeroCoreRuntimeFixTests(unittest.TestCase):
             db = OptimizerEquipmentDatabase(Path(directory) / "equipment.db")
             try:
                 db.initialize()
+                db.save_global_bonuses({field: 0.0 for field in ALL_FIELDS})
                 items = insert_full_set(db, "set_hells_lament")
                 result = HeroCoreSimulator(
                     minimal_core(with_ultimate=True),
@@ -140,6 +143,7 @@ class HeroCoreRuntimeFixTests(unittest.TestCase):
             db = OptimizerEquipmentDatabase(Path(directory) / "equipment.db")
             try:
                 db.initialize()
+                db.save_global_bonuses({field: 0.0 for field in ALL_FIELDS})
                 items = insert_full_set(db, "set_insight")
                 result = HeroCoreSimulator(
                     minimal_core(interval=9999.0),
@@ -299,7 +303,8 @@ class HeroCoreRuntimeFixTests(unittest.TestCase):
             stats=(EquipmentStat("S", "sub", StatType.ATK_SPEED, 100.0, 1),),
         )
         self.assertAlmostEqual(item_potential(flat, profile), 1.0, places=6)
-        self.assertGreater(item_potential(speed, profile), 1.0)
+        self.assertGreater(item_potential(speed, profile), 0.0)
+        self.assertLess(item_potential(speed, profile), 1.0)
         extra = runtime_effect(EffectType.EXTRA_DAMAGE, 600.0, trigger="on_basic_attack_damage")
         self.assertLess(effect_potential(extra, profile), 10.0)
 

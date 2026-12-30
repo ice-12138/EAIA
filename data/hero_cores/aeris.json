@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "AERIS",
+    "name": "艾瑞斯",
+    "title": "鎏金苍隼",
+    "faction": "秘法会 / 守望者小队",
+    "role": "战士",
+    "damage_type": "magic",
+    "mechanic_summary": "艾瑞斯是一名拥有极远的攻击距离的战士，有群体减速能力，可对空，可全图锁定敌人发动群体攻击。面对首领之书征服者、神器材料19~22层等怪物数量较多的环境，有着极佳群攻输出表现。",
+    "base_stats": {
+      "atk": 5008.0,
+      "hp": 22058.0,
+      "def": 3966.0,
+      "mres": 1401.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 700.0,
+      "auto_per_second": 12.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "艾瑞斯是一名拥有极远的攻击距离的战士，有群体减速能力，可对空，可全图锁定敌人发动群体攻击。面对首领之书征服者、神器材料19~22层等怪物数量较多的环境，有着极佳群攻输出表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 22058.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5008.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3966.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 1401.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 12.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 22,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "对范围内最多5名敌人造成1次120%的范围魔法伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "227101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "严惩罪恶",
+        "type": "ultimate",
+        "description": "自身伤害提升60%，攻击距离+1，终结技期间普攻可以攻击空中单位，天赋触发所需要的普攻数-2。终结技范围内会生成神圣领域。 关联效果：神圣领域：对进入的敌人附加移动速度降低50%。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 25.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322712,
+              "name": "神圣领域",
+              "description": "对进入的敌人附加移动速度降低50%。"
+            }
+          ],
+          "client_skill_id": "227102",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "天谴",
+        "type": "passive",
+        "description": "终结技开启后，每4秒触发1次天谴，造成100%的范围魔法伤害。 关联效果：天谴：全场范围内锁定一个敌人，并对其周围至多5个敌人造成1次范围魔法伤害。",
+        "coefficient": 1.0,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322711,
+              "name": "天谴",
+              "description": "全场范围内锁定一个敌人，并对其周围至多5个敌人造成1次范围魔法伤害。"
+            }
+          ],
+          "client_skill_id": "227105",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "神圣狂热",
+        "type": "passive",
+        "description": "每次触发神圣突刺，自身攻击提升10%，持续10秒。每次触发天谴，自身攻击提升10%，持续10秒。以上的攻击提升效果可以叠加。 关联效果：神圣突刺：对前方至多5个敌人造成1次范围魔法伤害，可以攻击空中目标，且神圣突刺对敌人附加10%的魔法易伤，持续3秒。；天谴：全场范围内锁定一个敌人，并对其周围至多5个敌人造成1次范围魔法伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322710,
+              "name": "神圣突刺",
+              "description": "对前方至多5个敌人造成1次范围魔法伤害，可以攻击空中目标，且神圣突刺对敌人附加10%的魔法易伤，持续3秒。"
+            },
+            {
+              "id": 322711,
+              "name": "天谴",
+              "description": "全场范围内锁定一个敌人，并对其周围至多5个敌人造成1次范围魔法伤害。"
+            }
+          ],
+          "client_skill_id": "227107",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "上阵后马上触发神圣突刺，随后每5次普攻触发神圣突刺，造成150%伤害。"
+      },
+      {
+        "level": 2,
+        "description": "上阵后马上触发神圣突刺，随后每5次普攻触发神圣突刺，造成170%伤害。"
+      },
+      {
+        "level": 3,
+        "description": "上阵后马上触发神圣突刺，随后每5次普攻触发神圣突刺，造成200%伤害。"
+      },
+      {
+        "level": 4,
+        "description": "费用-2"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会",
+        "守望者小队"
+      ],
+      "tags": [
+        "可对空",
+        "超远射程",
+        "群体魔法攻击"
+      ],
+      "cost": 22,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 13,
+      "source_hero_id": 2271
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "严惩罪恶",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 25.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：天谴、神圣狂热",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/aeris?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.342Z"
+    }
+  ]
+}

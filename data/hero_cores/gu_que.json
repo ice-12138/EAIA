@@ -1,0 +1,396 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "GU_QUE",
+    "name": "顾缺",
+    "title": "剑君",
+    "faction": "贯星之箭 / 炼狱爆破",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "顾缺是一名对单/对双核心输出射手。自身境界较低时，适合凭借高穿透、高暴伤、优异的技能循环，连续释放终结技对单体目标进行持续物理输出。自身境界较高时，适合凭借高增伤、多段攻击、物理易伤，适当释放终极技对2名敌人进行爆发输出。在单目标/双目标输出环境都有较强表现。",
+    "base_stats": {
+      "atk": 3812.0,
+      "hp": 10944.0,
+      "def": 871.0,
+      "mres": 904.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "顾缺是一名对单/对双核心输出射手。自身境界较低时，适合凭借高穿透、高暴伤、优异的技能循环，连续释放终结技对单体目标进行持续物理输出。自身境界较高时，适合凭借高增伤、多段攻击、物理易伤，适当释放终极技对2名敌人进行爆发输出。在单目标/双目标输出环境都有较强表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10944.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3812.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 871.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 904.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 12,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "对范围内最多2个敌人造成80%的伤害。优先攻击空中单位。",
+        "coefficient": 0.8,
+        "target_cap": 2,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "236401",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "一念神魔",
+        "type": "ultimate",
+        "description": "终结技开启时，自身处于元婴及以上时，会进入本我之灵；反之则移除当前所有剑心，并进入心魔业身。 关联效果：本我之灵：每次普通攻击对最多2名敌人造成2次250%的物理伤害，每6次普通攻击会对范围里最多2名敌人造成2次300%的物理伤害并附加20%的物理易伤10秒。如果处于逍遥仙境界，则会改为造成8次伤害。；心魔业身：穿透增加50%，对空中单位造成伤害增加20%，每次普通攻击会对主目标造成360%的物理伤害，每第3次普通攻击会伤害翻倍。",
+        "coefficient": 2.5,
+        "target_cap": 1,
+        "duration": 30.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323643,
+              "name": "本我之灵",
+              "description": "每次普通攻击对最多2名敌人造成2次250%的物理伤害，每6次普通攻击会对范围里最多2名敌人造成2次300%的物理伤害并附加20%的物理易伤10秒。如果处于逍遥仙境界，则会改为造成8次伤害。"
+            },
+            {
+              "id": 323642,
+              "name": "心魔业身",
+              "description": "穿透增加50%，对空中单位造成伤害增加20%，每次普通攻击会对主目标造成360%的物理伤害，每第3次普通攻击会伤害翻倍。"
+            }
+          ],
+          "client_skill_id": "236403",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "剑契共鸣",
+        "type": "passive",
+        "description": "自身周围一圈内除自己外只有2名友方时，激活效果：范围内友方进行普通攻击时，自身有20%的概率会额外召唤灵剑；他们释放终结技时，自身会额外召唤灵剑。如果自身处于心魔业身，则效果改为：自身暴击伤害增加60%，每次普通攻击回复15%的最大生命值。 关联效果：心魔业身：穿透增加50%，对空中单位造成伤害增加20%，每次普通攻击会对主目标造成360%的物理伤害，每第3次普通攻击会伤害翻倍。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323642,
+              "name": "心魔业身",
+              "description": "穿透增加50%，对空中单位造成伤害增加20%，每次普通攻击会对主目标造成360%的物理伤害，每第3次普通攻击会伤害翻倍。"
+            }
+          ],
+          "client_skill_id": "236409",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "残余剑意",
+        "type": "passive",
+        "description": "心魔业身结束后，20秒内普通攻击会额外增加1点剑心。 关联效果：心魔业身：穿透增加50%，对空中单位造成伤害增加20%，每次普通攻击会对主目标造成360%的物理伤害，每第3次普通攻击会伤害翻倍。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323642,
+              "name": "心魔业身",
+              "description": "穿透增加50%，对空中单位造成伤害增加20%，每次普通攻击会对主目标造成360%的物理伤害，每第3次普通攻击会伤害翻倍。"
+            }
+          ],
+          "client_skill_id": "236416",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "玄阙伴魔心",
+        "type": "passive",
+        "description": "英雄图鉴激活月魄仙子素雪魄后，【心魔业身】状态下，每次普通攻击有20%概率额外造成一次150%的伤害。",
+        "coefficient": 1.5,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "236490",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "玄阙伴魔心",
+        "type": "bond",
+        "description": "英雄图鉴激活月魄仙子素雪魄后，心魔业身状态下，每次普通攻击有20%概率额外造成一次150%的伤害。 关联效果：心魔业身：穿透增加50%，对空中单位造成伤害增加20%，每次普通攻击会对主目标造成360%的物理伤害，每第3次普通攻击会伤害翻倍。",
+        "coefficient": 1.5,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323642,
+              "name": "心魔业身",
+              "description": "穿透增加50%，对空中单位造成伤害增加20%，每次普通攻击会对主目标造成360%的物理伤害，每第3次普通攻击会伤害翻倍。"
+            }
+          ],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每次普通攻击都会增加1点剑心，每次到50点剑心就会突破修真境界。"
+      },
+      {
+        "level": 2,
+        "description": "每次普通攻击都会增加1点剑心，每次到50点剑心就会突破修真境界。每获得10点剑心会额外召唤1把灵剑。"
+      },
+      {
+        "level": 3,
+        "description": "每次普通攻击都会增加1点剑心，每次到50点剑心就会突破修真境界。每获得10点剑心会额外召唤1把灵剑。增加终结技心魔业身10秒持续时间。"
+      },
+      {
+        "level": 4,
+        "description": "修真境界未达到元婴及以上时，25点剑心及以上释放终结技会额外回复30%的怒气。"
+      },
+      {
+        "level": 5,
+        "description": "突破境界上限飞升逍遥仙。自身若处于非领主阵营小队时，自身全属性提升25%。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "贯星之箭",
+        "炼狱爆破"
+      ],
+      "tags": [
+        "可对空",
+        "进攻驱散",
+        "无视防御",
+        "单体物理攻击"
+      ],
+      "cost": 12,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 6,
+      "source_hero_id": 2364
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 0.8,
+      "hit_count": 1,
+      "target_cap": 2,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "一念神魔",
+      "kind": "ultimate",
+      "coefficient": 2.5,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 30.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：剑契共鸣、残余剑意、玄阙伴魔心、玄阙伴魔心",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/gu-shi?lang=zh",
+      "updated_at": "2026-12-16T12:52:52.055Z"
+    }
+  ]
+}

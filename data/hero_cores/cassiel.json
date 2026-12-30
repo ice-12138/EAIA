@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "CASSIEL",
+    "name": "卡西尔",
+    "title": "裁决之刃",
+    "faction": "至高仲裁者 / 北境王座",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "卡西尔拥有无视防御的超高单体输出，能对友方英雄提供高额承伤，能对敌方施加眩晕、伤害降低效果。面对泰坦废墟等对输出与承伤需求压力较大的环境中，卡西尔在攻防两端都有绝佳表现。",
+    "base_stats": {
+      "atk": 6444.0,
+      "hp": 31497.0,
+      "def": 2289.0,
+      "mres": 493.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 600.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "卡西尔拥有无视防御的超高单体输出，能对友方英雄提供高额承伤，能对敌方施加眩晕、伤害降低效果。面对泰坦废墟等对输出与承伤需求压力较大的环境中，卡西尔在攻防两端都有绝佳表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 31497.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 6444.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2289.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 493.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成1次120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231201",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "仲裁之剑",
+        "type": "skill",
+        "description": "对范围内1名敌人造成400%的无视防御的伤害并附加【眩晕】。使用终结技后若范围内存在敌人，消耗1层【圣印】并回复50%怒气。\n周围一圈存在3名友方英雄时，终结技升级为【天罚之剑】。 满级升级：终结技首击伤害+150%；天罚之剑的追击伤害+150%；终结技首击伤害+150%；技能消耗-100",
+        "coefficient": 8.5,
+        "target_cap": 1,
+        "duration": 1.5,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231203",
+          "hit_count": 1,
+          "cooldown": 500.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "仲裁之剑",
+        "type": "ultimate",
+        "description": "对范围内1名敌人造成700%的无视防御的伤害并附加眩晕。使用终结技后若范围内存在敌人，消耗1层圣印并回复50%怒气。\n周围一圈存在3名友方英雄时，终结技升级为天罚之剑。 关联效果：眩晕：处于眩晕状态，无法行动；圣印：每消耗1层会使20秒内终结技的伤害提升20%，最多叠加3层。；天罚之剑：对范围内1个敌人造成700%的无视防御的物理伤害并在短时间后对范围内生命百分比最低的1个敌人造成350%的同类型伤害，两次伤害分别附加1秒晕眩。使用终结技后若范围内存在敌人，消耗1枚圣印并回复50%怒气。",
+        "coefficient": 7.0,
+        "target_cap": 1,
+        "duration": 2.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200022,
+              "name": "眩晕",
+              "description": "处于眩晕状态，无法行动"
+            },
+            {
+              "id": 323120,
+              "name": "圣印",
+              "description": "每消耗1层会使20秒内终结技的伤害提升20%，最多叠加3层。"
+            },
+            {
+              "id": 323124,
+              "name": "天罚之剑",
+              "description": "对范围内1个敌人造成700%的无视防御的物理伤害并在短时间后对范围内生命百分比最低的1个敌人造成350%的同类型伤害，两次伤害分别附加1秒晕眩。使用终结技后若范围内存在敌人，消耗1枚圣印并回复50%怒气。"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "迅捷正义",
+        "type": "passive",
+        "description": "使用终结技后消耗圣印恢复的怒气增加50%。天罚之剑的追击额外附加伤害降低。终结技范围内没有敌人时，每秒额外回复20点怒气。 关联效果：圣印：每消耗1层会使20秒内终结技的伤害提升20%，最多叠加3层。；天罚之剑：对范围内1个敌人造成400%的无视防御的物理伤害并在短时间后对范围内生命百分比最低的1个敌人造成200%的同类型伤害，两次伤害分别附加1秒晕眩。使用终结技后若范围内存在敌人，消耗1枚圣印并回复50%怒气。；伤害降低：伤害降低30%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323120,
+              "name": "圣印",
+              "description": "每消耗1层会使20秒内终结技的伤害提升20%，最多叠加3层。"
+            },
+            {
+              "id": 323121,
+              "name": "天罚之剑",
+              "description": "对范围内1个敌人造成400%的无视防御的物理伤害并在短时间后对范围内生命百分比最低的1个敌人造成200%的同类型伤害，两次伤害分别附加1秒晕眩。使用终结技后若范围内存在敌人，消耗1枚圣印并回复50%怒气。"
+            },
+            {
+              "id": 200048,
+              "name": "伤害降低",
+              "description": "伤害降低30%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "231205",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "强固祝福",
+        "type": "passive",
+        "description": "分担前方一格的友方单位所受伤害的50%，且自身获得物理减伤和魔法减伤。不会分担致命伤害。 关联效果：物理减伤：物理减伤增加20%，同类效果取最高；魔法减伤：魔法减伤增加20%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100118,
+              "name": "物理减伤",
+              "description": "物理减伤增加20%，同类效果取最高"
+            },
+            {
+              "id": 100121,
+              "name": "魔法减伤",
+              "description": "魔法减伤增加20%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "231207",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231298",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每60秒获得1层圣印。"
+      },
+      {
+        "level": 2,
+        "description": "每60秒获得1层圣印。终结技范围内每有1个友方就使圣印的自然获取速度提高30%（3个友方时到达上限）。"
+      },
+      {
+        "level": 3,
+        "description": "每60秒获得1层圣印。终结技范围内每有1个友方就使圣印的自然获取速度提高30%（3个友方时到达上限）。自身和受强固祝福影响的友方单位每次受到伤害可使获得下一层圣印的剩余时间降低5秒。"
+      },
+      {
+        "level": 4,
+        "description": "上阵时获得3层圣印。消耗圣印时，自身攻击力提升5%，持续20秒，最多叠3层。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "至高仲裁者",
+        "北境王座"
+      ],
+      "tags": [
+        "强控制",
+        "队友保护",
+        "单体物理攻击"
+      ],
+      "cost": 19,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2312
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "仲裁之剑",
+      "kind": "ultimate",
+      "coefficient": 7.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 2.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "仲裁之剑",
+      "kind": "skill",
+      "coefficient": 8.5,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 1.5,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 500.0,
+      "initial_cooldown": 500.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：迅捷正义、强固祝福、伤害提升：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：仲裁之剑、仲裁之剑",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/cassiel?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.898Z"
+    }
+  ]
+}

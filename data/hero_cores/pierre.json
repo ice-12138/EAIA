@@ -1,0 +1,457 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "PIERRE",
+    "name": "皮埃尔",
+    "title": "魂灵画匠",
+    "faction": "混沌征服者 / 诅咒神教",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "皮埃尔可以根据战场情况召唤多种召唤物应对。在获得激励、穿透或增伤等增益效果后，皮埃尔能召唤出属性更为强力的渊紫巨像，集群体输出、减速、阻挡、全图作战多重效果于一身。配合貂蝉、杜尔伽、别西卡等辅助英雄能实现召唤输出增益最大化。",
+    "base_stats": {
+      "atk": 5084.0,
+      "hp": 10822.0,
+      "def": 734.0,
+      "mres": 2357.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "皮埃尔可以根据战场情况召唤多种召唤物应对。在获得激励、穿透或增伤等增益效果后，皮埃尔能召唤出属性更为强力的渊紫巨像，集群体输出、减速、阻挡、全图作战多重效果于一身。配合貂蝉、杜尔伽、别西卡等辅助英雄能实现召唤输出增益最大化。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10822.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5084.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 734.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2357.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 15,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "作画",
+        "type": "basic",
+        "description": "持续作画，每5次普通攻击后对自身造成当前30%的生命扣除，获得一幅画作，并恢复20点怒气。最多同时存在3幅完成的画作。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            }
+          ],
+          "client_skill_id": "230001",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "绘生",
+        "type": "skill",
+        "description": "立即对自身造成当前50%的【生命扣除】，并准备一个【画灵·渊紫巨像】。若场上已存在【画灵·渊紫巨像】，则改为延长【画灵·渊紫巨像】持续时间10秒，并降低所有自身画灵召唤物15%攻击间隔，持续10秒。 满级升级：延长持续时间+2.5秒；攻击间隔降低持续时间+5秒；延长持续时间+2.5秒；技能消耗-100",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230003",
+          "hit_count": 1,
+          "cooldown": 800.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "绘生",
+        "type": "ultimate",
+        "description": "立即对自身造成当前50%的生命扣除，并准备一个画灵·渊紫巨像。若场上已存在画灵·渊紫巨像，则改为延长画灵·渊紫巨像持续时间15秒，并降低所有自身画灵召唤物15%攻击间隔，持续15秒。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。；画灵·渊紫巨像：可选择位置上阵的召唤单位。继承主人110%的生命值及100%的其他属性，阻挡数为3，每次普攻对最多10名敌人造成130%的范围魔法伤害。范围内只有1名敌人时伤害倍率提升20%。每5秒驱散自身负面效果。不可攻击空中单位。持续30秒后会自然消亡。剩余存活时间在攻击范围内没有敌人时不会减少。场上最多同时存在1个。",
+        "coefficient": 1.3,
+        "target_cap": null,
+        "duration": 15.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            },
+            {
+              "id": 323003,
+              "name": "画灵·渊紫巨像",
+              "description": "可选择位置上阵的召唤单位。继承主人110%的生命值及100%的其他属性，阻挡数为3，每次普攻对最多10名敌人造成130%的范围魔法伤害。范围内只有1名敌人时伤害倍率提升20%。每5秒驱散自身负面效果。不可攻击空中单位。持续30秒后会自然消亡。剩余存活时间在攻击范围内没有敌人时不会减少。场上最多同时存在1个。"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "罩染",
+        "type": "passive",
+        "description": "画灵·渊紫巨像攻击时提升其自身2%范围伤害、最大生命值、防御及魔抗，最多叠加14层。任意画灵召唤物攻击时，延长画灵·渊紫巨像持续时间0.6秒。 关联效果：画灵·渊紫巨像：可选择位置上阵的召唤单位。继承主人110%的生命值及100%的其他属性，阻挡数为3，每次普攻对最多10名敌人造成130%的范围魔法伤害。范围内只有1名敌人时伤害倍率提升20%。每5秒驱散自身负面效果。不可攻击空中单位。持续30秒后会自然消亡。剩余存活时间在攻击范围内没有敌人时不会减少。场上最多同时存在1个。",
+        "coefficient": 0.02,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323003,
+              "name": "画灵·渊紫巨像",
+              "description": "可选择位置上阵的召唤单位。继承主人110%的生命值及100%的其他属性，阻挡数为3，每次普攻对最多10名敌人造成130%的范围魔法伤害。范围内只有1名敌人时伤害倍率提升20%。每5秒驱散自身负面效果。不可攻击空中单位。持续30秒后会自然消亡。剩余存活时间在攻击范围内没有敌人时不会减少。场上最多同时存在1个。"
+            }
+          ],
+          "client_skill_id": "230005",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "聚焦",
+        "type": "passive",
+        "description": "画灵·渊紫巨像攻击范围内的画灵·孔雀绿和画灵·钴蓝攻击时忽略目标25%的魔抗，且为画灵·渊紫巨像回复其最大生命值2%的生命。 关联效果：画灵·渊紫巨像：可选择位置上阵的召唤单位。继承主人110%的生命值及100%的其他属性，阻挡数为3，每次普攻对最多10名敌人造成130%的范围魔法伤害。范围内只有1名敌人时伤害倍率提升20%。每5秒驱散自身负面效果。不可攻击空中单位。持续30秒后会自然消亡。剩余存活时间在攻击范围内没有敌人时不会减少。场上最多同时存在1个。；画灵·孔雀绿：继承主人100%的属性，攻击主人攻击范围里的敌人，每次攻击对1名敌人造成70%的魔法伤害。不可攻击空中单位。持续15秒后会自然消亡。；画灵·钴蓝：继承主人100%的属性，攻击主人攻击范围里的敌人，每次攻击对最多5名敌人造成70%的范围魔法伤害。不可攻击空中单位。持续15秒后会自然消亡。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323003,
+              "name": "画灵·渊紫巨像",
+              "description": "可选择位置上阵的召唤单位。继承主人110%的生命值及100%的其他属性，阻挡数为3，每次普攻对最多10名敌人造成130%的范围魔法伤害。范围内只有1名敌人时伤害倍率提升20%。每5秒驱散自身负面效果。不可攻击空中单位。持续30秒后会自然消亡。剩余存活时间在攻击范围内没有敌人时不会减少。场上最多同时存在1个。"
+            },
+            {
+              "id": 323001,
+              "name": "画灵·孔雀绿",
+              "description": "继承主人100%的属性，攻击主人攻击范围里的敌人，每次攻击对1名敌人造成70%的魔法伤害。不可攻击空中单位。持续15秒后会自然消亡。"
+            },
+            {
+              "id": 323002,
+              "name": "画灵·钴蓝",
+              "description": "继承主人100%的属性，攻击主人攻击范围里的敌人，每次攻击对最多5名敌人造成70%的范围魔法伤害。不可攻击空中单位。持续15秒后会自然消亡。"
+            }
+          ],
+          "client_skill_id": "230007",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "光谱同调",
+        "type": "passive",
+        "description": "图鉴激活灵彩绮梦罗莎莉娅时,罩染的属性提升上限额外提升6层。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230090",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "光谱同调",
+        "type": "bond",
+        "description": "图鉴激活灵彩绮梦罗莎莉娅时,罩染的属性提升上限额外提升6层。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230098",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_8",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "上阵时对自身造成当前50%生命值的生命扣除。每隔3秒，根据普通攻击范围内的敌人数量从完成的画作中召唤一只画灵，若范围内的敌人数量为1名则召唤画灵·孔雀绿，超过1名则召唤画灵·钴蓝。场上画灵·孔雀绿和画灵·钴蓝的召唤总数上限为2名。"
+      },
+      {
+        "level": 2,
+        "description": "$54"
+      },
+      {
+        "level": 3,
+        "description": "$55"
+      },
+      {
+        "level": 4,
+        "description": "画灵·渊紫巨像获得14层罩染属性提升后，额外获得聚焦的效果"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者",
+        "诅咒神教"
+      ],
+      "tags": [
+        "超远射程",
+        "召唤",
+        "群体魔法攻击",
+        "单体魔法攻击"
+      ],
+      "cost": 15,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2300
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "作画",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "绘生",
+      "kind": "ultimate",
+      "coefficient": 1.3,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 15.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "绘生",
+      "kind": "skill",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 10.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 800.0,
+      "initial_cooldown": 800.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：罩染、聚焦、光谱同调、光谱同调、费用降低：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：绘生、绘生",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/pierre?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.822Z"
+    }
+  ]
+}

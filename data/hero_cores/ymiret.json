@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "YMIRET",
+    "name": "伊米莱特",
+    "title": "冰封古龙",
+    "faction": "不可名者",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "伊米莱特自身免疫冰冻、拥有极大的攻击范围。鳞甲能提供高额增伤与减伤，无视防御与深寒可以使其打出优秀的AOE输出和控制效果，在竞技场群体挑战等群攻环境中表现极为出色。伊米莱特还可进行物魔切换，并为所有友方英雄增加伤害。当图鉴激活阿诺莱后，伊米莱特受到致死伤害后还会复活。",
+    "base_stats": {
+      "atk": 4718.0,
+      "hp": 17764.0,
+      "def": 2820.0,
+      "mres": 888.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "伊米莱特自身免疫冰冻、拥有极大的攻击范围。鳞甲能提供高额增伤与减伤，无视防御与深寒可以使其打出优秀的AOE输出和控制效果，在竞技场群体挑战等群攻环境中表现极为出色。伊米莱特还可进行物魔切换，并为所有友方英雄增加伤害。当图鉴激活阿诺莱后，伊米莱特受到致死伤害后还会复活。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 17764.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4718.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2820.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 888.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 8.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "对目标及其周围最多5名敌人造成100%的范围伤害，可以攻击空中单位。",
+        "coefficient": 1.0,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "217401",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "霜天龙威",
+        "type": "ultimate",
+        "description": "开启后，飞向空中，攻击范围扩大，阻挡值变为0。攻击转为魔法伤害的冰霜吐息，对目标及其周围最多8名敌人造成180%的范围魔法伤害并附加1层深寒，技能持续期间天赋范围内的友方单位免疫冰冻。 关联效果：深寒：降低25%移动速度，可叠加，最多叠加3层，同类减速效果取最高。达到3层时会转化为冰冻目标2秒。；免疫冰冻：免疫冰冻效果，不可被驱散",
+        "coefficient": 1.8,
+        "target_cap": 8,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321740,
+              "name": "深寒",
+              "description": "降低25%移动速度，可叠加，最多叠加3层，同类减速效果取最高。达到3层时会转化为冰冻目标2秒。"
+            },
+            {
+              "id": 100219,
+              "name": "免疫冰冻",
+              "description": "免疫冰冻效果，不可被驱散"
+            }
+          ],
+          "client_skill_id": "217403",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_2",
+        "name": "为你而战，我的女士",
+        "type": "bond",
+        "description": "英雄图鉴激活阿诺菈后，深寒有20%的概率额外附加1层。自身首次受到致死伤害时清空所有怒气，随后会化作龙蛋。 关联效果：深寒：降低25%移动速度，可叠加，最多叠加3层，同类减速效果取最高。达到3层时会转化为冰冻目标2秒。；龙蛋：继承自身50%最大生命值，持续期间降低1点阻挡值且无法获得怒气，被击杀时对自身周围最多10个敌方单位造成1次200%的范围伤害并冰冻1秒。若20秒后未被击杀则英雄会重新复活。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321740,
+              "name": "深寒",
+              "description": "降低25%移动速度，可叠加，最多叠加3层，同类减速效果取最高。达到3层时会转化为冰冻目标2秒。"
+            },
+            {
+              "id": 321742,
+              "name": "龙蛋",
+              "description": "继承自身50%最大生命值，持续期间降低1点阻挡值且无法获得怒气，被击杀时对自身周围最多10个敌方单位造成1次200%的范围伤害并冰冻1秒。若20秒后未被击杀则英雄会重新复活。"
+            }
+          ],
+          "client_skill_id": "217466",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "冰息刺骨",
+        "type": "passive",
+        "description": "攻击被冰冻的目标时无视其25%防御，场上所有敌人的深寒触发冰冻时会基于冰冻时间追加100%至450%之间的魔法伤害，冰冻时间4.5秒时达到伤害上限。 关联效果：冰冻：处于冰冻状态，无法行动；深寒：降低25%移动速度，可叠加，最多叠加3层，同类减速效果取最高。达到3层时会转化为冰冻目标2秒。",
+        "coefficient": 1.0,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200041,
+              "name": "冰冻",
+              "description": "处于冰冻状态，无法行动"
+            },
+            {
+              "id": 321740,
+              "name": "深寒",
+              "description": "降低25%移动速度，可叠加，最多叠加3层，同类减速效果取最高。达到3层时会转化为冰冻目标2秒。"
+            }
+          ],
+          "client_skill_id": "217406",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "冰鳞护甲",
+        "type": "passive",
+        "description": "登场时自身获得6层鳞甲，拥有鳞甲时对距离越近的敌人造成伤害越高，最高增加30%。受到伤害时会减少1层鳞甲，每1秒最多减少1层。终结技结束时恢复所有鳞甲。 关联效果：鳞甲：每层增加5%伤害和5%所有减伤",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321741,
+              "name": "鳞甲",
+              "description": "每层增加5%伤害和5%所有减伤"
+            }
+          ],
+          "client_skill_id": "217408",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "为你而战，我的女士",
+        "type": "passive",
+        "description": "英雄图鉴激活阿诺菈后，【深寒】有20%的概率额外附加1层。自身首次受到足以使生命值降至0的伤害时清空所有怒气，随后会化作【龙蛋】。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "217490",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "古老之血",
+        "type": "passive",
+        "description": "编队所有成员造成伤害提升4%",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "登场时展开冰霜领域：对自身周围2格范围内的所有敌人附加减速，且使其受到冰冻的持续时间延长40%，最多延长1.5秒。在冰霜领域中，对正在冰冻的目标施加深寒会造成1次100%的魔法伤害。"
+      },
+      {
+        "level": 2,
+        "description": "登场时展开冰霜领域：对自身周围2格范围内的所有敌人附加减速，且使其受到冰冻的持续时间延长40%，最多延长1.5秒。在冰霜领域中，对正在冰冻的目标施加深寒会造成1次100%的魔法伤害。自身免疫冰冻。"
+      },
+      {
+        "level": 3,
+        "description": "终结技开启时，对范围内最多10名敌人造成一次280%的伤害并附加2秒冰冻"
+      },
+      {
+        "level": 4,
+        "description": "攻击+5%"
+      },
+      {
+        "level": 5,
+        "description": "非终结技期间，普攻也有30%概率触发深寒，且天赋范围内深寒的持续时间增加2秒"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "不可名者"
+      ],
+      "tags": [
+        "可对空",
+        "强控制",
+        "群体魔法攻击",
+        "群体物理攻击"
+      ],
+      "cost": 20,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2174
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 8.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "霜天龙威",
+      "kind": "ultimate",
+      "coefficient": 1.8,
+      "hit_count": 1,
+      "target_cap": 8,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "magic",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：为你而战，我的女士、冰息刺骨、冰鳞护甲、为你而战，我的女士、古老之血",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：霜天龙威",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/ymiret?lang=zh",
+      "updated_at": "2026-12-23T11:35:58.960Z"
+    }
+  ]
+}

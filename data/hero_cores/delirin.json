@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "DELIRIN",
+    "name": "德蕾琳",
+    "title": "余焰之鳞",
+    "faction": "北境王座 / 守望者小队",
+    "role": "守护者",
+    "damage_type": "physical",
+    "mechanic_summary": "德蕾琳是一名能兼顾范围减伤、降低最终伤害、治疗等多重作用的优秀守护者。其终结技溢出的治疗量还可转化为护盾，在巨龙遗迹深渊I、马尔里克的终极试练等生存压力较大的挑战中，具有十分重要的地位。",
+    "base_stats": {
+      "atk": 2923.0,
+      "hp": 25392.0,
+      "def": 3248.0,
+      "mres": 2923.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.4
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "德蕾琳是一名能兼顾范围减伤、降低最终伤害、治疗等多重作用的优秀守护者。其终结技溢出的治疗量还可转化为护盾，在巨龙遗迹深渊I、马尔里克的终极试练等生存压力较大的挑战中，具有十分重要的地位。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 25392.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2923.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3248.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2923.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.4,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 9.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 3,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "单体治疗",
+        "type": "basic",
+        "description": "对范围内1名友方施加120%治疗倍率的基于生命的治疗。阻挡到敌人时，攻击1名阻挡的敌人，造成120%伤害，并对1名范围内的友方施加80%治疗倍率的基于生命的治疗。 关联效果：基于生命的治疗：根据目标最大生命值和自身最大生命值恢复生命",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310002,
+              "name": "基于生命的治疗",
+              "description": "根据目标最大生命值和自身最大生命值恢复生命"
+            }
+          ],
+          "client_skill_id": "231701",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "龙裔圣誓",
+        "type": "ultimate",
+        "description": "消耗全部龙血威能，为范围内自己和友方造成一次150%治疗倍率的治疗，另外每层消耗的龙血威能，会使治疗倍率额外提升30%。溢出的治疗值的60%会转化为护盾，持续10秒。 关联效果：龙血威能：范围内友方每受到10次伤害，可以为自身附加1层龙血威能，最多附加5层。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 3.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323170,
+              "name": "龙血威能",
+              "description": "范围内友方每受到10次伤害，可以为自身附加1层龙血威能，最多附加5层。"
+            }
+          ],
+          "client_skill_id": "231702",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "逆鳞屏障",
+        "type": "passive",
+        "description": "终结技释放后10秒内，对终结技范围内友方附加最终伤害减免。 关联效果：最终伤害减免：受到的最终伤害减免30%，只会受到70%的伤害，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100248,
+              "name": "最终伤害减免",
+              "description": "受到的最终伤害减免30%，只会受到70%的伤害，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "231704",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "蜕生之誓",
+        "type": "passive",
+        "description": "自身受到致死伤害时，消耗掉全部龙血威能，每层龙血威能为自身提供20%的生命值。触发间隔60秒。 关联效果：龙血威能：范围内友方每受到10次伤害，可以为自身附加1层龙血威能，最多附加5层。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323170,
+              "name": "龙血威能",
+              "description": "范围内友方每受到10次伤害，可以为自身附加1层龙血威能，最多附加5层。"
+            }
+          ],
+          "client_skill_id": "231706",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "基于生命属性计算伤害。对终结技范围内友方附加受到范围伤害降低，范围内友方受到伤害，会转化为自身的龙血威能。"
+      },
+      {
+        "level": 2,
+        "description": "终结技范围变大，终结技释放后为终结技范围内友方附加伤害提升"
+      },
+      {
+        "level": 3,
+        "description": "所有减伤+8%"
+      },
+      {
+        "level": 4,
+        "description": "释放5层龙血威能的终结技可以永久提升自身10%最大生命，最多提升3次"
+      },
+      {
+        "level": 5,
+        "description": "生命+1200"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "北境王座",
+        "守望者小队"
+      ],
+      "tags": [
+        "队友增益",
+        "单体治疗"
+      ],
+      "cost": 18,
+      "block": 3,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2317
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "单体治疗",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "龙裔圣誓",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 3.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：逆鳞屏障、蜕生之誓",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：龙裔圣誓",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/draelyn?lang=zh",
+      "updated_at": "2026-12-23T11:36:01.901Z"
+    }
+  ]
+}

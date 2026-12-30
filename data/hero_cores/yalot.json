@@ -1,0 +1,420 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "YALOT",
+    "name": "亚洛特",
+    "title": "断罪炼狱",
+    "faction": "炼狱爆破 / 诅咒神教",
+    "role": "守护者",
+    "damage_type": "magic",
+    "mechanic_summary": "亚洛特是一名集高阻挡、强生存、强控制于一身的优秀前排承伤英雄。其独特的伤害复制机制，能大幅强化群攻阵容应对精英敌人的能力。亚洛特还能附加多层灼烧，能与炼狱阵营队友配合，应对巨龙遗迹深渊等单体BOSS环境。",
+    "base_stats": {
+      "atk": 2786.0,
+      "hp": 29599.0,
+      "def": 4017.0,
+      "mres": 888.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "tank",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "亚洛特是一名集高阻挡、强生存、强控制于一身的优秀前排承伤英雄。其独特的伤害复制机制，能大幅强化群攻阵容应对精英敌人的能力。亚洛特还能附加多层灼烧，能与炼狱阵营队友配合，应对巨龙遗迹深渊等单体BOSS环境。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 29599.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 2786.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 4017.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 888.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 4.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 9.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 4,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成120%魔法伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231801",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "悔恨囚笼",
+        "type": "ultimate",
+        "description": "开启后，锁魂炼狱范围扩大，自身阻挡+2，根据范围内携带灼烧的敌人数量向携带断罪的目标附加等量灼烧，最多5个。随后牵引范围内最多5名地面敌人，造成400%范围伤害并附加眩晕。技能持续的15秒内，首次受到致命伤害会获得持续5秒的不灭状态。 关联效果：锁魂炼狱：范围内敌人移动速度降低25%。；灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存；断罪：锁魂炼狱内其他敌人受到伤害时，携带者也会受到该次伤害15%的伤害，最大不超过英雄自身最大生命值的500%。不可被驱散，与裁决之链效果不可共存。；眩晕：处于眩晕状态，无法行动；不灭状态：受到任何伤害不会死亡",
+        "coefficient": 4.0,
+        "target_cap": 5,
+        "duration": 15.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323180,
+              "name": "锁魂炼狱",
+              "description": "范围内敌人移动速度降低25%。"
+            },
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            },
+            {
+              "id": 323181,
+              "name": "断罪",
+              "description": "锁魂炼狱内其他敌人受到伤害时，携带者也会受到该次伤害15%的伤害，最大不超过英雄自身最大生命值的500%。不可被驱散，与裁决之链效果不可共存。"
+            },
+            {
+              "id": 200022,
+              "name": "眩晕",
+              "description": "处于眩晕状态，无法行动"
+            },
+            {
+              "id": 320250,
+              "name": "不灭状态",
+              "description": "受到任何伤害不会死亡"
+            }
+          ],
+          "client_skill_id": "231803",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "断誓重击",
+        "type": "skill",
+        "description": "每15秒，下一次普攻对最多5名敌人造成250%范围伤害并附加眩晕。剩余冷却时间大于5秒时，自身每次获得生命回复减少此技能1.5秒冷却时间。 关联效果：眩晕：处于眩晕状态，无法行动",
+        "coefficient": 2.5,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200022,
+              "name": "眩晕",
+              "description": "处于眩晕状态，无法行动"
+            }
+          ],
+          "client_skill_id": "231806",
+          "hit_count": 1,
+          "cooldown": 15.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "冥火噬魂",
+        "type": "skill",
+        "description": "每4秒，对锁魂炼狱内最多8名敌人造成250%伤害，每命中1名敌人回复自身2%最大生命值。锁魂炼狱内的敌人每携带1个灼烧，此次回复量提升10%，最多提升100%。 关联效果：锁魂炼狱：范围内敌人移动速度降低25%。；灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存",
+        "coefficient": 2.5,
+        "target_cap": 8,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323180,
+              "name": "锁魂炼狱",
+              "description": "范围内敌人移动速度降低25%。"
+            },
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            }
+          ],
+          "client_skill_id": "231808",
+          "hit_count": 1,
+          "cooldown": 4.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "上场后，在自身周围生成锁魂炼狱。锁魂炼狱内生命上限最高的敌人会被附加断罪。"
+      },
+      {
+        "level": 2,
+        "description": "上场后，在自身周围生成锁魂炼狱。锁魂炼狱内生命上限最高的敌人会被附加断罪。自身对锁魂炼狱内的敌人持续附加灼烧。"
+      },
+      {
+        "level": 3,
+        "description": "锁魂炼狱对其中的敌人附加魔法易伤。"
+      },
+      {
+        "level": 4,
+        "description": "生命+1200"
+      },
+      {
+        "level": 5,
+        "description": "冥火噬魂命中携带断罪的敌人时，额外造成3次伤害和回复效果。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "炼狱爆破",
+        "诅咒神教"
+      ],
+      "tags": [
+        "生存",
+        "高阻挡",
+        "强控制"
+      ],
+      "cost": 19,
+      "block": 4,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2318
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 4.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "悔恨囚笼",
+      "kind": "ultimate",
+      "coefficient": 4.0,
+      "hit_count": 1,
+      "target_cap": 5,
+      "duration": 15.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "断誓重击",
+      "kind": "skill",
+      "coefficient": 2.5,
+      "hit_count": 1,
+      "target_cap": 5,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 15.0,
+      "initial_cooldown": 15.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "auto_skill_2": {
+      "id": "auto_skill_2",
+      "name": "冥火噬魂",
+      "kind": "skill",
+      "coefficient": 2.5,
+      "hit_count": 1,
+      "target_cap": 8,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 4.0,
+      "initial_cooldown": 4.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：悔恨囚笼、断誓重击",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/knight-arlott?lang=zh",
+      "updated_at": "2026-08-23T23:09:06.622Z"
+    }
+  ]
+}

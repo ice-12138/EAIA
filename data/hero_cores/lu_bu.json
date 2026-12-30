@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "LU_BU",
+    "name": "吕布",
+    "title": "飞将",
+    "faction": "混沌征服者 / 北境王座",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "吕布拥有较远的攻击距离、超高的伤害倍率、低生命值时的高额伤害增益，还能变身进入独立生命值的万人敌状态，透过高额攻击力打出群体攻击输出。极其适合首领之书征服者挑战、竞技场群体挑战等怪物较多的场景。",
+    "base_stats": {
+      "atk": 5418.0,
+      "hp": 19937.0,
+      "def": 3078.0,
+      "mres": 579.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 800.0,
+      "auto_per_second": 12.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "吕布拥有较远的攻击距离、超高的伤害倍率、低生命值时的高额伤害增益，还能变身进入独立生命值的万人敌状态，透过高额攻击力打出群体攻击输出。极其适合首领之书征服者挑战、竞技场群体挑战等怪物较多的场景。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 19937.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5418.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 3078.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 579.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 12.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 7.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对最多5名敌人造成120%的范围伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231101",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "人中吕布",
+        "type": "ultimate",
+        "description": "立即进入万人敌。蓄力最大时，立即进入万人敌并获得额外强化：自身攻击提升40%，裂天戟触发间隔额外减少3秒。 关联效果：万人敌：该形态拥有独立生命值且初始只有35%的生命值，并获得自身最大生命值50%的护盾15秒，触发裂天戟时会附加50%的减速3秒。该状态下受到致死伤害时，会退出该形态并再次获得自身最大生命值50%的护盾15秒。；裂天戟：对前方较大范围内最多10个敌人造成320%的范围伤害。",
+        "coefficient": 3.2,
+        "target_cap": 1,
+        "duration": 25.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323111,
+              "name": "万人敌",
+              "description": "该形态拥有独立生命值且初始只有35%的生命值，并获得自身最大生命值50%的护盾15秒，触发裂天戟时会附加50%的减速3秒。该状态下受到致死伤害时，会退出该形态并再次获得自身最大生命值50%的护盾15秒。"
+            },
+            {
+              "id": 323110,
+              "name": "裂天戟",
+              "description": "对前方较大范围内最多10个敌人造成320%的范围伤害。"
+            }
+          ],
+          "client_skill_id": "231102",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "飞将破军",
+        "type": "passive",
+        "description": "非万人敌下，自身攻击敌人会获得1.5%的怒气，自身每受到累计自身最大生命值20%的伤害会获得2%的怒气。自身当前生命值低于50%时上述两个效果翻倍。 关联效果：万人敌：该形态拥有独立生命值且初始只有35%的生命值，并获得自身最大生命值50%的护盾15秒，触发裂天戟时会附加50%的减速3秒。该状态下受到致死伤害时，会退出该形态并再次获得自身最大生命值50%的护盾15秒。",
+        "coefficient": 0.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323111,
+              "name": "万人敌",
+              "description": "该形态拥有独立生命值且初始只有35%的生命值，并获得自身最大生命值50%的护盾15秒，触发裂天戟时会附加50%的减速3秒。该状态下受到致死伤害时，会退出该形态并再次获得自身最大生命值50%的护盾15秒。"
+            }
+          ],
+          "client_skill_id": "231105",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "盖世无双",
+        "type": "passive",
+        "description": "自身生命值低于65%时伤害提升30%，周围两格内每有一个生命值低于65%的友方，自身伤害提升10%，至多提升30%。场上自身或友方生命值首次低于65%时自身会获得30%的怒气。",
+        "coefficient": 0.65,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231106",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "无俦雄心·断",
+        "type": "passive",
+        "description": "图鉴激活闭月貂蝉之后，自身上场获得【万人敌】和自身终结技人中吕布额外强化的持续时间增加15秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231190",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "231198",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "无俦雄心·断",
+        "type": "bond",
+        "description": "图鉴激活闭月貂蝉之后，自身上场获得万人敌和自身终结技人中吕布额外强化的持续时间增加15秒。 关联效果：万人敌：该形态拥有独立生命值且初始只有35%的生命值，并获得自身最大生命值50%的护盾15秒，触发裂天戟时会附加50%的减速3秒。该状态下受到致死伤害时，会退出该形态并再次获得自身最大生命值50%的护盾15秒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323111,
+              "name": "万人敌",
+              "description": "该形态拥有独立生命值且初始只有35%的生命值，并获得自身最大生命值50%的护盾15秒，触发裂天戟时会附加50%的减速3秒。该状态下受到致死伤害时，会退出该形态并再次获得自身最大生命值50%的护盾15秒。"
+            }
+          ],
+          "client_skill_id": "w6",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每隔12秒，自身造成15%当前生命值的生命扣除，将普通攻击改为裂天戟。上场后立即进入万人敌并获得自身终结技人中吕布的额外强化，持续期间无法释放终结技。"
+      },
+      {
+        "level": 2,
+        "description": "每隔12秒，自身造成15%当前生命值的生命扣除，将普通攻击改为裂天戟。上场后立即进入万人敌并获得自身终结技人中吕布的额外强化，持续期间无法释放终结技。自身生命值低于65%时，裂天戟触发间隔减少2秒"
+      },
+      {
+        "level": 3,
+        "description": "普通攻击距离增加1，攻击未阻挡的敌人时伤害提升20%"
+      },
+      {
+        "level": 4,
+        "description": "费用-2"
+      },
+      {
+        "level": 5,
+        "description": "裂天戟伤害倍率增加40%,并会斩杀生命值低于15%的敌人，斩杀效果对精英或首领无效。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者",
+        "北境王座"
+      ],
+      "tags": [
+        "超远射程",
+        "生存",
+        "群体物理攻击"
+      ],
+      "cost": 20,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2311
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "人中吕布",
+      "kind": "ultimate",
+      "coefficient": 3.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 25.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：飞将破军、盖世无双、无俦雄心·断、伤害提升：竞技场、无俦雄心·断",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：人中吕布",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/lu-bu?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.893Z"
+    }
+  ]
+}

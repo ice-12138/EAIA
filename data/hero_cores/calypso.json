@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "CALYPSO",
+    "name": "卡利普索",
+    "title": "贯神射手",
+    "faction": "贯星之箭",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "卡利普索是一名成长型单体多段射手，主要依赖终结技生成的封印之石辅助攻击，可以对敌人造成物理易伤，封印之石数量越多，自身单体输出伤害越高。",
+    "base_stats": {
+      "atk": 3708.0,
+      "hp": 11045.0,
+      "def": 888.0,
+      "mres": 939.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 600.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "卡利普索是一名成长型单体多段射手，主要依赖终结技生成的封印之石辅助攻击，可以对敌人造成物理易伤，封印之石数量越多，自身单体输出伤害越高。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11045.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3708.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 888.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 939.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 12,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击1个敌人造成120%的伤害，会优先攻击空中单位。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "205401",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "封印之石",
+        "type": "skill",
+        "description": "生成一枚【封印之石】，每当卡利普索攻击时，每个【封印之石】也会对目标造成20%的伤害，【封印之石】最多存在4枚。 满级升级：技能消耗-40；封印之石造成的伤害+5%；技能消耗-60；封印之石造成的伤害+5%",
+        "coefficient": 0.30000000000000004,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "205405",
+          "hit_count": 1,
+          "cooldown": 500.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "邪能",
+        "type": "skill",
+        "description": "每7次攻击后，下一次攻击造成250%的伤害，并对目标附加物理易伤，每有一个封印之石，该技能伤害额外增加20%。 关联效果：物理易伤：受到物理伤害增加20%，同类效果取最高；封印之石：会跟随主人一起攻击。",
+        "coefficient": 2.5,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200090,
+              "name": "物理易伤",
+              "description": "受到物理伤害增加20%，同类效果取最高"
+            },
+            {
+              "id": 320540,
+              "name": "封印之石",
+              "description": "会跟随主人一起攻击。"
+            }
+          ],
+          "client_skill_id": "205413",
+          "hit_count": 7,
+          "cooldown": 7.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "封印之石",
+        "type": "ultimate",
+        "description": "生成一枚封印之石，每当卡利普索攻击时，每个封印之石也会对目标造成30%的伤害，封印之石最多存在4枚。 关联效果：封印之石：会跟随主人一起攻击。",
+        "coefficient": 0.3,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 320540,
+              "name": "封印之石",
+              "description": "会跟随主人一起攻击。"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_4",
+        "name": "邪神之护",
+        "type": "passive",
+        "description": "每过25秒，自身及封印之石获得邪神守护，攻击触发2连射，持续10秒 关联效果：封印之石：会跟随主人一起攻击。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 320540,
+              "name": "封印之石",
+              "description": "会跟随主人一起攻击。"
+            }
+          ],
+          "client_skill_id": "205415",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每获得1枚封印之石，自身攻击提升4%。"
+      },
+      {
+        "level": 2,
+        "description": "初始怒气+500，封印之石造成伤害时怒气+10"
+      },
+      {
+        "level": 3,
+        "description": "攻击+300"
+      },
+      {
+        "level": 4,
+        "description": "邪神之护效果持续时间+2秒"
+      },
+      {
+        "level": 5,
+        "description": "攻击回怒+2"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "贯星之箭"
+      ],
+      "tags": [
+        "单体物理攻击",
+        "多段攻击",
+        "可对空"
+      ],
+      "cost": 12,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 6,
+      "source_hero_id": 2054
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "封印之石",
+      "kind": "ultimate",
+      "coefficient": 0.3,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "封印之石",
+      "kind": "skill",
+      "coefficient": 0.30000000000000004,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 500.0,
+      "initial_cooldown": 500.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "auto_skill_2": {
+      "id": "auto_skill_2",
+      "name": "邪能",
+      "kind": "skill",
+      "coefficient": 2.5,
+      "hit_count": 7,
+      "target_cap": 1,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 7.0,
+      "initial_cooldown": 7.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：邪神之护",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：邪能",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/calypso?lang=zh",
+      "updated_at": "2026-12-23T11:35:57.536Z"
+    }
+  ]
+}

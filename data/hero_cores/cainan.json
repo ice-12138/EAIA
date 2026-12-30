@@ -1,0 +1,391 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "CAINAN",
+    "name": "该南",
+    "title": "失选之嗣",
+    "faction": "守望者小队 / 炼狱爆破",
+    "role": "战术大师",
+    "damage_type": "physical",
+    "mechanic_summary": "该南是一位可以永久维持强力变身状态的双目标输出核心。可部署在高台和地面格子并灵活位移调整最佳输出位置，且能周期性回复周围队友生命并对敌人造成真实伤害。极其擅长应对首领之书晨曦之翼·艾瑞丝黛尔这类双目标输出环境。",
+    "base_stats": {
+      "atk": 5573.0,
+      "hp": 28487.0,
+      "def": 2564.0,
+      "mres": 664.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 1200.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "该南是一位可以永久维持强力变身状态的双目标输出核心。可部署在高台和地面格子并灵活位移调整最佳输出位置，且能周期性回复周围队友生命并对敌人造成真实伤害。极其擅长应对首领之书晨曦之翼·艾瑞丝黛尔这类双目标输出环境。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 28487.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5573.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2564.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 664.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成120%的伤害。\n炽天之姿:攻击对最多2名敌人各造成1次160%的伤害，若范围内只有1名敌人则造成2次60%的伤害。 关联效果：炽天之姿：攻击范围增加，免疫大多数减益效果，攻击+30%。普攻对目标附加灼烧状态，持续5秒。此形态中触发天赋不消耗逆羽状态。",
+        "coefficient": 1.2,
+        "target_cap": 2,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323630,
+              "name": "炽天之姿",
+              "description": "攻击范围增加，免疫大多数减益效果，攻击+30%。普攻对目标附加灼烧状态，持续5秒。此形态中触发天赋不消耗逆羽状态。"
+            }
+          ],
+          "client_skill_id": "236301",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "暮色坠影",
+        "type": "ultimate",
+        "description": "可选择并传送到4格以内一个未被占用的格子，进入炽天之姿。然后可立即触发1次特殊的天赋攻击，对目标额外造成1次300%的伤害。若已处于炽天之姿，回复50%怒气并延长炽天之姿的剩余持续时间2秒。 关联效果：炽天之姿：攻击范围增加，免疫大多数减益效果，攻击+50%。普攻对目标附加灼烧状态，持续5秒。此形态中触发天赋不消耗逆羽状态。",
+        "coefficient": 3.0,
+        "target_cap": 1,
+        "duration": 1.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323632,
+              "name": "炽天之姿",
+              "description": "攻击范围增加，免疫大多数减益效果，攻击+50%。普攻对目标附加灼烧状态，持续5秒。此形态中触发天赋不消耗逆羽状态。"
+            }
+          ],
+          "client_skill_id": "236303",
+          "hit_count": 1,
+          "rage_cost": 1200.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "生杀予夺",
+        "type": "passive",
+        "description": "炽天之姿中，每5秒对周围2格内的最多5个己方英雄回复8%的最大生命，同时对周围2格内的最多5个敌方目标总共造成200%的真实伤害。 关联效果：炽天之姿：攻击范围增加，免疫大多数减益效果，攻击+30%。普攻对目标附加灼烧状态，持续5秒。此形态中触发天赋不消耗逆羽状态。",
+        "coefficient": 2.0,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323630,
+              "name": "炽天之姿",
+              "description": "攻击范围增加，免疫大多数减益效果，攻击+30%。普攻对目标附加灼烧状态，持续5秒。此形态中触发天赋不消耗逆羽状态。"
+            }
+          ],
+          "client_skill_id": "236305",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "薪火不灭",
+        "type": "passive",
+        "description": "生杀予夺的回复或伤害效果对每个目标生效时都可以增加炽天之姿的剩余持续时间1秒。 关联效果：炽天之姿：攻击范围增加，免疫大多数减益效果，攻击+30%。普攻对目标附加灼烧状态，持续5秒。此形态中触发天赋不消耗逆羽状态。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323630,
+              "name": "炽天之姿",
+              "description": "攻击范围增加，免疫大多数减益效果，攻击+30%。普攻对目标附加灼烧状态，持续5秒。此形态中触发天赋不消耗逆羽状态。"
+            }
+          ],
+          "client_skill_id": "236307",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "千城焚尽之翼",
+        "type": "passive",
+        "description": "英雄图鉴激活原初之罪姬泽贝尔后，敌人每携带1个减益状态就提升自身对其造成的伤害6%，最多提升24%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "236390",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "千城焚尽之翼",
+        "type": "bond",
+        "description": "英雄图鉴激活原初之罪姬泽贝尔后，敌人每携带1个减益状态就提升自身对其造成的伤害6%，最多提升24%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "可部署在地面或高台。每次用普攻造成伤害会获得1层逆羽，每造成6次伤害后对攻击范围内1名攻击最高的敌人造成160%的伤害然后消耗全部逆羽层数。炽天之姿中，每用普攻造成6次伤害后对攻击范围内最多2名攻击最高的敌人造成180%的伤害。"
+      },
+      {
+        "level": 2,
+        "description": "可部署在地面或高台。每次用普攻造成伤害会获得1层逆羽，每造成6次伤害后对攻击范围内1名攻击最高的敌人造成160%的伤害然后消耗全部逆羽层数。炽天之姿中，每用普攻造成6次伤害后对攻击范围内最多2名攻击最高的敌人造成250%的伤害。"
+      },
+      {
+        "level": 3,
+        "description": "可部署在地面或高台。每次用普攻造成伤害会获得1层逆羽，每造成6次伤害后对攻击范围内1名攻击最高的敌人造成160%的伤害然后消耗全部逆羽层数。炽天之姿中，每用普攻造成6次伤害后对攻击范围内最多2名攻击最高的敌人造成320%的伤害。"
+      },
+      {
+        "level": 4,
+        "description": "在地面格子时造成普通伤害；在高台格子时造成魔法伤害。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "守望者小队",
+        "炼狱爆破"
+      ],
+      "tags": [
+        "单体物理攻击",
+        "真实伤害",
+        "双目标攻击",
+        "位移"
+      ],
+      "cost": 18,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2363
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 2,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "暮色坠影",
+      "kind": "ultimate",
+      "coefficient": 3.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 1.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 1200.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 1200"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：生杀予夺、薪火不灭、千城焚尽之翼、千城焚尽之翼",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/cainan?lang=zh",
+      "updated_at": "2026-12-16T12:52:52.048Z"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "GWENDOLYN",
+    "name": "格温德琳",
+    "title": "北方之星",
+    "faction": "北境王座",
+    "role": "医师",
+    "damage_type": "magic",
+    "mechanic_summary": "基于生命提供护盾，较为通用的奶妈，在厉瑞波斯-超越I里作为生存奶妈兼减益辅助使用。护盾结束时，为友方施加怒气恢复和生命恢复效果，并给敌方附加物理易伤和控制。",
+    "base_stats": {
+      "atk": 5180.0,
+      "hp": 12584.0,
+      "def": 1076.0,
+      "mres": 2289.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 4.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "healing",
+    "archetype": "hp",
+    "primary_scaling_stat": "HP"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 900.0,
+      "auto_per_second": 15.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "基于生命提供护盾，较为通用的奶妈，在厉瑞波斯-超越I里作为生存奶妈兼减益辅助使用。护盾结束时，为友方施加怒气恢复和生命恢复效果，并给敌方附加物理易伤和控制。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 12584.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5180.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 1076.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2289.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 4.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 15.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 18,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "单体护盾",
+        "type": "basic",
+        "description": "给范围内的1名己方单位添加基于生命的护盾。该护盾可以受到治疗效果属性影响。 关联效果：基于生命的护盾：根据目标最大生命值和自身最大生命值计算护盾",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310004,
+              "name": "基于生命的护盾",
+              "description": "根据目标最大生命值和自身最大生命值计算护盾"
+            }
+          ],
+          "client_skill_id": "219701",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "寒冰之盾",
+        "type": "ultimate",
+        "description": "给范围内所有友方施加最大生命值70%的护盾，护盾持续10秒。该护盾可以受到治疗效果属性影响。",
+        "coefficient": null,
+        "target_cap": null,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "219702",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "希望之盾",
+        "type": "passive",
+        "description": "自身给己方单位添加的护盾结束时，恢复目标10%的最大生命值，并附加怒气恢复。 关联效果：怒气恢复：每秒怒气恢复2%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100096,
+              "name": "怒气恢复",
+              "description": "每秒怒气恢复2%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "219706",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "迸发之寒",
+        "type": "passive",
+        "description": "自身给己方单位添加的护盾结束时，对目标附近至多3名敌人附加物理易伤和冰冻。 关联效果：物理易伤：受到物理伤害增加10%，同类效果取最高；冰冻：处于冰冻状态，无法行动",
+        "coefficient": null,
+        "target_cap": 3,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200080,
+              "name": "物理易伤",
+              "description": "受到物理伤害增加10%，同类效果取最高"
+            },
+            {
+              "id": 200041,
+              "name": "冰冻",
+              "description": "处于冰冻状态，无法行动"
+            }
+          ],
+          "client_skill_id": "219708",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "当前生命值低于50%的己方单位受到自身添加护盾时，护盾的吸收量额外增加20%。"
+      },
+      {
+        "level": 2,
+        "description": "己方单位受到所有护盾效果时，护盾的吸收量增加10%。当前生命值低于50%的己方单位受到自身添加护盾时，护盾的吸收量额外增加20%。"
+      },
+      {
+        "level": 3,
+        "description": "触发迸发之寒时，敌人目标数量+2，并且物理易伤效果提升至20%"
+      },
+      {
+        "level": 4,
+        "description": "生命+1200"
+      },
+      {
+        "level": 5,
+        "description": "自身受到致死伤害时获得不灭状态5秒，在这个期间普攻范围内所有友方每秒恢复目标其10%的最大生命值。每场战斗最多触发1次。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "北境王座"
+      ],
+      "tags": [
+        "强控制",
+        "队友保护",
+        "单体治疗"
+      ],
+      "cost": 18,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2197
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "单体护盾",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "寒冰之盾",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 10.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：希望之盾、迸发之寒",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：寒冰之盾",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/gwendolyn?lang=zh",
+      "updated_at": "2026-12-23T11:35:59.429Z"
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "DAENERYS",
+    "name": "丹妮莉丝·坦格利安",
+    "title": "龙之母",
+    "faction": "至高仲裁者 / 诅咒神教",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "丹妮莉丝·坦格利安是一名高台范围伤害输出角色，能提升友方召唤物的输出效率。终结技期间可提供爆发输出，且此时攻击能制造给敌人附加高额魔法易伤和持续伤害的地形效果。",
+    "base_stats": {
+      "atk": 5235.0,
+      "hp": 11900.0,
+      "def": 785.0,
+      "mres": 2581.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 600.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "丹妮莉丝·坦格利安是一名高台范围伤害输出角色，能提升友方召唤物的输出效率。终结技期间可提供爆发输出，且此时攻击能制造给敌人附加高额魔法易伤和持续伤害的地形效果。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11900.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5235.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 785.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2581.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "使【卓耿】的攻击间隔降低12%，持续3秒。 满级升级：攻击间隔降低效果+2%；攻击间隔降低效果+2%；攻击间隔降低效果+2%；攻击间隔降低效果+2%",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 3.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "233701",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "魔龙之舞",
+        "type": "ultimate",
+        "description": "骑上【卓耿】，使英雄的普攻间隔降低20%，攻击提升20%，攻击范围增加，普攻改为对最多10名敌人造成180%的范围伤害。开启时立即对范围内最多10名敌人造成300%的范围伤害。终结技结束时再次把【卓耿】召唤到场上。 满级升级：普攻间隔降低效果+5%；普攻的范围伤害+30%；开启技能时的范围伤害+100%；普攻的范围伤害+30%，技能消耗-100",
+        "coefficient": 2.4,
+        "target_cap": 10,
+        "duration": 15.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "233703",
+          "hit_count": 1,
+          "rage_cost": 600.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "焦土王权",
+        "type": "passive",
+        "description": "魔龙之舞期间，普攻时在一个目标所在位置产生一个【焰坑】。 满级升级：焰坑持续时间+1秒；焰坑附加的魔法易伤+5%；焰坑持续时间+1秒；焰坑附加的魔法易伤+5%",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "233705",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "血火同源",
+        "type": "passive",
+        "description": "同阵营的友方使用终结技时，丹妮莉丝回复24点怒气，此效果每个终结技周期内最多触发5次。魔龙之舞期间对攻击范围内其他友方召唤物持续附加【攻击间隔降低】。 满级升级：怒气回复+4；怒气回复+4；怒气回复+4；怒气回复+4",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "233707",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "伤害提升：竞技场",
+        "type": "passive",
+        "description": "在竞技场中伤害+15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "233798",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "冰与火之歌",
+        "type": "passive",
+        "description": "英雄图鉴激活北境之王琼恩·雪诺后，自身范围减伤+30%，【焰坑】对范围内敌人持续附加【减速】，非终结技期间【卓耿】攻击时25%概率在一个目标位置产生【焰坑】。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "233790",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "【焰坑】里的敌人被击败会让【焰坑】范围增加，每秒伤害提升到40%，目标数提升到10。"
+      },
+      {
+        "level": 2,
+        "description": "攻击+300"
+      },
+      {
+        "level": 3,
+        "description": "魔龙之舞期间攻击附加【禁疗】。魔龙之舞期间被自身攻击过的敌人被击败时对其周围最多10个其他敌人造成240%的范围伤害，此效果每3秒最多触发一次。"
+      },
+      {
+        "level": 4,
+        "description": "穿透+8%"
+      },
+      {
+        "level": 5,
+        "description": "血火同源改为对全场其他友方召唤物持续附加【攻击间隔降低】。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "至高仲裁者",
+        "诅咒神教"
+      ],
+      "tags": [
+        "可对空",
+        "召唤",
+        "队友增益",
+        "群体魔法攻击"
+      ],
+      "cost": 20,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2337
+    }
+  },
+  "state": {},
+  "buffs": {
+    "ultimate_transform_active": {
+      "duration": 15.0,
+      "modifiers": {}
+    }
+  },
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": false,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "魔龙之舞",
+      "kind": "ultimate",
+      "coefficient": 0.0,
+      "hit_count": 1,
+      "target_cap": 10,
+      "duration": 15.0,
+      "can_crit": false,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "skill",
+        "non_damage"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    }
+  },
+  "triggers": [
+    {
+      "id": "ultimate_transform_apply",
+      "event": "ULT_CAST_START",
+      "priority": 10,
+      "actions": [
+        {
+          "type": "apply_buff",
+          "buff": "ultimate_transform_active",
+          "duration": 15.0
+        },
+        {
+          "type": "deal_damage",
+          "coefficient": 4.0,
+          "hit_count": 1,
+          "target_cap": 10,
+          "can_crit": true,
+          "source": "ultimate_immediate",
+          "tags": [
+            "ultimate",
+            "physical",
+            "direct_damage",
+            "aoe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ultimate_transform_basic",
+      "event": "BASIC_ATTACK_BEFORE_DAMAGE",
+      "priority": 5,
+      "condition": "buff.ultimate_transform_active == true",
+      "actions": [
+        {
+          "type": "set_event_coefficient",
+          "value": 0.0
+        },
+        {
+          "type": "deal_damage",
+          "coefficient": 2.4,
+          "hit_count": 1,
+          "target_cap": 10,
+          "can_crit": true,
+          "source": "ultimate_transformed_basic",
+          "tags": [
+            "ultimate",
+            "physical",
+            "direct_damage",
+            "aoe"
+          ]
+        }
+      ]
+    }
+  ],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：焦土王权、血火同源、伤害提升：竞技场、冰与火之歌",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：魔龙之舞",
+    "该英雄未匹配到可用的中文满级技能页，满级描述由国服客户端一级说明与升级词条合并，个别条件倍率需人工复核。",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "official_taptap_archive",
+      "url": "https://www.taptap.cn/app/550307/strategy",
+      "updated_at": "2026-12-24"
+    }
+  ]
+}

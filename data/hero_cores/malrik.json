@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "MALRIK",
+    "name": "马尔里克",
+    "title": "符文诡师",
+    "faction": "秘法会 / 炼狱爆破",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "马尔里克可以为友方一名英雄赋予奥秘符文，使其攻击/防御/生命属性额外提升，且可与其他增益效果叠加。既可以赋予阵容中核心输出英雄，使其输出能力更上一层楼；也可赋予攻击增益型辅助，使其提供更高的增益；赋予前排输出型守护者英雄，也能额外增强其承伤与输出能力。此外，马尔里克拥有单体输出（火焊形态）与群体输出（冰霜形态）两种形态，自身也拥有不俗的输出能力。",
+    "base_stats": {
+      "atk": 4683.0,
+      "hp": 10822.0,
+      "def": 768.0,
+      "mres": 2357.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "马尔里克可以为友方一名英雄赋予奥秘符文，使其攻击/防御/生命属性额外提升，且可与其他增益效果叠加。既可以赋予阵容中核心输出英雄，使其输出能力更上一层楼；也可赋予攻击增益型辅助，使其提供更高的增益；赋予前排输出型守护者英雄，也能额外增强其承伤与输出能力。此外，马尔里克拥有单体输出（火焊形态）与群体输出（冰霜形态）两种形态，自身也拥有不俗的输出能力。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10822.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4683.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 768.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2357.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "对范围内1名敌人造成1次120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230501",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "元素升华",
+        "type": "ultimate",
+        "description": "终结技期间自身攻击力提升30%，持续20秒。在此期间自身普攻改为火球术或冰风暴。 关联效果：火球术：对范围内1名敌人造成3次100%的伤害，并附加灼烧。；冰风暴：对范围内最多5名敌人造成1次140%的范围伤害，并附加深寒。",
+        "coefficient": 1.0,
+        "target_cap": 1,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323056,
+              "name": "火球术",
+              "description": "对范围内1名敌人造成3次100%的伤害，并附加灼烧。"
+            },
+            {
+              "id": 323059,
+              "name": "冰风暴",
+              "description": "对范围内最多5名敌人造成1次140%的范围伤害，并附加深寒。"
+            }
+          ],
+          "client_skill_id": "230503",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "冰火秘契",
+        "type": "passive",
+        "description": "同一形态下每普攻5次会触发一次炽焰斩或冰凌剑，若5秒未进行普攻，下一次攻击必定触发。 关联效果：炽焰斩：对范围内1名敌人造成1次400%伤害，并附加灼烧。；冰凌剑：对目标及周围5名敌人造成每秒1次55%范围伤害，持续4秒，50%概率附加深寒。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 3230514,
+              "name": "炽焰斩",
+              "description": "对范围内1名敌人造成1次400%伤害，并附加灼烧。"
+            },
+            {
+              "id": 3230519,
+              "name": "冰凌剑",
+              "description": "对目标及周围5名敌人造成每秒1次55%范围伤害，持续4秒，50%概率附加深寒。"
+            }
+          ],
+          "client_skill_id": "230505",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "符文之主",
+        "type": "passive",
+        "description": "释放终结技时，为被赋予奥秘符文的英雄回复20%怒气，马尔里克永久获得10%攻击，每场战斗最多获得3次。若此时无人被赋予符文，则自身额外回复20%怒气。 关联效果：奥秘符文：被赋予符文者的攻击/防御/生命值各增加10%，可与其他效果叠加，可赋予拥有不朽效果的友方英雄。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323050,
+              "name": "奥秘符文",
+              "description": "被赋予符文者的攻击/防御/生命值各增加10%，可与其他效果叠加，可赋予拥有不朽效果的友方英雄。"
+            }
+          ],
+          "client_skill_id": "230507",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "诡术试炼",
+        "type": "passive",
+        "description": "在马尔里克的终极试炼中，释放终结技时对全场攻击最高的1名友方英雄额外附加【奥秘符文】。每次上场只能增加1次。马尔里克不会根据此符文切换形态。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "230590",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "诡术试炼",
+        "type": "bond",
+        "description": "在马尔里克的终极试炼中，释放终结技时对全场攻击最高的1名友方英雄额外附加奥秘符文。每次上场只能增加1次。马尔里克不会根据此符文切换形态。 关联效果：奥秘符文：被赋予符文者的攻击/防御/生命值各增加10%，可与其他效果叠加，可赋予拥有不朽效果的友方英雄。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323050,
+              "name": "奥秘符文",
+              "description": "被赋予符文者的攻击/防御/生命值各增加10%，可与其他效果叠加，可赋予拥有不朽效果的友方英雄。"
+            }
+          ],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "自身获得10%增伤，对范围内攻击最高的英雄赋予一个奥秘符文。马尔里克每次上阵只会生效1次。\n当奥秘符文被赋予我方高台英雄时，则马尔里克将从初始的火焰形态换为冰霜形态。"
+      },
+      {
+        "level": 2,
+        "description": "自身获得20%增伤，对范围内攻击最高的英雄赋予一个奥秘符文。马尔里克每次上阵只会生效1次。\n当奥秘符文被赋予我方高台英雄时，则马尔里克将从初始的火焰形态换为冰霜形态。"
+      },
+      {
+        "level": 3,
+        "description": "冰火秘契获得加强。\n炽焰斩伤害额外增加60%，并附加魔法易伤\n冰凌剑对敌人附加冰冻，伤害间隔减少0.3秒，附加深寒概率提升为100%"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "从攻速获得的加速效果提升20%"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会",
+        "炼狱爆破"
+      ],
+      "tags": [
+        "强控制",
+        "队友增益",
+        "群体魔法攻击",
+        "单体魔法攻击"
+      ],
+      "cost": 19,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2305
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "元素升华",
+      "kind": "ultimate",
+      "coefficient": 1.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：冰火秘契、符文之主、诡术试炼、诡术试炼",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/malrik?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.857Z"
+    }
+  ]
+}

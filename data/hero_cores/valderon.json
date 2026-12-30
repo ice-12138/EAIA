@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "VALDERON",
+    "name": "瓦尔德隆",
+    "title": "混沌剑王",
+    "faction": "混沌征服者",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "瓦尔德隆是在受到致命伤害后多次重生，单体伤害极高，且能为敌人施加物理易伤的战士角色。",
+    "base_stats": {
+      "atk": 6649.0,
+      "hp": 29582.0,
+      "def": 2170.0,
+      "mres": 493.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 900.0,
+      "auto_per_second": 13.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "瓦尔德隆是在受到致命伤害后多次重生，单体伤害极高，且能为敌人施加物理易伤的战士角色。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 29582.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 6649.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2170.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 493.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 13.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 5.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成1次120%的伤害。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "223001",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "魔神降世",
+        "type": "ultimate",
+        "description": "获得1层混沌之躯。\n蓄力最大时：获得2层混沌之躯，效果期间对周围敌人持续附加物理易伤。 关联效果：混沌之躯：每秒扣除自身10%当前生命，每层状态提升40%的攻击和40%的暴击伤害。最多叠加2层。；蓄力：怒气达到上限后可继续回复，最多可积累怒气至上限的2倍。；物理易伤：受到物理伤害增加20%，同类效果取最高",
+        "coefficient": 0.4,
+        "target_cap": null,
+        "duration": 20.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322307,
+              "name": "混沌之躯",
+              "description": "每秒扣除自身10%当前生命，每层状态提升40%的攻击和40%的暴击伤害。最多叠加2层。"
+            },
+            {
+              "id": 322170,
+              "name": "蓄力",
+              "description": "怒气达到上限后可继续回复，最多可积累怒气至上限的2倍。"
+            },
+            {
+              "id": 200090,
+              "name": "物理易伤",
+              "description": "受到物理伤害增加20%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "223003",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "不灭魔体",
+        "type": "passive",
+        "description": "混沌反冲少于3层时，若受到致命伤害则防止死亡并回复30%生命，同时获得1层混沌反冲。死亡或撤退时每层混沌反冲使再部署时间额外增加20秒。获得混沌之躯后5秒内不会获得混沌反冲。 关联效果：混沌反冲：每层状态降低自身15%的攻击和15%的伤害。最多叠加3层。；混沌之躯：每秒扣除自身10%当前生命，每层状态提升25%的攻击和25%的暴击伤害。最多叠加2层。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322303,
+              "name": "混沌反冲",
+              "description": "每层状态降低自身15%的攻击和15%的伤害。最多叠加3层。"
+            },
+            {
+              "id": 322304,
+              "name": "混沌之躯",
+              "description": "每秒扣除自身10%当前生命，每层状态提升25%的攻击和25%的暴击伤害。最多叠加2层。"
+            }
+          ],
+          "client_skill_id": "223005",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "混沌之心",
+        "type": "passive",
+        "description": "混沌灭击命中时额外回复50点怒气。场上友方英雄被杀死时，自身回复30%怒气。 关联效果：混沌灭击：对1名敌人造成270%的伤害并对其周围最多5个敌人造成主目标20%的伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322300,
+              "name": "混沌灭击",
+              "description": "对1名敌人造成270%的伤害并对其周围最多5个敌人造成主目标20%的伤害。"
+            }
+          ],
+          "client_skill_id": "223007",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "费用降低：竞技场",
+        "type": "bond",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "223098",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "混沌之力Ⅲ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n阵营小队成员根据已损失生命比例获得伤害加成和穿透加成，在30%生命时分别达到最大加成60%和20%。\n领主瓦尔德隆上阵后可对最近的最多3个单位造成50%当前生命的伤害（对精英和首领无效）并获得30%的增伤和20%的减伤，每对一个单位造成伤害再额外获得5%的增伤和5%的减伤，最多触发3次。若目标数不足3个，则对后续出现的目标再次触发伤害效果。阵营小队成员会获得一半的增伤效果。",
+        "coefficient": 0.5,
+        "target_cap": 3,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "223065",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-5。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普攻有至少25%概率变为混沌灭击。自身生命越低，触发混沌灭击的概率越高，在30%生命时达到最大概率40%。"
+      },
+      {
+        "level": 2,
+        "description": "普攻有至少25%概率变为混沌灭击。自身生命越低，触发混沌灭击的概率越高，在30%生命时达到最大概率50%。"
+      },
+      {
+        "level": 3,
+        "description": "上阵时获得1层混沌之躯。期间终结技不可用。"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "混沌之躯期间所有攻击额外忽略50%的防御。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者"
+      ],
+      "tags": [
+        "队友增益",
+        "生存",
+        "单体物理攻击"
+      ],
+      "cost": 19,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2230
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "魔神降世",
+      "kind": "ultimate",
+      "coefficient": 0.4,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 20.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：不灭魔体、混沌之心、费用降低：竞技场、混沌之力Ⅲ、费用降低：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：魔神降世",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/valderon?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.171Z"
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "KINEZA",
+    "name": "康妮莎",
+    "title": "真气使者",
+    "faction": "噩梦议会",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "康妮莎拥有着独特的高闪避机制，在战斗中的生存能力优秀，凭借着真气机制带来的技能强化，可以打出极为恐怖的单体爆发伤害。拥有萨拉查后，还能进一步增强真气机制带来的强化增益。",
+    "base_stats": {
+      "atk": 5881.0,
+      "hp": 19457.0,
+      "def": 2803.0,
+      "mres": 562.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.34
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 600.0,
+      "auto_per_second": 12.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "康妮莎拥有着独特的高闪避机制，在战斗中的生存能力优秀，凭借着真气机制带来的技能强化，可以打出极为恐怖的单体爆发伤害。拥有萨拉查后，还能进一步增强真气机制带来的强化增益。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 19457.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 5881.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2803.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 562.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.34,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 12.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 8.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 14,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "攻击对1名敌人造成2次60%的伤害。",
+        "coefficient": 0.6,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222201",
+          "hit_count": 2
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "龙腾诀",
+        "type": "skill",
+        "description": "消耗所有【真气】，每消耗1层【真气】对范围内敌人造成1次105%的伤害，之后再造成1次300%的伤害。 满级升级：终结伤害+100%；消耗真气造成的单次伤害+20%；终结伤害+100%；消耗真气造成的单次伤害+20%，技能消耗-100",
+        "coefficient": 3.45,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222203",
+          "hit_count": 1,
+          "cooldown": 500.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "龙腾诀",
+        "type": "ultimate",
+        "description": "消耗所有真气，每消耗1层真气对范围内敌人造成1次145%的伤害，之后再造成1次500%的伤害。 关联效果：真气：流转的生命能量，存在时强化部分技能效果。最多叠加3层。满层后再次获得本状态时改为回复50点怒气。",
+        "coefficient": 1.45,
+        "target_cap": null,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322220,
+              "name": "真气",
+              "description": "流转的生命能量，存在时强化部分技能效果。最多叠加3层。满层后再次获得本状态时改为回复50点怒气。"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "流影闪",
+        "type": "passive",
+        "description": "拥有15%概率的基础闪避。每100点攻速属性额外提供5%的闪避概率。 关联效果：闪避：遭受攻击时，避免受到伤害",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 320600,
+              "name": "闪避",
+              "description": "遭受攻击时，避免受到伤害"
+            }
+          ],
+          "client_skill_id": "222205",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "凝气崩",
+        "type": "passive",
+        "description": "触发闪避后强化下次普攻，使其造成1次240%的伤害。每层真气使普攻和强化普攻忽略15%的防御。 关联效果：闪避：遭受攻击时，避免受到伤害；真气：流转的生命能量，存在时强化部分技能效果。最多叠加3层。满层后再次获得本状态时改为回复50点怒气。",
+        "coefficient": 2.4,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 320600,
+              "name": "闪避",
+              "description": "遭受攻击时，避免受到伤害"
+            },
+            {
+              "id": 322220,
+              "name": "真气",
+              "description": "流转的生命能量，存在时强化部分技能效果。最多叠加3层。满层后再次获得本状态时改为回复50点怒气。"
+            }
+          ],
+          "client_skill_id": "222207",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "宿世气约",
+        "type": "passive",
+        "description": "英雄图鉴激活赤刃酋长萨拉查后，龙腾诀消耗每层【真气】造成的伤害倍率增加120%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "222290",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "宿世气约",
+        "type": "bond",
+        "description": "英雄图鉴激活血刃酋长萨拉查后，龙腾诀消耗每层真气造成的伤害倍率增加120%。 关联效果：真气：流转的生命能量，存在时强化部分技能效果。最多叠加3层。满层后再次获得本状态时改为回复50点怒气。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322220,
+              "name": "真气",
+              "description": "流转的生命能量，存在时强化部分技能效果。最多叠加3层。满层后再次获得本状态时改为回复50点怒气。"
+            }
+          ],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普攻25%概率获得1层真气。"
+      },
+      {
+        "level": 2,
+        "description": "普攻25%概率获得1层真气。触发闪避后70%概率获得1层真气。"
+      },
+      {
+        "level": 3,
+        "description": "普攻25%概率获得1层真气。触发闪避后100%概率获得1层真气。"
+      },
+      {
+        "level": 4,
+        "description": "每层真气提供每秒3%的生命回复。"
+      },
+      {
+        "level": 5,
+        "description": "暴击伤害+15%"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "噩梦议会"
+      ],
+      "tags": [
+        "单体物理攻击",
+        "生存"
+      ],
+      "cost": 14,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 5,
+      "source_hero_id": 2222
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 0.6,
+      "hit_count": 2,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 8.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "龙腾诀",
+      "kind": "ultimate",
+      "coefficient": 1.45,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "龙腾诀",
+      "kind": "skill",
+      "coefficient": 3.45,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 500.0,
+      "initial_cooldown": 500.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：流影闪、凝气崩、宿世气约、宿世气约",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：龙腾诀、龙腾诀",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/kineza?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.137Z"
+    }
+  ]
+}

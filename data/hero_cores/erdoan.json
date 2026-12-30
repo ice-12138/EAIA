@@ -1,0 +1,341 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ERDOAN",
+    "name": "厄铎安",
+    "title": "寒殒霜冠",
+    "faction": "北境王座",
+    "role": "战士",
+    "damage_type": "physical",
+    "mechanic_summary": "厄铎安是一名拥有高生命、高护盾的群体物理输出英雄，拥有极强的战场生存与输出能力，可基于护盾值造成额外附加伤害。搭配能高频提供护盾的英雄如瑞文霍德、格温德琳，可全面提升厄铎安在泰坦废墟-超越I等群体物理环境中攸防两端的表现。",
+    "base_stats": {
+      "atk": 4426.0,
+      "hp": 24674.0,
+      "def": 2991.0,
+      "mres": 579.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 600.0,
+      "max": 800.0,
+      "auto_per_second": 12.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "厄铎安是一名拥有高生命、高护盾的群体物理输出英雄，拥有极强的战场生存与输出能力，可基于护盾值造成额外附加伤害。搭配能高频提供护盾的英雄如瑞文霍德、格温德琳，可全面提升厄铎安在泰坦废墟-超越I等群体物理环境中攸防两端的表现。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 24674.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4426.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 2991.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 579.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 12.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 7.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 20,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "群体物理攻击",
+        "type": "basic",
+        "description": "攻击对最多5名敌人造成120%范围伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "232301",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "白霜悼亡",
+        "type": "ultimate",
+        "description": "终结技开启时立即对范围内最多8名敌人附加霜败。终结技持续期间，每次触发强化攻击都可以获得自身最大生命值30%的护盾，最多叠加至100%。终结技结束时消耗自身所有护盾，对范围里最多8名敌人造成300%并附加所有护盾值的范围伤害。 关联效果：霜败：非精英或BOSS的携带者立即受到一次携带者自身最大生命值20%的伤害，并且在死亡时会对周围最多5个敌人造成一次150%的范围伤害。",
+        "coefficient": 3.0,
+        "target_cap": 8,
+        "duration": 25.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323230,
+              "name": "霜败",
+              "description": "非精英或BOSS的携带者立即受到一次携带者自身最大生命值20%的伤害，并且在死亡时会对周围最多5个敌人造成一次150%的范围伤害。"
+            }
+          ],
+          "client_skill_id": "232302",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 600.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "冰封血脉",
+        "type": "passive",
+        "description": "自身有护盾时获得额外20%的生命值和15%的穿透效果。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "232307",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "苦寒之冕",
+        "type": "passive",
+        "description": "6秒内受到伤害的50%会转化为护盾，持续15秒，最多可叠加至最大生命值的50%，触发后有30秒的冷却时间。每次触发天赋强化普通攻击会减少1秒冷却时间。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 15.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "232311",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "基于生命值属性计算伤害，自身生命值高于30%时受到伤害时优先计算生命值而不是护盾，有护盾时受到伤害降低20%。"
+      },
+      {
+        "level": 2,
+        "description": "基于生命值属性计算伤害，自身生命值高于30%时受到伤害时优先计算生命值而不是护盾，有护盾时受到伤害降低20%。携带护盾时第4次普通攻击会额外造成300%的伤害，终结技期间触发所需普通攻击次数减少2次。"
+      },
+      {
+        "level": 3,
+        "description": "基于生命值属性计算伤害，自身生命值高于30%时受到伤害时优先计算生命值而不是护盾，有护盾时受到伤害降低20%。携带护盾时第4次普通攻击会额外造成300%的伤害，终结技期间触发所需普通攻击次数减少2次。造成伤害时会附加当前护盾值30%的伤害。"
+      },
+      {
+        "level": 4,
+        "description": "终极技开启时自身会立即获得一个最大生命值80%的护盾，持续时间和终结技时间相同。"
+      },
+      {
+        "level": 5,
+        "description": "生命+1200"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "北境王座"
+      ],
+      "tags": [
+        "无视防御",
+        "队友增益",
+        "生存",
+        "群体物理攻击"
+      ],
+      "cost": 20,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 10,
+      "source_hero_id": 2323
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "群体物理攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "白霜悼亡",
+      "kind": "ultimate",
+      "coefficient": 3.0,
+      "hit_count": 1,
+      "target_cap": 8,
+      "duration": 25.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：冰封血脉、苦寒之冕",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：白霜悼亡",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/aedrin?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.952Z"
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "VENOMA",
+    "name": "维诺玛",
+    "title": "灵蛇女王",
+    "faction": "秘法会",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "维诺玛是拥有极强缴械能力的对群输出领主。普攻即可对敌人施加缴械效果，使其无法进行普通攻击。此外，自身还能造成高额群体伤害及群体减速效果。",
+    "base_stats": {
+      "atk": 4308.0,
+      "hp": 11249.0,
+      "def": 768.0,
+      "mres": 2272.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.6
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 0.0,
+      "max": 700.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "维诺玛是拥有极强缴械能力的对群输出领主。普攻即可对敌人施加缴械效果，使其无法进行普通攻击。此外，自身还能造成高额群体伤害及群体减速效果。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11249.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4308.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 768.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2272.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.6,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 19,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "群体魔法攻击",
+        "type": "basic",
+        "description": "攻击对3名敌人造成120%的范围伤害。",
+        "coefficient": 1.2,
+        "target_cap": 3,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "218401",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "厄咒凝视",
+        "type": "skill",
+        "description": "每攻击5次后，下次攻击对敌人造成280%的伤害，并施加蛊咒。 关联效果：蛊咒：每秒造成35%的持续性魔法伤害，不可被驱散",
+        "coefficient": 2.8,
+        "target_cap": 1,
+        "duration": 2.5,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321840,
+              "name": "蛊咒",
+              "description": "每秒造成35%的持续性魔法伤害，不可被驱散"
+            }
+          ],
+          "client_skill_id": "218404",
+          "hit_count": 1,
+          "cooldown": 600.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "远古厄咒",
+        "type": "skill",
+        "description": "自身对敌人施加蛊咒时，还会施加50%的减速6秒。 关联效果：蛊咒：每秒造成35%的持续性魔法伤害，不可被驱散",
+        "coefficient": 0.35,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321840,
+              "name": "蛊咒",
+              "description": "每秒造成35%的持续性魔法伤害，不可被驱散"
+            }
+          ],
+          "client_skill_id": "218408",
+          "hit_count": 1,
+          "cooldown": 5.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "魔蛇厄咒",
+        "type": "ultimate",
+        "description": "短暂引导后，对前方范围内的敌人造成560%的范围伤害，并施加蛊咒。 关联效果：蛊咒：每秒造成35%的持续性魔法伤害，不可被驱散",
+        "coefficient": 5.6,
+        "target_cap": null,
+        "duration": 3.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 321840,
+              "name": "蛊咒",
+              "description": "每秒造成35%的持续性魔法伤害，不可被驱散"
+            }
+          ],
+          "client_skill_id": "w2",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "远古厄咒",
+        "type": "passive",
+        "description": "自身对敌人施加【蛊咒】时，还会施加50%的减速4秒。 满级升级：减速时间+0.5秒；减速时间+0.5秒；减速时间+0.5秒；减速时间+0.5秒",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "218407",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "秘法智慧Ⅲ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n阵营小队成员技能消耗-25%。我方单位首次上场时怒气+30%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "218465",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普通攻击20%概率对敌人施加诅咒。"
+      },
+      {
+        "level": 2,
+        "description": "受到蛊咒影响的敌人死亡时，会造成50%的范围伤害"
+      },
+      {
+        "level": 3,
+        "description": "攻击+5%"
+      },
+      {
+        "level": 4,
+        "description": "厄咒凝视会额外对敌人附加诅咒"
+      },
+      {
+        "level": 5,
+        "description": "自然回怒+1"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "秘法会"
+      ],
+      "tags": [
+        "群体魔法攻击",
+        "持续伤害",
+        "可对空"
+      ],
+      "cost": 19,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 9,
+      "source_hero_id": 2184
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "群体魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 3,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "魔蛇厄咒",
+      "kind": "ultimate",
+      "coefficient": 5.6,
+      "hit_count": 1,
+      "target_cap": null,
+      "duration": 3.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": true,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "厄咒凝视",
+      "kind": "skill",
+      "coefficient": 2.8,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 2.5,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 600.0,
+      "initial_cooldown": 600.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "auto_skill_2": {
+      "id": "auto_skill_2",
+      "name": "远古厄咒",
+      "kind": "skill",
+      "coefficient": 0.35,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 5.0,
+      "initial_cooldown": 5.0,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：远古厄咒、秘法智慧Ⅲ",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/venoma?lang=zh",
+      "updated_at": "2026-12-16T12:52:50.980Z"
+    }
+  ]
+}

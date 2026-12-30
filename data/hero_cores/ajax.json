@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "AJAX",
+    "name": "阿贾克斯",
+    "title": "龙祸骑士",
+    "faction": "不可名者",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "阿贾克斯是一位可以造成大范围群体伤害，并能用减速、削弱敌方魔抗并为队友提供伤害增加的高台英雄。作为一名“不可名者”英雄，阿贾克斯可以加入任意阵营队伍之中。",
+    "base_stats": {
+      "atk": 4510.0,
+      "hp": 11404.0,
+      "def": 795.0,
+      "mres": 2513.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 3.5
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 400.0,
+      "max": 800.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "阿贾克斯是一位可以造成大范围群体伤害，并能用减速、削弱敌方魔抗并为队友提供伤害增加的高台英雄。作为一名“不可名者”英雄，阿贾克斯可以加入任意阵营队伍之中。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11404.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4510.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 795.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2513.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 3.5,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 26,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "范围魔法攻击",
+        "type": "basic",
+        "description": "攻击会对范围内最多5个敌方目标造成120%的范围伤害。",
+        "coefficient": 1.2,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "201914",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_3",
+        "name": "毁灭龙息",
+        "type": "ultimate",
+        "description": "范围攻击，对最多10个敌方目标每秒造成200%的范围伤害，持续5秒，并造成灼烧。 关联效果：灼烧：每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存",
+        "coefficient": 2.0,
+        "target_cap": 10,
+        "duration": 5.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200039,
+              "name": "灼烧",
+              "description": "每秒造成20%的持续性魔法伤害，不同来源的灼烧可共存"
+            }
+          ],
+          "client_skill_id": "201911",
+          "hit_count": 1,
+          "rage_cost": 800.0,
+          "initial_rage": 400.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "惩戒之雷",
+        "type": "skill",
+        "description": "普通攻击和终结技攻击时有15%机率施放雷击，对攻击范围内最多5个目标造成200%的范围伤害，并附加减速。 关联效果：减速：移动速度降低25%，同类效果取最高",
+        "coefficient": 2.0,
+        "target_cap": 5,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200033,
+              "name": "减速",
+              "description": "移动速度降低25%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "201910",
+          "hit_count": 1,
+          "cooldown": 0.1
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_2",
+        "name": "古老传承",
+        "type": "bond",
+        "description": "编队所有成员造成伤害提升4%",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "201966",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "龙威",
+        "type": "passive",
+        "description": "在场时，敌人接近自身2格范围内时，魔抗降低。 关联效果：魔抗降低：魔抗降低30%，同类效果取最高",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200058,
+              "name": "魔抗降低",
+              "description": "魔抗降低30%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "201920",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "古老之血",
+        "type": "passive",
+        "description": "编队所有成员造成伤害提升4%",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "普攻有20%的概率附加灼烧。每施加或刷新灼烧时，提升自身增伤5%，持续5秒，最高叠加至25%。"
+      },
+      {
+        "level": 2,
+        "description": "毁灭龙息持续期间，穿透提升30%"
+      },
+      {
+        "level": 3,
+        "description": "攻击+5%"
+      },
+      {
+        "level": 4,
+        "description": "惩戒之雷的触发概率提高10%，减速效果提高。"
+      },
+      {
+        "level": 5,
+        "description": "费用-5"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "不可名者"
+      ],
+      "tags": [
+        "可对空",
+        "队友增益",
+        "群体魔法攻击"
+      ],
+      "cost": 26,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 13,
+      "source_hero_id": 2019
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "范围魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 5,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "毁灭龙息",
+      "kind": "ultimate",
+      "coefficient": 2.0,
+      "hit_count": 1,
+      "target_cap": 10,
+      "duration": 5.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 800.0
+      }
+    },
+    "auto_skill_1": {
+      "id": "auto_skill_1",
+      "name": "惩戒之雷",
+      "kind": "skill",
+      "coefficient": 2.0,
+      "hit_count": 1,
+      "target_cap": 5,
+      "duration": 0.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "auto_cast": true,
+      "cooldown": 0.1,
+      "initial_cooldown": 0.1,
+      "blocks_basic_attack": false,
+      "tags": [
+        "skill",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 800"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：古老传承、龙威、古老之血",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：惩戒之雷",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/ajax?lang=zh",
+      "updated_at": "2026-12-23T11:35:57.004Z"
+    }
+  ]
+}

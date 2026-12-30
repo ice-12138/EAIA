@@ -233,7 +233,7 @@ class CombatSimulator:
                 next_allowed[skill.skill_id] = now + skill.cooldown
             else:
                 next_allowed[skill.skill_id] = now + (
-                    self.rules.attack_interval(hero.atk_interval_base, panel.atk_speed)
+                    self.rules.attack_interval(hero.atk_interval_base, panel.atk_speed, base_attack_speed=hero.atk_speed_base)
                     if skill.source_type == SourceType.BASIC
                     else max(skill.action_time, 0.01)
                 )

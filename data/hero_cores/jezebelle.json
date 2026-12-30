@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "JEZEBELLE",
+    "name": "姬泽贝尔",
+    "title": "原初之罪",
+    "faction": "混沌征服者",
+    "role": "射手",
+    "damage_type": "physical",
+    "mechanic_summary": "姬泽贝尔是常态攻击距离最远的群攻射手，拥有对空伤害特化、斩杀、物理易伤等多种输出增益手段。终结技还拥有强力群体定身效果。在竞技场中的上阵费用极低，仅需13点，可快速部署并对后排飞行怪物造成致死伤害。身为混沌征服者领主，能为混沌阵营队友提供伤害加成、穿透加成、怒气恢复等多重增益。",
+    "base_stats": {
+      "atk": 4992.0,
+      "hp": 11045.0,
+      "def": 597.0,
+      "mres": 888.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 5.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 700.0,
+      "auto_per_second": 12.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "姬泽贝尔是常态攻击距离最远的群攻射手，拥有对空伤害特化、斩杀、物理易伤等多种输出增益手段。终结技还拥有强力群体定身效果。在竞技场中的上阵费用极低，仅需13点，可快速部署并对后排飞行怪物造成致死伤害。身为混沌征服者领主，能为混沌阵营队友提供伤害加成、穿透加成、怒气恢复等多重增益。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11045.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4992.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 597.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 888.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 5.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 12.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 9.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 7.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 16,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 2,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "物理攻击",
+        "type": "basic",
+        "description": "对自身造成当前生命值10%的生命扣除，对范围内1个敌人附加恶意之种，优先标记空中单位，无法对恶意之种携带者重复附加。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。；恶意之种：持续10秒，每秒造成40%的单体物理伤害，对飞行单位造成伤害翻倍，并附加3秒25%的物理易伤。场上最多存在3个恶意之种。",
+        "coefficient": 0.4,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            },
+            {
+              "id": 323626,
+              "name": "恶意之种",
+              "description": "持续10秒，每秒造成40%的单体物理伤害，对飞行单位造成伤害翻倍，并附加3秒25%的物理易伤。场上最多存在3个恶意之种。"
+            }
+          ],
+          "client_skill_id": "236201",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "深渊清算",
+        "type": "ultimate",
+        "description": "对自身造成当前生命值50%的生命扣除，锁定范围内2名敌人和所有恶意之种携带者，附加3秒定身。同时对锁定目标及其周围半径1.5格的4名敌人造成300%的范围伤害并移除恶意之种，对飞行单位造成伤害翻倍，并斩杀血量低于20%的敌人。（斩杀效果对精英和boss无效） 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。；恶意之种：持续10秒，每秒造成30%的单体物理伤害，对飞行单位造成伤害翻倍，并附加3秒25%的物理易伤。场上最多存在3个恶意之种。；定身：处于定身状态，无法移动",
+        "coefficient": 3.0,
+        "target_cap": 2,
+        "duration": 3.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            },
+            {
+              "id": 323622,
+              "name": "恶意之种",
+              "description": "持续10秒，每秒造成30%的单体物理伤害，对飞行单位造成伤害翻倍，并附加3秒25%的物理易伤。场上最多存在3个恶意之种。"
+            },
+            {
+              "id": 200027,
+              "name": "定身",
+              "description": "处于定身状态，无法移动"
+            }
+          ],
+          "client_skill_id": "236203",
+          "hit_count": 1,
+          "rage_cost": 700.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "苦痛汲取",
+        "type": "passive",
+        "description": "普通攻击无法附加恶意之种时，会改为给自身回复9%的怒气。 关联效果：恶意之种：持续10秒，每秒造成30%的单体物理伤害，对飞行单位造成伤害翻倍，并附加3秒25%的物理易伤。场上最多存在3个恶意之种。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323622,
+              "name": "恶意之种",
+              "description": "持续10秒，每秒造成30%的单体物理伤害，对飞行单位造成伤害翻倍，并附加3秒25%的物理易伤。场上最多存在3个恶意之种。"
+            }
+          ],
+          "client_skill_id": "236205",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "恶魔祭品",
+        "type": "passive",
+        "description": "友方释放终结技时，对其造成20%当前生命值的生命扣除，同时姬泽贝尔自身攻击间隔降低25%，持续10秒，最多可叠加2层。同一个友方每20秒最多触发1次。 关联效果：生命扣除：作用时忽略目标携带的护盾，直接对生命值造成伤害。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 310015,
+              "name": "生命扣除",
+              "description": "作用时忽略目标携带的护盾，直接对生命值造成伤害。"
+            }
+          ],
+          "client_skill_id": "236207",
+          "hit_count": 1,
+          "hit_interval": 20.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "万恶滥觞之主",
+        "type": "passive",
+        "description": "图鉴激活失选之嗣该南后，【恶意之种】和终结技终结阈值提高5%，并且对空中单位造成伤害增加15%。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "236290",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "万恶滥觞之主",
+        "type": "bond",
+        "description": "图鉴激活失选之嗣该南后，恶意之种和终结技斩杀阈值提高5%，并且对空中单位造成伤害增加15%。 关联效果：恶意之种：持续10秒，每秒造成30%的单体物理伤害，对飞行单位造成伤害翻倍，并附加3秒25%的物理易伤。场上最多存在3个恶意之种。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 323622,
+              "name": "恶意之种",
+              "description": "持续10秒，每秒造成30%的单体物理伤害，对飞行单位造成伤害翻倍，并附加3秒25%的物理易伤。场上最多存在3个恶意之种。"
+            }
+          ],
+          "client_skill_id": "236298",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_7",
+        "name": "混沌之力Ⅳ",
+        "type": "lord",
+        "description": "阵营小队成员基础属性提升15%。\n阵营小队成员根据已损失生命比例获得伤害加成和穿透加成，在30%生命时分别达到最大加成60%和20%。\n阵营小队成员血量低于50%时每秒获得0.5%怒气，低于30%时每秒获得1%怒气。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "236265",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_8",
+        "name": "费用降低：竞技场",
+        "type": "passive",
+        "description": "在竞技场中费用-3。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "恶意之种携带者死亡时或者持续时间结束会对周围半径1.5格的5名敌人造成200%的范围伤害，对飞行单位造成伤害翻倍。"
+      },
+      {
+        "level": 2,
+        "description": "恶意之种携带者死亡时或者持续时间结束会对周围半径1.5格的5名敌人造成200%的范围伤害，对飞行单位造成伤害翻倍。恶意之种携带者血量低于15%时立即触发斩杀（斩杀效果对精英和boss无效）。"
+      },
+      {
+        "level": 3,
+        "description": "恶意之种携带者死亡时或者持续时间结束会对周围半径1.5格的5名敌人造成200%的范围伤害，对飞行单位造成伤害翻倍。恶意之种携带者血量低于15%时立即触发斩杀（斩杀效果对精英和boss无效）。恶意之种携带者死亡时周围没有敌人则会立即对场上1名敌人附加恶意之种。"
+      },
+      {
+        "level": 4,
+        "description": "恶意之种引爆时如果周围半径1.5格只有1个敌人则改为造成1次400%伤害，对飞行单位造成伤害翻倍。"
+      },
+      {
+        "level": 5,
+        "description": "攻击+300"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "混沌征服者"
+      ],
+      "tags": [
+        "群体物理攻击",
+        "超远射程",
+        "无视防御",
+        "可对空"
+      ],
+      "cost": 16,
+      "block": 2,
+      "redeploy": 60,
+      "recycle": 8,
+      "source_hero_id": 2362
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "物理攻击",
+      "kind": "basic",
+      "coefficient": 0.4,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 9.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "深渊清算",
+      "kind": "ultimate",
+      "coefficient": 3.0,
+      "hit_count": 1,
+      "target_cap": 2,
+      "duration": 3.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "aoe"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 700.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 700"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：苦痛汲取、恶魔祭品、万恶滥觞之主、万恶滥觞之主、混沌之力Ⅳ、费用降低：竞技场",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：深渊清算",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/jezebelle?lang=zh",
+      "updated_at": "2026-12-16T12:52:52.043Z"
+    }
+  ]
+}

@@ -31,7 +31,7 @@ class BrokkirInventoryPipelineTests(unittest.TestCase):
     def test_repository_unshaken_complete_set_survives_brokkir_pipeline(self):
         with tempfile.TemporaryDirectory() as directory:
             copied = self._repository_database_copy(directory)
-            database = OptimizerEquipmentDatabase(copied, percentile=0.60)
+            database = OptimizerEquipmentDatabase(copied, percentile=0.60, min_samples_for_percentile=10**9)
             try:
                 database.initialize()
                 raw_rows = database.connection.execute(

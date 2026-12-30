@@ -1,0 +1,396 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "HEX",
+    "name": "赫克斯",
+    "title": "狂乱先知",
+    "faction": "炼狱爆破 / 贯星之箭",
+    "role": "射手",
+    "damage_type": "magic",
+    "mechanic_summary": "赫克斯有着惊喜的随机技能玩法，在实战中凭借不同的卡牌效果，不仅能对敌方目标施加减速、灼烧等负面状态，也能凭借增伤卡牌效果与终结技抽到的鬼牌配合，打出爆炸输出。",
+    "base_stats": {
+      "atk": 3897.0,
+      "hp": 11387.0,
+      "def": 871.0,
+      "mres": 904.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 2.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 700.0,
+      "max": 900.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "赫克斯有着惊喜的随机技能玩法，在实战中凭借不同的卡牌效果，不仅能对敌方目标施加减速、灼烧等负面状态，也能凭借增伤卡牌效果与终结技抽到的鬼牌配合，打出爆炸输出。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 11387.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 3897.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 871.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 904.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 2.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 12,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "攻击1个敌方目标造成120%魔法伤害，优先攻击空中单位。",
+        "coefficient": 1.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "220501",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "狂乱真理",
+        "type": "ultimate",
+        "description": "开启后，造成伤害提升140%，攻速增加100，攻击间隔加快50%，并且所有卡牌都替换为鬼牌，持续35秒。 关联效果：鬼牌：造成3次400%伤害并附加灼烧，持续5秒",
+        "coefficient": 4.0,
+        "target_cap": 1,
+        "duration": 35.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322053,
+              "name": "鬼牌",
+              "description": "造成3次400%伤害并附加灼烧，持续5秒"
+            }
+          ],
+          "client_skill_id": "220503",
+          "hit_count": 1,
+          "rage_cost": 900.0,
+          "initial_rage": 700.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "命运：审判",
+        "type": "passive",
+        "description": "所有攻击有20%概率对目标附加眩晕，持续2秒。同时对处于眩晕、冰冻、定身等控制效果影响的目标造成伤害提升60%。 关联效果：眩晕：处于眩晕状态，无法行动；冰冻：处于冰冻状态，无法行动；定身：处于定身状态，无法移动",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 2.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 200022,
+              "name": "眩晕",
+              "description": "处于眩晕状态，无法行动"
+            },
+            {
+              "id": 200041,
+              "name": "冰冻",
+              "description": "处于冰冻状态，无法行动"
+            },
+            {
+              "id": 200027,
+              "name": "定身",
+              "description": "处于定身状态，无法移动"
+            }
+          ],
+          "client_skill_id": "220505",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "命运：隐者",
+        "type": "passive",
+        "description": "受到伤害时触发，抵挡此次伤害并获得隐身状态，持续3秒，每40秒只会触发1次。 关联效果：隐身：无法被敌方选中为目标",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 3.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 100023,
+              "name": "隐身",
+              "description": "无法被敌方选中为目标"
+            }
+          ],
+          "client_skill_id": "220509",
+          "hit_count": 1,
+          "hit_interval": 40.0
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_5",
+        "name": "战意昂扬",
+        "type": "passive",
+        "description": "英雄图鉴激活绯色微笑特薇拉后，命运：隐者触发时额外获得自身攻击力40%的护盾，持续10秒。如果特薇拉在场上，自身费用降低4点。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "220590",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_6",
+        "name": "癫狂至上",
+        "type": "bond",
+        "description": "英雄图鉴激活血色微笑特薇拉后，命运：隐者触发时额外获得自身攻击力40%的护盾，持续10秒。如果特薇拉在场上，自身费用降低4点。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 10.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [],
+          "client_skill_id": "w5",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "每次攻击获得1张命运卡牌，获得满4张卡牌则开始抽牌，从节制，死神，力量中随机获得一个卡牌效果。"
+      },
+      {
+        "level": 2,
+        "description": "每次攻击获得1张命运卡牌，获得满4张卡牌则开始抽牌，从节制，死神，力量中随机获得一个卡牌效果，对空中单位造成伤害提升。"
+      },
+      {
+        "level": 3,
+        "description": "在狂乱真理持续期间，有概率抽到大鬼牌"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "在狂乱真理持续期间，普通攻击正在被灼烧的目标时，增加1秒狂乱真理持续时间，最多增加30秒"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "炼狱爆破",
+        "贯星之箭"
+      ],
+      "tags": [
+        "可对空",
+        "强控制",
+        "生存",
+        "单体魔法攻击"
+      ],
+      "cost": 12,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 6,
+      "source_hero_id": 2205
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 1.2,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": true,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "magic",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "狂乱真理",
+      "kind": "ultimate",
+      "coefficient": 4.0,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 35.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 900.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 900"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：命运：审判、命运：隐者、战意昂扬、癫狂至上",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/hex?lang=zh",
+      "updated_at": "2026-12-23T11:35:59.609Z"
+    }
+  ]
+}

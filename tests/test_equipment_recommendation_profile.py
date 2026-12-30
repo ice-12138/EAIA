@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from global_bonuses import ALL_FIELDS
 from pathlib import Path
 
 from equipment_db import EquipmentDatabase
@@ -82,6 +83,7 @@ class RecommendationProfileTests(unittest.TestCase):
             database = EquipmentDatabase(Path(directory) / "equipment.db")
             try:
                 database.initialize()
+                database.save_global_bonuses({field: 0.0 for field in ALL_FIELDS})
                 database.connection.execute(
                     """INSERT OR REPLACE INTO sets
                        (set_id,set_name,required_pieces,slot_group,output_set,category_id,active)

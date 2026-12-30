@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0.0-auto",
+  "game_version": "CN-2026-12-24",
+  "hero": {
+    "id": "ZARIS",
+    "name": "扎里斯",
+    "title": "幽界求索者",
+    "faction": "诅咒神教",
+    "role": "法师",
+    "damage_type": "magic",
+    "mechanic_summary": "扎里斯主要依靠上阵与释放终结技召唤出的受迫灵进行协助输出，受迫灵能造成高额群体输出，数量则会随着战斗时间推移而减少。由于扎里斯自身上阵费用低在竞技场群体输出挑战中具有爆发优势，在装备副本Ⅰ这样的群体输出环境中也表现极佳。",
+    "base_stats": {
+      "atk": 4050.0,
+      "hp": 10822.0,
+      "def": 751.0,
+      "mres": 2649.0,
+      "crit_rate": 0.0,
+      "crit_dmg": 1.5,
+      "atk_speed": 100.0,
+      "rage_regen": 0.0,
+      "attack_interval": 4.0
+    }
+  },
+  "recommendation_profile": {
+    "category": "output",
+    "archetype": "damage",
+    "primary_scaling_stat": "ATK"
+  },
+  "resources": {
+    "rage": {
+      "initial": 500.0,
+      "max": 600.0,
+      "auto_per_second": 14.0
+    }
+  },
+  "codex": {
+    "mechanic_summary": "扎里斯主要依靠上阵与释放终结技召唤出的受迫灵进行协助输出，受迫灵能造成高额群体输出，数量则会随着战斗时间推移而减少。由于扎里斯自身上阵费用低在竞技场群体输出挑战中具有爆发优势，在装备副本Ⅰ这样的群体输出环境中也表现极佳。",
+    "attributes": [
+      {
+        "id": "hp",
+        "name": "生命值",
+        "value": 10822.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "atk",
+        "name": "攻击",
+        "value": 4050.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "def",
+        "name": "防御",
+        "value": 751.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "mres",
+        "name": "魔法抗性",
+        "value": 2649.0,
+        "unit": "flat",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_interval",
+        "name": "攻击间隔",
+        "value": 4.0,
+        "unit": "second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attack_speed",
+        "name": "攻击速度",
+        "value": 100.0,
+        "unit": "panel_point",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_rate",
+        "name": "暴击率",
+        "value": 0.0,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "crit_dmg",
+        "name": "暴击伤害",
+        "value": 1.5,
+        "unit": "ratio",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "auto_rage",
+        "name": "自然回怒",
+        "value": 14.0,
+        "unit": "rage_per_second",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "basic_rage",
+        "name": "普攻回怒",
+        "value": 10.0,
+        "unit": "rage_per_attack",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "attacked_rage",
+        "name": "受击回怒",
+        "value": 6.0,
+        "unit": "rage_per_hit",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "cost",
+        "name": "费用",
+        "value": 12,
+        "unit": "cost",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "block",
+        "name": "阻挡",
+        "value": 1,
+        "unit": "count",
+        "source": "cn_client_max"
+      },
+      {
+        "id": "redeploy",
+        "name": "再部署时间",
+        "value": 60,
+        "unit": "second",
+        "source": "cn_client_max"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_1",
+        "name": "魔法攻击",
+        "type": "basic",
+        "description": "当场上没有受诅灵时，每秒回复10点怒气；否则自身普攻攻击会转化为残酷支配。普攻无法受到攻速加成的影响。 关联效果：受诅灵：继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成80%的范围魔法伤害。受诅灵有30秒存在时间，时间结束后死亡。；残酷支配：每4秒攻击1个受诅灵，提升受诅灵40%的伤害5秒，但是会减少受诅灵5秒存在时间。",
+        "coefficient": 0.8,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322550,
+              "name": "受诅灵",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成80%的范围魔法伤害。受诅灵有30秒存在时间，时间结束后死亡。"
+            },
+            {
+              "id": 322551,
+              "name": "残酷支配",
+              "description": "每4秒攻击1个受诅灵，提升受诅灵40%的伤害5秒，但是会减少受诅灵5秒存在时间。"
+            }
+          ],
+          "client_skill_id": "225501",
+          "hit_count": 1
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_2",
+        "name": "诅灵召唤",
+        "type": "ultimate",
+        "description": "召唤4个受诅灵。每次释放终结技减少1个，至少可以召唤1个受诅灵。 关联效果：受诅灵：继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成80%的范围魔法伤害。受诅灵有30秒存在时间，时间结束后死亡。",
+        "coefficient": 0.8,
+        "target_cap": 1,
+        "duration": 2.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322550,
+              "name": "受诅灵",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成80%的范围魔法伤害。受诅灵有30秒存在时间，时间结束后死亡。"
+            }
+          ],
+          "client_skill_id": "225505",
+          "hit_count": 1,
+          "rage_cost": 600.0,
+          "initial_rage": 500.0
+        },
+        "notes": ""
+      }
+    ],
+    "talents": [
+      {
+        "id": "skill_3",
+        "name": "怒灵",
+        "type": "passive",
+        "description": "受诅灵上场后强化后续3次攻击，每次强化攻击造成220%的伤害并附加减速。 关联效果：受诅灵：继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成80%的范围魔法伤害。受诅灵有30秒存在时间，时间结束后死亡。；减速：移动速度降低25%，同类效果取最高",
+        "coefficient": 2.2,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": true,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322550,
+              "name": "受诅灵",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成80%的范围魔法伤害。受诅灵有30秒存在时间，时间结束后死亡。"
+            },
+            {
+              "id": 200033,
+              "name": "减速",
+              "description": "移动速度降低25%，同类效果取最高"
+            }
+          ],
+          "client_skill_id": "225506",
+          "hit_count": 3
+        },
+        "notes": ""
+      },
+      {
+        "id": "skill_4",
+        "name": "恶灵转生",
+        "type": "passive",
+        "description": "任意受诅灵存在时间结束后，会延长剩余受诅灵2秒存在时间。 关联效果：受诅灵：继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成80%的范围魔法伤害。受诅灵有30秒存在时间，时间结束后死亡。",
+        "coefficient": null,
+        "target_cap": 1,
+        "duration": 0.0,
+        "direct_damage": false,
+        "values": {
+          "related_effects": [
+            {
+              "id": 322550,
+              "name": "受诅灵",
+              "description": "继承主人100%的属性，协助主人攻击范围里的敌人，每次攻击对最多5个敌人造成80%的范围魔法伤害。受诅灵有30秒存在时间，时间结束后死亡。"
+            }
+          ],
+          "client_skill_id": "225508",
+          "hit_count": 1
+        },
+        "notes": ""
+      }
+    ],
+    "awakenings": [
+      {
+        "level": 1,
+        "description": "首次上场时立即召唤2个受诅灵。"
+      },
+      {
+        "level": 2,
+        "description": "首次上场时立即召唤3个受诅灵。"
+      },
+      {
+        "level": 3,
+        "description": "首次上场时再额外召唤2个受诅灵"
+      },
+      {
+        "level": 4,
+        "description": "攻击+300"
+      },
+      {
+        "level": 5,
+        "description": "场上没有受诅灵的时候，每次回复怒气时有5%概率直接回满怒气，触发后有30秒冷却时间。"
+      }
+    ],
+    "metadata": {
+      "quality": 5,
+      "faction_list": [
+        "诅咒神教"
+      ],
+      "tags": [
+        "可对空",
+        "召唤",
+        "群体魔法攻击"
+      ],
+      "cost": 12,
+      "block": 1,
+      "redeploy": 60,
+      "recycle": 7,
+      "source_hero_id": 2255
+    }
+  },
+  "state": {},
+  "buffs": {},
+  "summons": {},
+  "skills": {
+    "basic_attack": {
+      "id": "basic_attack",
+      "name": "魔法攻击",
+      "kind": "basic",
+      "coefficient": 0.8,
+      "hit_count": 1,
+      "target_cap": 1,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "initial_cooldown": 0,
+      "resource_gain": {
+        "resource": "rage",
+        "value": 10.0,
+        "scale_with_regen": true
+      },
+      "tags": [
+        "basic_attack",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ]
+    },
+    "ultimate": {
+      "id": "ultimate",
+      "name": "诅灵召唤",
+      "kind": "ultimate",
+      "coefficient": 0.8,
+      "hit_count": 1,
+      "target_cap": 1,
+      "duration": 2.0,
+      "can_crit": true,
+      "affected_by_atk_speed": false,
+      "blocks_basic_attack": false,
+      "tags": [
+        "ultimate",
+        "physical",
+        "direct_damage",
+        "single_target"
+      ],
+      "resource": {
+        "name": "rage",
+        "cost": 600.0
+      }
+    }
+  },
+  "triggers": [],
+  "policies": {
+    "immediate": {
+      "label": "怒气满立即释放",
+      "ultimate_when": "resource.rage >= 600"
+    }
+  },
+  "default_policy": "immediate",
+  "assumptions": [
+    "基础面板采用国服客户端满级、满进阶、觉醒未计入状态；不包含装备、神器、万神殿与队友光环。",
+    "暴击率按裸装0%，暴击伤害取客户端基础值，攻击速度按白字面板字段记录；怒气自然回复、普攻回怒取自客户端静态配置。",
+    "普攻、终结技、冷却型自动技能按满级数据进入执行层；目标数量语义当前仍由HeroCore引擎限制，单体木桩主要计算主目标伤害。",
+    "固定不死亡木桩不模拟击杀、受击、敌人死亡、治疗压力与随机触发；复杂被动、召唤、形态切换、蓄力与条件增伤保留在codex文本中。"
+  ],
+  "validation_required": [
+    "以下被动/天赋/部署/领主/羁绊仅保留在天赋区，尚未逐项转为触发器：怒灵、恶灵转生",
+    "以下主动技能含条件/状态/多段或控制机制，当前执行层仅按主伤害循环近似：诅灵召唤",
+    "装备推荐定位按客户端职业与国服图鉴标签自动初判；混合定位英雄（守护者/战术大师/输出型职业）建议人工确认 recommendation_profile.category。",
+    "未计入觉醒1-5效果；如需按角色当前觉醒计算，请在确认觉醒等级后再写入执行层。"
+  ],
+  "sources": [
+    {
+      "kind": "cn_client_stats",
+      "url": "https://eganmuyi.com/heroes/data/stats.js",
+      "updated_at": "2026-10-26 08:16"
+    },
+    {
+      "kind": "cn_official_directory",
+      "url": "https://eganmuyi.com/heroes/data/index.js",
+      "updated_at": "2026-12-28 16:21"
+    },
+    {
+      "kind": "wornuts_zh",
+      "url": "https://wornuts.com/heroes/xaris?lang=zh",
+      "updated_at": "2026-12-16T12:52:51.278Z"
+    }
+  ]
+}
